@@ -4,6 +4,7 @@ import { motion, type HTMLMotionProps } from "motion/react";
 
 const tags = {
   div: motion.div,
+  figure: motion.figure,
   h3: motion.h3,
   section: motion.section,
   header: motion.header,

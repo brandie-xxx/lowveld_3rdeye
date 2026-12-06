@@ -1,5 +1,5 @@
 import { Arrow } from "@/components/arrow";
-import { LowveldLogo, ThirdEyeLogo } from "@/components/logo";
+import { LowveldLogo } from "@/components/logo";
 import { nav, site } from "@/lib/site";
 
 async function getYear() {
@@ -38,8 +38,9 @@ export async function SiteFooter() {
             </ul>
           </nav>
           <p className="max-w-xs text-sm leading-relaxed">
-            <span className="block text-xs font-semibold tracking-[0.28em] text-white uppercase">In partnership with</span>
-            <ThirdEyeLogo tone="light" className="my-6 block h-auto w-44" />
+            <span className="mb-5 block text-xs font-semibold tracking-[0.28em] text-white uppercase">
+              In partnership with
+            </span>
             {site.partner}
           </p>
         </div>

@@ -6,7 +6,7 @@ import { MenuIcon } from "lucide-react";
 import { Arrow } from "@/components/arrow";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { LowveldLogo, ThirdEyeLogo } from "@/components/logo";
+import { LowveldLogo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { CommandMenu } from "@/components/command-menu";
 import { useCountdown } from "@/lib/use-countdown";
@@ -63,7 +63,7 @@ export function SiteHeader() {
       />
       <header
         className={cn(
-          "fixed inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] z-50 mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full border pr-2 pl-5 transition-[translate,background-color,border-color,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:translate-y-0 sm:inset-x-6 sm:top-5 sm:pl-6",
+          "fixed inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] z-50 mx-auto flex h-16 max-w-6xl items-center justify-between rounded-2xl border pr-2 pl-5 transition-[translate,background-color,border-color,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:translate-y-0 sm:inset-x-6 sm:top-5 sm:pl-6",
           solid ? "border-border bg-background/80 backdrop-blur-xl" : "border-white/10 bg-white/5 text-white backdrop-blur-md",
           hidden && !menuOpen && "-translate-y-[calc(100%+2rem)]",
         )}
@@ -85,18 +85,16 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "relative isolate rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                    solid ? "text-muted-foreground hover:text-foreground" : "text-white/75 hover:text-white",
-                    isActive && (solid ? "text-foreground" : "text-white"),
+                    "px-3.5 py-2 text-sm font-medium transition-colors",
+                    isActive
+                      ? solid
+                        ? "text-ember-deep dark:text-ember"
+                        : "text-gold"
+                      : solid
+                        ? "text-muted-foreground hover:text-foreground"
+                        : "text-white/75 hover:text-white",
                   )}
                 >
-                  {isActive ? (
-                    <motion.span
-                      layoutId="nav-pill"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className={cn("absolute inset-0 -z-10 rounded-full", solid ? "bg-muted" : "bg-white/15")}
-                    />
-                  ) : null}
                   {item.label}
                 </a>
               );
@@ -106,17 +104,16 @@ export function SiteHeader() {
           <div className={cn("flex items-center gap-1", !solid && "[&_button]:text-white [&_button:hover]:bg-white/15")}>
             <CommandMenu className={solid ? "text-muted-foreground hover:bg-muted hover:text-foreground" : "text-white hover:bg-white/15"} />
             <ThemeToggle />
-            <Button
-              asChild
+            <a
+              href="#contact"
+              data-intent="event"
               className={cn(
-                "hidden h-11 rounded-full px-5 sm:inline-flex",
-                !solid && "bg-white text-forest-ink hover:bg-gold",
+                "ml-2 hidden items-center gap-1.5 px-2 text-sm font-semibold underline-offset-6 transition-colors hover:underline sm:inline-flex",
+                solid ? "text-forest dark:text-leaf" : "text-white",
               )}
             >
-              <a href="#contact" data-intent="event">
-                Plan your event <Arrow />
-              </a>
-            </Button>
+              Plan your event <Arrow />
+            </a>
             <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon-lg" className="size-11 rounded-full lg:hidden" aria-label="Open menu">
@@ -158,7 +155,7 @@ export function SiteHeader() {
                       <a
                         href={item.href}
                         aria-current={active === item.href ? "true" : undefined}
-                        className="group flex items-baseline gap-4 rounded-2xl px-4 py-3 transition-colors hover:bg-muted aria-[current]:bg-muted"
+                        className="group flex items-baseline gap-4 px-4 py-3 transition-colors hover:text-ember-deep aria-[current]:text-ember-deep dark:hover:text-ember dark:aria-[current]:text-ember"
                       >
                         <span className="font-heading text-sm text-muted-foreground group-aria-[current]:text-ember">0{i + 1}</span>
                         <span className="font-heading text-3xl font-semibold tracking-tight">
@@ -174,10 +171,7 @@ export function SiteHeader() {
                       <a href="#contact" data-intent="event">Plan your event</a>
                     </Button>
                   </SheetClose>
-                  <div className="flex items-center gap-3 text-xs tracking-[0.2em] text-muted-foreground uppercase">
-                    <span>In partnership with</span>
-                    <ThirdEyeLogo className="h-auto w-24" />
-                  </div>
+                  <p className="text-sm text-muted-foreground">With Third Eye Africa Consulting Group</p>
                 </div>
               </SheetContent>
             </Sheet>

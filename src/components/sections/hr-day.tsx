@@ -2,7 +2,7 @@
 
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { Arrow } from "@/components/arrow";
-import { LowveldLogo, ThirdEyeLogo } from "@/components/logo";
+import Image from "next/image";
 import { Reveal } from "@/components/reveal";
 import { formatUsd, hrDay, hrDayCalendar, tickets } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -36,16 +36,11 @@ export function HrDay() {
     >
       <div className="shell sm:px-12">
         {/* Co-host lockup */}
-        <Reveal className="flex flex-wrap items-center gap-x-4 gap-y-4 border-b border-white/12 pb-8">
-          <p className="eyebrow eyebrow-ember mr-2">Co-hosted by</p>
-          <LowveldLogo variant="horizontal" tone="light" className="h-auto w-32" />
-          <span aria-hidden className="text-white/40">
-            ×
-          </span>
-          <ThirdEyeLogo tone="light" className="h-auto w-28" />
+        <Reveal as="p" className="eyebrow eyebrow-ember flex border-b border-white/12 pb-8 tracking-[0.18em] sm:tracking-[0.28em]">
+          Co-hosted by Lowveld Events &amp; Third Eye Africa
         </Reveal>
 
-        <div className="mt-12 grid items-end gap-12 lg:grid-cols-[1.3fr_0.7fr]">
+        <div className="mt-12 grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal>
             <h2
               id="hr-day-title"
@@ -71,13 +66,23 @@ export function HrDay() {
             </p>
           </Reveal>
 
-          <Reveal as="p" delay={0.05} className="lg:text-right">
-            <span className="block font-display text-[clamp(3.2rem,8vw,7rem)] leading-none tabular-nums">
-              20<span className="text-ember">/</span>05<span className="text-ember">/</span>27
-            </span>
-            <span className="mt-3 block text-xs tracking-[0.28em] text-white/60 uppercase">
-              Thursday · {hrDay.dateLabel}
-            </span>
+          {/* Event image with the date laid over it. Swap public/images/hr-day-2027.jpg for a real photo. */}
+          <Reveal as="figure" delay={0.05} className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+            <Image
+              src="/images/hr-day-2027.jpg"
+              alt="An evening HR Day venue under festoon lights"
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover"
+            />
+            <figcaption className="absolute inset-x-0 top-0 p-6 sm:p-8">
+              <span className="block font-display text-[clamp(3rem,7vw,5.5rem)] leading-none tabular-nums">
+                20<span className="text-ember">/</span>05<span className="text-ember">/</span>27
+              </span>
+              <span className="mt-3 block text-xs tracking-[0.28em] text-white/75 uppercase">
+                Thursday · {hrDay.dateLabel}
+              </span>
+            </figcaption>
           </Reveal>
         </div>
 

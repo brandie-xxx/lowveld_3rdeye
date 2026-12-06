@@ -87,6 +87,9 @@ All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue 
 - **Copy:** short, specific sentences. No emoji.
 - **Motion:** a quiet fade-up on entry and the hero parallax. All of it respects "reduce motion".
 - **Navigation:** a floating pill header (light over the hero, solid afterwards), active-section highlight, a flat scroll progress line, back-to-top button and Lenis smooth scrolling.
+- **Logos:** the Third Eye Africa logo appears once, in the hero. Everywhere else the partnership is named in text.
+- **HR Day image:** `public/images/hr-day-2027.jpg` is a stand-in rendered from the illustration; replace it with a real event photo (4:3, dark at the top so the date stays readable).
+- **Header:** active section is shown by coloured text, and "Plan your event" is a text link, not a filled button.
 - **Credit:** the footer carries the `*exxstatix` signature, linking to x.com/exxstatix.
 
 ## To do

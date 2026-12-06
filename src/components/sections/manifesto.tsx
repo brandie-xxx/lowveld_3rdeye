@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Reveal } from "@/components/reveal";
 
 export function Manifesto() {
@@ -9,8 +8,7 @@ export function Manifesto() {
         We only do HR events. Conferences, awards, masterclasses, forums and engagement days,{" "}
         <span className="accent-leaf">planned and run by one team</span> from the first brief to the last session.
       </p>
-      <p className="mt-12 flex items-center gap-4 border-t border-border pt-6 text-sm text-muted-foreground">
-        <Image src="/logos/lowveld-events-icon.svg" alt="" width={378} height={469} className="h-10 w-auto" />
+      <p className="mt-12 border-t border-border pt-6 text-sm text-muted-foreground">
         Lowveld Events, with Third Eye Africa Consulting Group
       </p>
     </Reveal>
