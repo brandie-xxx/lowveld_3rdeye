@@ -42,7 +42,7 @@ export function Hero() {
 
         <motion.h1
           {...fade(0.2)}
-          className="mt-7 max-w-4xl text-[clamp(2.5rem,6vw,5.25rem)] leading-[1.02] font-semibold tracking-[-0.035em]"
+          className="mt-7 max-w-6xl text-[clamp(2.4rem,5.2vw,4.75rem)] leading-[1.02] font-semibold tracking-[-0.035em]"
         >
           HR Events for the People Who <span className="text-gold">Look After People</span>
         </motion.h1>

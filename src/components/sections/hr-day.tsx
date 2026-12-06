@@ -49,7 +49,7 @@ export function HrDay() {
           <Reveal>
             <h2
               id="hr-day-title"
-              className="text-[clamp(2.3rem,5.4vw,5rem)] leading-[1.02] tracking-[-0.035em]"
+              className="text-[clamp(2.2rem,4.6vw,4.25rem)] leading-[1.02] tracking-[-0.035em]"
             >
               International HR Day <span className="text-ember">Zimbabwe {hrDay.edition}</span>
             </h2>
@@ -73,7 +73,7 @@ export function HrDay() {
 
           <Reveal as="p" delay={0.05} className="lg:text-right">
             <span className="block font-display text-[clamp(3.2rem,8vw,7rem)] leading-none tabular-nums">
-              20<span className="text-ember">.</span>05<span className="text-ember">.</span>27
+              20<span className="text-ember">/</span>05<span className="text-ember">/</span>27
             </span>
             <span className="mt-3 block text-xs tracking-[0.28em] text-white/60 uppercase">
               Thursday · {hrDay.dateLabel}

@@ -40,7 +40,7 @@ brand/source/            original logo PDFs supplied (not served)
 - Lowveld Events is always the lead logo. Third Eye Africa appears as the partner, smaller and second.
 - Colours: forest `#134630`, leaf `#58A746`, Third Eye ember `#FF5A1F` (accent only). Tokens are in `src/app/globals.css`.
 - Colour balance: Lowveld greens lead, and Third Eye ember runs through the site as the second voice (HR Day section, sponsor tier, accents, the leaf → gold → ember blend). Utilities: `text-gradient-brand`, `bg-brand-blend`, `text-gradient-ember`, `eyebrow-ember`.
-- Type: **Geist** for everything, with headings, subheadings and the hero in semibold, plus **Coda** only for the big display figures (ticket prices, the 20.05.27 date) at 800. Two families; both load through `next/font` in `src/app/layout.tsx`. Emphasis uses solid colour rather than slant.
+- Type: **Geist** for everything, with headings, subheadings and the hero in semibold, plus **Coda** only for the big display figures (ticket prices, the 20/05/27 date) at 800. Two families; both load through `next/font` in `src/app/layout.tsx`. Emphasis uses solid colour rather than slant.
 - Light and dark themes follow the visitor's system setting, with a toggle in the header.
 
 ### Logo files (`public/logos/`)
