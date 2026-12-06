@@ -20,7 +20,6 @@ export const nav = [
 ] as const;
 
 export const eventTypes = [
-  "HR Day 2027",
   "Conference / summit",
   "Wedding",
   "Corporate event",
@@ -40,4 +39,14 @@ export const hrDay = {
   city: "Zimbabwe",
   hosts: ["Lowveld Events", "Third Eye Africa"],
   hashtag: "#internationalHRday",
+} as const;
+
+/** Save-the-date links, shared by the HR Day section, the command menu and anywhere else. */
+export const hrDayCalendar = {
+  ics: "/hr-day-2027.ics",
+  google: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
+    `${hrDay.name} ${hrDay.edition}`,
+  )}&dates=20270520T060000Z/20270520T150000Z&details=${encodeURIComponent(
+    "Hosted by Lowveld Events and Third Eye Africa. Details at the event website.",
+  )}&location=${encodeURIComponent(hrDay.city)}`,
 } as const;

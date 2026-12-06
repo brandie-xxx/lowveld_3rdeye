@@ -38,6 +38,7 @@ const involve = [
     text: "Planning an activity at your organisation on 20 May? Tell us and we'll feature it alongside the main event.",
     cta: "Submit your activity",
     href: "#contact",
+    option: "Host an HR Day activity",
   },
   {
     icon: MicIcon,
@@ -45,12 +46,15 @@ const involve = [
     text: "Have an insight HR leaders need to hear? Put yourself forward for a keynote, panel or workshop.",
     cta: "Propose a session",
     href: "#contact",
+    option: undefined,
   },
   {
     icon: DownloadIcon,
     title: "Campaign toolkit",
     text: "Banners, social images and email signatures to help your team promote HR Day Zimbabwe.",
     cta: "Coming soon",
+    href: undefined,
+    option: undefined,
   },
 ];
 
@@ -108,7 +112,9 @@ export function Sponsors() {
                       variant={t.featured ? "default" : "outline"}
                       className={cn("h-12 w-full rounded-full text-base", t.featured && "bg-ember text-white hover:bg-ember-deep")}
                     >
-                      <a href="#contact">Request the prospectus</a>
+                      <a href="#contact" data-intent="sponsor" data-intent-option={t.name}>
+                        Request the prospectus
+                      </a>
                     </Button>
                   </div>
                 </Spotlight>
@@ -130,7 +136,7 @@ export function Sponsors() {
             <h3 className="text-3xl font-normal">More ways to get involved</h3>
           </Reveal>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {involve.map(({ icon: Icon, title, text, cta, href }, i) => (
+            {involve.map(({ icon: Icon, title, text, cta, href, option }, i) => (
               <Reveal key={title} delay={i * 0.06}>
                 <article className="group flex h-full flex-col rounded-3xl border border-border bg-gradient-to-br from-card to-ember-soft/40 p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-ember/10 dark:to-ember/5">
                   <span className="grid size-11 place-items-center rounded-2xl bg-ember/12 text-ember">
@@ -139,7 +145,7 @@ export function Sponsors() {
                   <p className="mt-6 font-heading text-2xl">{title}</p>
                   <p className="mt-2 leading-relaxed text-muted-foreground">{text}</p>
                   {href ? (
-                    <a href={href} className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ember-deep dark:text-ember">
+                    <a href={href} data-intent="speak" data-intent-option={option} className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ember-deep dark:text-ember">
                       {cta}
                       <ArrowUpRightIcon className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </a>

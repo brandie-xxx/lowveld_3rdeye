@@ -120,7 +120,7 @@ export function Hero() {
               asChild
               className="group h-13 rounded-full bg-white px-7 text-base text-forest-ink shadow-[0_10px_40px_-10px_rgb(255_200_120/0.6)] hover:bg-gold hover:text-forest-ink"
             >
-              <a href="#contact">
+              <a href="#contact" data-intent="event">
                 Plan your event
                 <ArrowRightIcon data-icon="inline-end" className="transition-transform group-hover:translate-x-1" />
               </a>

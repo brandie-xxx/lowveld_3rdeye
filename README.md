@@ -64,6 +64,17 @@ All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue 
 - `#sponsors`: Headline, Gold and Exhibitor packages (indicative; confirm before launch), plus "host your own HR Day moment", "speak at HR Day" and a campaign toolkit (coming soon).
 - References: internationalhrday.org (20 May; 2027 message "Lead change. Keep it human."; #internationalHRday; toolkit and partner pages) and the AfriConfex/ZITF event page pattern (register, book a stand, add to calendar, programme coming soon).
 
+## User experience
+
+- **One smart enquiry form.** Every call to action carries `data-intent` (`attend`, `sponsor`, `speak`, `event`) and optionally `data-intent-option`, so clicking e.g. "Request the prospectus" on the Gold tier scrolls to the form with *Sponsor or exhibit → Gold sponsor* already chosen. Client code can call `requestEnquiry()` from `src/lib/enquiry.ts`.
+- **Adaptive questions.** The form only asks what each visitor type needs (organisation and role for HR Day, date and guests for own events), validates when a field is left, autosaves a draft on the device, and offers to restore it on the next visit. After sending, a confirmation panel gives a copy-to-clipboard fallback in case the email app doesn't open.
+- **Quick menu.** Press `⌘K` / `Ctrl K` or `/` (or the search icon) to jump to a section, register, request the prospectus, add HR Day to a calendar, share, copy the hashtag, or switch theme.
+- **Floating HR Day dock.** After the HR Day section, a compact live countdown with a Register button follows the visitor until they reach the form; it can be dismissed. It sits beside back-to-top and respects the phone's safe area.
+- **Header** tucks away while reading down and returns on scroll up; the mobile menu carries a live countdown and highlights the current section.
+- **FAQ** has search with highlighted matches and topic filters.
+- **Theme switch** reveals the new theme as a circle growing from the toggle (skipped for reduced motion).
+- Branded 404 page, share sheet support, and touch, keyboard and screen reader friendly controls throughout.
+
 ## Design notes
 
 - **Hero scene:** an illustrated golden-hour Lowveld landscape (acacias, baobab, stretch tent, festoon lights, fireflies) drawn in SVG with scroll parallax. No photos needed, and it stays sharp at any size. The same scene, with night and dawn palettes, decorates the Weddings card and the event cards.

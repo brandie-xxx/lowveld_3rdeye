@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { FloatingDock } from "@/components/floating-dock";
 import { Hero } from "@/components/sections/hero";
 import { HrDay } from "@/components/sections/hr-day";
 import { Sponsors } from "@/components/sections/sponsors";
@@ -38,6 +39,7 @@ export default function Home() {
       </main>
       <SiteFooter />
       <SmoothScroll />
+      <FloatingDock />
     </>
   );
 }

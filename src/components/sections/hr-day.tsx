@@ -1,44 +1,24 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import {
   ArrowRightIcon,
   CalendarPlusIcon,
+  CopyIcon,
   HandshakeIcon,
   MapPinIcon,
   MicIcon,
   PresentationIcon,
   QrCodeIcon,
+  Share2Icon,
   UsersIcon,
   WrenchIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LowveldLogo, ThirdEyeLogo } from "@/components/logo";
 import { Reveal } from "@/components/reveal";
-import { hrDay } from "@/lib/site";
-
-const target = new Date(hrDay.startsAt).getTime();
-
-// A one-second clock shared through useSyncExternalStore. The server snapshot is null,
-// so the prerendered page never bakes in a stale time.
-function subscribe(cb: () => void) {
-  const t = setInterval(cb, 1000);
-  return () => clearInterval(t);
-}
-const getSecond = () => Math.floor(Date.now() / 1000);
-const getServerSecond = () => null;
-
-function useCountdown() {
-  const sec = useSyncExternalStore(subscribe, getSecond, getServerSecond);
-  if (sec === null) return null;
-  const diff = Math.max(0, target - sec * 1000);
-  return {
-    days: Math.floor(diff / 86_400_000),
-    hours: Math.floor(diff / 3_600_000) % 24,
-    minutes: Math.floor(diff / 60_000) % 60,
-    seconds: Math.floor(diff / 1000) % 60,
-  };
-}
+import { hrDay, hrDayCalendar } from "@/lib/site";
+import { copyText, shareHrDay } from "@/lib/share";
+import { useCountdown } from "@/lib/use-countdown";
 
 const formats = [
   { icon: MicIcon, title: "Keynotes", text: "Leaders on the future of work and people in Zimbabwe and beyond." },
@@ -46,12 +26,6 @@ const formats = [
   { icon: WrenchIcon, title: "Workshops", text: "Hands-on sessions you can take straight back to your organisation." },
   { icon: HandshakeIcon, title: "Networking", text: "Meet peers, partners and sponsors across the HR community." },
 ];
-
-const googleCal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
-  `${hrDay.name} ${hrDay.edition}`,
-)}&dates=20270520T060000Z/20270520T150000Z&details=${encodeURIComponent(
-  "Hosted by Lowveld Events and Third Eye Africa. Details at the event website.",
-)}&location=${encodeURIComponent(hrDay.city)}`;
 
 export function HrDay() {
   const c = useCountdown();
@@ -96,7 +70,15 @@ export function HrDay() {
               <p className="mt-4 text-sm text-white/55">
                 This year&apos;s global message:{" "}
                 <span className="font-heading text-base text-white/85 italic">&ldquo;Lead change. Keep it human.&rdquo;</span>{" "}
-                <span className="font-mono text-xs">#internationalHRday</span>
+                <button
+                  type="button"
+                  onClick={() => copyText(hrDay.hashtag, "Hashtag")}
+                  className="group/tag inline-flex items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-0.5 font-mono text-xs transition-colors hover:border-ember hover:text-white"
+                  aria-label={`Copy hashtag ${hrDay.hashtag}`}
+                >
+                  {hrDay.hashtag}
+                  <CopyIcon className="size-3 opacity-60 group-hover/tag:opacity-100" />
+                </button>
               </p>
             </Reveal>
 
@@ -156,7 +138,7 @@ export function HrDay() {
                 asChild
                 className="group h-13 rounded-full bg-ember px-7 text-base text-white shadow-[0_12px_40px_-12px_var(--color-ember)] hover:bg-ember-deep"
               >
-                <a href="#contact">
+                <a href="#contact" data-intent="attend">
                   Register your interest
                   <ArrowRightIcon data-icon="inline-end" className="transition-transform group-hover:translate-x-1" />
                 </a>
@@ -170,12 +152,20 @@ export function HrDay() {
           <Reveal delay={0.25} className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/65">
             <CalendarPlusIcon className="size-4" />
             <span>Save the date:</span>
-            <a href="/hr-day-2027.ics" className="underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-ember">
+            <a href={hrDayCalendar.ics} className="underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-ember">
               Apple / Outlook (.ics)
             </a>
-            <a href={googleCal} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-ember">
+            <a href={hrDayCalendar.google} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-ember">
               Google Calendar
             </a>
+            <span aria-hidden className="hidden h-4 w-px bg-white/15 sm:block" />
+            <button
+              type="button"
+              onClick={() => shareHrDay()}
+              className="inline-flex items-center gap-1.5 underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-ember"
+            >
+              <Share2Icon className="size-3.5" /> Share with your team
+            </button>
           </Reveal>
 
           {/* Programme formats */}

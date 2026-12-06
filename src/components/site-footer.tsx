@@ -26,7 +26,7 @@ export async function SiteFooter() {
               asChild
               className="group h-14 w-fit rounded-full bg-white px-8 text-base text-forest-ink hover:bg-gold hover:text-forest-ink"
             >
-              <a href="#contact">
+              <a href="#contact" data-intent="event">
                 Start planning
                 <ArrowUpRightIcon data-icon="inline-end" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>

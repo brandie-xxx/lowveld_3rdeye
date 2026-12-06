@@ -28,7 +28,7 @@ export function Services() {
             description="One team from first idea to final farewell. Choose a single service or hand us the whole event."
           />
           <Reveal>
-            <a href="#contact" className="group inline-flex items-center gap-2 text-sm font-semibold">
+            <a href="#contact" data-intent="event" className="group inline-flex items-center gap-2 text-sm font-semibold">
               <span className="border-b border-foreground/30 pb-0.5 transition-colors group-hover:border-leaf">Start a brief</span>
               <ArrowUpRightIcon className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>

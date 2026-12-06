@@ -1,39 +1,47 @@
 import { MessageCircleIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { FaqList, type Faq } from "@/components/sections/faq-list";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/reveal";
 
-const faqs = [
+const faqs: Faq[] = [
   {
+    cat: "HR Day",
     q: "When and where is International HR Day Zimbabwe 2027?",
     a: "Thursday, 20 May 2027, which is International HR Day worldwide. The venue and full programme will be announced here first. Register your interest to be notified.",
   },
   {
+    cat: "HR Day",
     q: "Who is HR Day Zimbabwe for?",
     a: "HR directors, managers and practitioners, people leaders, students entering the profession, and the organisations and suppliers who support them.",
   },
   {
+    cat: "HR Day",
     q: "How can my organisation sponsor or exhibit?",
     a: "Choose the Sponsors section above and request the prospectus. We'll share the available packages and help you pick the one that fits your goals.",
   },
   {
+    cat: "Planning",
     q: "How far in advance should we book?",
     a: "As early as you can, especially for weddings and peak-season dates. Get in touch even if your plans are still taking shape and we'll advise on timelines.",
   },
   {
+    cat: "Planning",
     q: "Do you plan the full event, or individual parts?",
     a: "Both. We can take care of everything from concept to clean-up, or support you with specific services such as décor, production or on-the-day coordination.",
   },
   {
+    cat: "Planning",
     q: "Can you work within our budget?",
     a: "Yes. We'll start with a clear conversation about budget and priorities, then recommend where to invest for the most impact.",
   },
   {
+    cat: "Planning",
     q: "Do you travel outside the Lowveld?",
     a: "The Lowveld is home, but we're happy to discuss events further afield. Tell us about your location when you enquire.",
   },
   {
+    cat: "Partnership",
     q: "What does the partnership with Third Eye Africa mean for me?",
     a: "Access to strategic and business expertise alongside our creative team, which is especially valuable for corporate and large-scale events.",
   },
@@ -52,19 +60,12 @@ export function Faq() {
             <p className="mt-5 font-heading text-2xl">Still curious?</p>
             <p className="mt-2 text-muted-foreground">Tell us about your event and we&apos;ll answer anything we haven&apos;t covered here.</p>
             <Button asChild variant="outline" className="mt-6 h-11 rounded-full px-5">
-              <a href="#contact">Ask us directly</a>
+              <a href="#contact" data-intent="event">Ask us directly</a>
             </Button>
           </Reveal>
         </div>
         <Reveal delay={0.1}>
-          <Accordion type="single" collapsible defaultValue="item-0" className="w-full">
-            {faqs.map((f, i) => (
-              <AccordionItem key={f.q} value={`item-${i}`} className="border-border py-2">
-                <AccordionTrigger className="py-6 font-heading text-xl font-normal hover:no-underline sm:text-2xl">{f.q}</AccordionTrigger>
-                <AccordionContent className="pb-5 text-base leading-relaxed text-muted-foreground">{f.a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          <FaqList faqs={faqs} />
         </Reveal>
       </div>
     </section>

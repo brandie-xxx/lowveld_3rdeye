@@ -53,6 +53,7 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: "#0f1d17" },
   ],
   colorScheme: "light dark",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -61,7 +62,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="grain min-h-dvh">
         <Providers>
           {children}
-          <Toaster position="bottom-center" richColors closeButton />
+          <Toaster position="top-center" richColors closeButton offset={{ top: 96 }} mobileOffset={{ top: 88 }} />
         </Providers>
       </body>
     </html>

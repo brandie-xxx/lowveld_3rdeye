@@ -1,24 +1,39 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { ArrowUpRightIcon, MenuIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { LowveldLogo, ThirdEyeLogo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { nav } from "@/lib/site";
+import { CommandMenu } from "@/components/command-menu";
+import { useCountdown } from "@/lib/use-countdown";
+import { hrDay, nav } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   // "over" = floating over the dark hero scene; "solid" = past the hero.
   const [solid, setSolid] = useState(false);
   const [active, setActive] = useState<string>("");
+  // Tucks away while reading down the page, returns as soon as the visitor scrolls up.
+  const [hidden, setHidden] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const lastY = useRef(0);
+  const c = useCountdown();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, mass: 0.3 });
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > window.innerHeight * 0.75);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setSolid(y > window.innerHeight * 0.75);
+      const delta = y - lastY.current;
+      if (Math.abs(delta) > 6) {
+        setHidden(delta > 0 && y > window.innerHeight * 1.2);
+        lastY.current = y;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -45,7 +60,12 @@ export function SiteHeader() {
         style={{ scaleX: progress }}
         className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-gradient-to-r from-leaf via-gold to-ember"
       />
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5">
+      <header
+        className={cn(
+          "pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:translate-y-0 sm:px-6 sm:pt-5",
+          hidden && !menuOpen && "-translate-y-[130%]",
+        )}
+      >
         <div
           className={cn(
             "pointer-events-auto mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full pr-2 pl-5 transition-all duration-500 sm:pl-6",
@@ -90,6 +110,7 @@ export function SiteHeader() {
           </nav>
 
           <div className={cn("flex items-center gap-1", !solid && "[&_button]:text-white [&_button:hover]:bg-white/15")}>
+            <CommandMenu className={solid ? "text-muted-foreground hover:bg-muted hover:text-foreground" : "text-white hover:bg-white/15"} />
             <ThemeToggle />
             <Button
               asChild
@@ -98,30 +119,55 @@ export function SiteHeader() {
                 !solid && "bg-white text-forest-ink hover:bg-gold",
               )}
             >
-              <a href="#contact">
+              <a href="#contact" data-intent="event">
                 Plan your event <ArrowUpRightIcon data-icon="inline-end" />
               </a>
             </Button>
-            <Sheet>
+            <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon-lg" className="size-11 rounded-full lg:hidden" aria-label="Open menu">
                   <MenuIcon className="size-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-full gap-0 p-0 sm:max-w-md">
+              <SheetContent side="right" data-lenis-prevent className="w-full gap-0 overflow-y-auto p-0 sm:max-w-md [&>*]:shrink-0">
                 <div className="border-b border-border p-6">
                   <SheetTitle className="sr-only">Menu</SheetTitle>
                   <SheetDescription className="sr-only">Site navigation</SheetDescription>
                   <LowveldLogo variant="horizontal" className="h-auto w-40" />
                 </div>
+                <SheetClose asChild>
+                  <a
+                    href="#hr-day"
+                    className="relative mx-4 mt-4 block overflow-hidden rounded-3xl bg-[oklch(0.2_0.035_45)] p-5 text-white"
+                  >
+                    <span aria-hidden className="absolute -top-16 -right-10 size-40 rounded-full bg-ember/50 blur-3xl" />
+                    <span className="relative font-mono text-[0.65rem] tracking-[0.25em] text-ember uppercase">{hrDay.dateLabel}</span>
+                    <span className="relative mt-1 block font-heading text-xl">{hrDay.name}</span>
+                    <span className="relative mt-3 flex gap-4 font-mono text-sm tabular-nums">
+                      {(
+                        [
+                          ["d", c?.days],
+                          ["h", c?.hours],
+                          ["m", c?.minutes],
+                        ] as const
+                      ).map(([u, v]) => (
+                        <span key={u}>
+                          <span className="text-2xl">{v === undefined ? "--" : String(v).padStart(2, "0")}</span>
+                          <span className="ml-0.5 text-white/55">{u}</span>
+                        </span>
+                      ))}
+                    </span>
+                  </a>
+                </SheetClose>
                 <nav aria-label="Mobile" className="flex flex-col p-4">
                   {[...nav, { href: "#contact", label: "Contact" }].map((item, i) => (
                     <SheetClose asChild key={item.href}>
                       <a
                         href={item.href}
-                        className="group flex items-baseline gap-4 rounded-2xl px-4 py-3 transition-colors hover:bg-muted"
+                        aria-current={active === item.href ? "true" : undefined}
+                        className="group flex items-baseline gap-4 rounded-2xl px-4 py-3 transition-colors hover:bg-muted aria-[current]:bg-muted"
                       >
-                        <span className="font-heading text-sm text-muted-foreground">0{i + 1}</span>
+                        <span className="font-heading text-sm text-muted-foreground group-aria-[current]:text-ember">0{i + 1}</span>
                         <span className="font-heading text-3xl font-light transition-transform group-hover:translate-x-1">
                           {item.label}
                         </span>
@@ -132,7 +178,7 @@ export function SiteHeader() {
                 <div className="mt-auto space-y-6 border-t border-border p-6">
                   <SheetClose asChild>
                     <Button asChild className="h-12 w-full rounded-full text-base">
-                      <a href="#contact">Plan your event</a>
+                      <a href="#contact" data-intent="event">Plan your event</a>
                     </Button>
                   </SheetClose>
                   <div className="flex items-center gap-3 text-xs tracking-[0.2em] text-muted-foreground uppercase">

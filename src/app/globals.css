@@ -148,13 +148,15 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
+    -webkit-tap-highlight-color: transparent;
   }
+  a, button, input, textarea, select, label { touch-action: manipulation; }
   h1, h2, h3, h4 {
     @apply font-heading tracking-tight text-balance;
     font-optical-sizing: auto;
   }
   p { @apply text-pretty; }
-  ::selection { @apply bg-leaf/30 text-foreground; }
+  ::selection { @apply bg-ember/25 text-foreground; }
   button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-ring; }
   @media (prefers-reduced-motion: reduce) {
@@ -224,3 +226,17 @@
 html.lenis, html.lenis body { height: auto; }
 .lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
 .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* Theme switch: a circular reveal driven from the toggle (see theme-toggle.tsx). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Brief ring when a call to action routes the visitor to the enquiry form. */
+@keyframes attention {
+  0% { box-shadow: 0 0 0 0 oklch(0.68 0.2 40 / 0.45); }
+  100% { box-shadow: 0 0 0 18px oklch(0.68 0.2 40 / 0); }
+}
+.animate-attention { animation: attention 1.1s cubic-bezier(0.22, 1, 0.36, 1) 2; }
