@@ -28,7 +28,7 @@ export function SectionHeading({
       )}
     >
       <p className="eyebrow lg:col-start-1">{eyebrow}</p>
-      <h2 className="text-4xl leading-[1.05] font-normal tracking-tight sm:text-5xl lg:col-start-1">{title}</h2>
+      <h2 className="text-4xl leading-[1.05] tracking-tight sm:text-5xl lg:col-start-1">{title}</h2>
       {description ? <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground lg:col-start-1">{description}</p> : null}
       {children ? <div className="mt-4 lg:col-start-2 lg:row-start-3 lg:mt-0 lg:justify-self-end">{children}</div> : null}
     </Reveal>

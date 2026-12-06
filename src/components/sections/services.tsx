@@ -45,7 +45,7 @@ export function Services() {
       <Reveal as="ol" className="list-rows numbered mt-14">
         {services.map((s) => (
           <li key={s.title} className="grid gap-2 py-7 sm:grid-cols-[4rem_1fr_1.2fr] sm:items-baseline sm:gap-8">
-            <h3 className="text-2xl font-normal tracking-tight sm:text-3xl">{s.title}</h3>
+            <h3 className="text-2xl tracking-tight sm:text-3xl">{s.title}</h3>
             <p className="leading-relaxed text-muted-foreground">{s.text}</p>
           </li>
         ))}

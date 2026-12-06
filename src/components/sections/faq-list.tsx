@@ -101,7 +101,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
               exit={{ opacity: 0, transition: { duration: 0.15 } }}
               className="border-border py-2"
             >
-                <AccordionTrigger className="py-6 font-heading text-xl font-normal hover:no-underline sm:text-2xl">
+                <AccordionTrigger className="py-6 font-heading text-lg font-semibold hover:no-underline sm:text-2xl">
                   <span>
                     {f.cat === "HR Day" ? (
                       <span className="mr-3 inline-block translate-y-[-0.2em] rounded-full bg-ember/12 px-2 py-0.5 align-middle font-sans text-[0.6rem] font-semibold tracking-wider text-ember-deep uppercase dark:text-ember">
@@ -121,7 +121,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
 
       {results.length === 0 ? (
         <div className="list-rows mt-6 py-10 text-center">
-          <p className="font-heading text-2xl">No questions match{query ? ` “${query}”` : ""}.</p>
+          <p className="font-heading text-2xl font-semibold">No questions match{query ? ` “${query}”` : ""}.</p>
           <p className="mt-2 text-muted-foreground">Ask us directly and we&apos;ll get back to you.</p>
           <div className="mt-5 flex justify-center gap-3">
             <button type="button" onClick={() => { setQuery(""); setCat("All"); }} className="h-11 rounded-full border border-border px-5 text-sm font-medium hover:bg-muted">

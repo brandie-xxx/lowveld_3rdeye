@@ -15,8 +15,8 @@
   --font-sans: var(--font-geist);
   /* Two families only: Coda (headings) and Geist (everything else, including figures). */
   --font-mono: var(--font-geist);
-  --font-heading: var(--font-coda);
-  --font-serif: var(--font-coda);
+  --font-heading: var(--font-geist);
+  --font-display: var(--font-coda);
 
   --color-forest: oklch(0.36 0.07 158);
   --color-forest-deep: oklch(0.22 0.045 160);
@@ -134,7 +134,7 @@
   }
   a, button, input, textarea, select, label { touch-action: manipulation; }
   h1, h2, h3, h4 {
-    @apply font-heading tracking-tight text-balance;
+    @apply font-heading font-semibold tracking-tight text-balance;
   }
   p { @apply text-pretty; }
   ::selection { @apply bg-ember/25 text-foreground; }

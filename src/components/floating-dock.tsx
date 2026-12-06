@@ -6,6 +6,7 @@ import { ArrowUpIcon, XIcon } from "lucide-react";
 import { useCountdown } from "@/lib/use-countdown";
 import { hrDay } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { Arrow } from "@/components/arrow";
 
 /**
  * Bottom-of-screen dock: once the visitor has scrolled past the HR Day section, a compact
@@ -57,44 +58,43 @@ export function FloatingDock() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={spring}
-            className="pointer-events-auto flex min-w-0 flex-1 items-center gap-3 rounded-full border border-white/10 bg-[oklch(0.18_0.025_45)] py-1.5 pr-1.5 pl-4 text-white sm:flex-none sm:pl-5"
+            className="pointer-events-auto flex min-w-0 flex-1 items-center gap-2 sm:flex-none"
           >
-            <span aria-hidden className="size-2 shrink-0 rounded-full bg-ember" />
-            <a href="#hr-day" className="min-w-0 flex-1 leading-tight sm:flex-none">
-              <span className="block truncate text-sm font-semibold">HR Day 2027</span>
-              <span className="block truncate font-mono text-[0.7rem] text-white/65 tabular-nums">
-                {c ? (
-                  c.done ? (
-                    "Happening today"
+            <div className="flex h-13 min-w-0 flex-1 items-center gap-3 rounded-full border border-white/10 bg-[oklch(0.18_0.025_45)] pr-2 pl-4 text-white sm:pl-5">
+              <span aria-hidden className="size-2 shrink-0 rounded-full bg-ember" />
+              <a href="#hr-day" className="min-w-0 flex-1 leading-tight sm:flex-none">
+                <span className="block truncate text-sm font-semibold">HR Day 2027</span>
+                <span className="block truncate font-mono text-[0.7rem] text-white/65 tabular-nums">
+                  {c ? (
+                    c.done ? (
+                      "Happening today"
+                    ) : (
+                      <>
+                        {c.days} days
+                        <span className="hidden sm:inline">
+                          {" "}
+                          · {String(c.hours).padStart(2, "0")}h {String(c.minutes).padStart(2, "0")}m
+                        </span>{" "}
+                        to go
+                      </>
+                    )
                   ) : (
-                    <>
-                      {c.days} days
-                      <span className="hidden sm:inline">
-                        {" "}
-                        · {String(c.hours).padStart(2, "0")}h {String(c.minutes).padStart(2, "0")}m
-                      </span>{" "}
-                      to go
-                    </>
-                  )
-                ) : (
-                  hrDay.dateLabel
-                )}
-              </span>
+                    hrDay.dateLabel
+                  )}
+                </span>
+              </a>
+              <button
+                type="button"
+                onClick={() => setDismissed(true)}
+                aria-label="Hide HR Day reminder"
+                className="grid size-8 shrink-0 place-items-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <XIcon className="size-4" />
+              </button>
+            </div>
+            <a href="#tickets" className="btn-ember h-13 shrink-0 px-5 text-sm sm:px-6">
+              Tickets <Arrow />
             </a>
-            <a
-              href="#tickets"
-              className="h-10 shrink-0 rounded-full bg-ember px-4 text-sm leading-10 font-semibold text-white transition-colors hover:bg-ember-deep sm:px-5"
-            >
-              Tickets
-            </a>
-            <button
-              type="button"
-              onClick={() => setDismissed(true)}
-              aria-label="Hide HR Day reminder"
-              className="grid size-8 shrink-0 place-items-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white"
-            >
-              <XIcon className="size-4" />
-            </button>
           </motion.aside>
         ) : null}
       </AnimatePresence>

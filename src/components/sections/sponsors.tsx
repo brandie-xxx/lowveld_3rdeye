@@ -87,11 +87,11 @@ export function Sponsors() {
             >
               {t.note}
             </span>
-            <h3 className="text-2xl font-normal tracking-tight">{t.name}</h3>
+            <h3 className="text-2xl tracking-tight">{t.name}</h3>
             <p className="mt-6 text-sm text-muted-foreground">
               {t.price ? (
                 <>
-                  <span className="mr-2 font-heading text-4xl font-extrabold text-foreground tabular-nums">
+                  <span className="mr-2 font-display text-4xl font-extrabold text-foreground tabular-nums">
                     {formatUsd(t.price)}
                   </span>
                   USD / ticket
@@ -124,7 +124,7 @@ export function Sponsors() {
         Headline and Gold benefits shown are indicative; final details and pricing are in the sponsor prospectus.
       </p>
 
-      <Reveal as="h3" className="mt-24 text-3xl font-normal tracking-tight sm:text-4xl">
+      <Reveal as="h3" className="mt-24 text-3xl tracking-tight sm:text-4xl">
         More Ways to Take Part
       </Reveal>
       <Reveal as="ul" className="list-rows mt-8">

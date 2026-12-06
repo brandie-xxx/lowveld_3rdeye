@@ -135,7 +135,7 @@ export function SiteHeader() {
                     className="relative mx-4 mt-4 block overflow-hidden rounded-3xl bg-[oklch(0.18_0.025_45)] p-5 text-white"
                   >
                     <span className="relative font-mono text-[0.65rem] tracking-[0.25em] text-ember uppercase">{hrDay.dateLabel}</span>
-                    <span className="relative mt-1 block font-heading text-xl">{hrDay.name}</span>
+                    <span className="relative mt-1 block font-heading text-xl font-semibold">{hrDay.name}</span>
                     <span className="relative mt-3 flex gap-4 font-mono text-sm tabular-nums">
                       {(
                         [
@@ -161,7 +161,7 @@ export function SiteHeader() {
                         className="group flex items-baseline gap-4 rounded-2xl px-4 py-3 transition-colors hover:bg-muted aria-[current]:bg-muted"
                       >
                         <span className="font-heading text-sm text-muted-foreground group-aria-[current]:text-ember">0{i + 1}</span>
-                        <span className="font-heading text-3xl">
+                        <span className="font-heading text-3xl font-semibold tracking-tight">
                           {item.label}
                         </span>
                       </a>

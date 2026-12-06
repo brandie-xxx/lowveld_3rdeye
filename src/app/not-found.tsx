@@ -13,7 +13,7 @@ export default function NotFound() {
       <LowveldScene palette={palettes.night} seed={404} className="absolute inset-0 -z-20 opacity-80" />
       <LowveldLogo variant="horizontal" tone="light" className="h-auto w-40" />
       <p className="mt-12 font-mono text-sm tracking-[0.3em] text-ember uppercase">Error 404</p>
-      <h1 className="mt-4 text-5xl leading-[1] font-normal sm:text-7xl">
+      <h1 className="mt-4 text-5xl leading-[1] sm:text-7xl">
         Lost in the <span className="text-gold">Bush</span>
       </h1>
       <p className="mt-6 max-w-md text-lg text-white/75">This page doesn&apos;t exist. Head back to the homepage.</p>

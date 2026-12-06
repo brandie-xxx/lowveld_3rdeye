@@ -49,7 +49,7 @@ export function HrDay() {
           <Reveal>
             <h2
               id="hr-day-title"
-              className="text-[clamp(2.3rem,5.4vw,5rem)] leading-[1.02] font-normal tracking-[-0.02em]"
+              className="text-[clamp(2.3rem,5.4vw,5rem)] leading-[1.02] tracking-[-0.035em]"
             >
               International HR Day <span className="text-ember">Zimbabwe {hrDay.edition}</span>
             </h2>
@@ -72,7 +72,7 @@ export function HrDay() {
           </Reveal>
 
           <Reveal as="p" delay={0.05} className="lg:text-right">
-            <span className="block font-heading text-[clamp(3.2rem,8vw,7rem)] leading-none tabular-nums">
+            <span className="block font-display text-[clamp(3.2rem,8vw,7rem)] leading-none tabular-nums">
               20<span className="text-ember">.</span>05<span className="text-ember">.</span>27
             </span>
             <span className="mt-3 block text-xs tracking-[0.28em] text-white/60 uppercase">
@@ -147,7 +147,7 @@ export function HrDay() {
         >
           <Reveal as="header" className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
             <p className="eyebrow eyebrow-ember sm:col-span-2">Tickets</p>
-            <h3 id="tickets-title" className="text-3xl font-normal tracking-tight sm:text-5xl">
+            <h3 id="tickets-title" className="text-3xl tracking-tight sm:text-5xl">
               Choose Your Ticket
             </h3>
             <p className="max-w-sm text-sm leading-relaxed text-white/60 sm:text-right">
@@ -175,7 +175,7 @@ export function HrDay() {
                 <p className="mt-8 text-sm text-white/60">
                   <span
                     className={cn(
-                      "mr-2 font-heading text-6xl font-extrabold tracking-tight text-white tabular-nums sm:text-7xl",
+                      "mr-2 font-display text-6xl font-extrabold tracking-tight text-white tabular-nums sm:text-7xl",
                       t.featured && "text-ember",
                     )}
                   >
@@ -209,7 +209,7 @@ export function HrDay() {
           as="header"
           className="mt-20 flex flex-col justify-between gap-4 border-t border-white/12 pt-14 sm:flex-row sm:items-end"
         >
-          <h3 className="text-3xl font-normal tracking-tight sm:text-4xl">What to Expect</h3>
+          <h3 className="text-3xl tracking-tight sm:text-4xl">What to Expect</h3>
           <p className="text-xs tracking-[0.2em] text-white/55 uppercase">Full programme & speakers announced soon</p>
         </Reveal>
         <Reveal as="ol" className="list-rows-dark numbered numbered-dark mt-10">

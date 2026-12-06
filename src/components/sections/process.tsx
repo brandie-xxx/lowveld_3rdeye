@@ -38,7 +38,7 @@ export function Process() {
         <Reveal as="ol" className="list-rows numbered">
           {steps.map((s) => (
             <li key={s.title} className="grid grid-cols-[3rem_1fr] gap-x-4 py-8 sm:grid-cols-[4rem_1fr] [&>:not(:first-child)]:col-start-2">
-              <h3 className="text-2xl font-normal tracking-tight sm:text-3xl">{s.title}</h3>
+              <h3 className="text-2xl tracking-tight sm:text-3xl">{s.title}</h3>
               <p className="mt-3 max-w-lg leading-relaxed text-muted-foreground">{s.text}</p>
               <p className="mt-4 text-xs font-medium tracking-wide text-muted-foreground uppercase">{s.tags}</p>
             </li>

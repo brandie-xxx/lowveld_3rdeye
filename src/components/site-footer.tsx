@@ -14,7 +14,7 @@ export async function SiteFooter() {
       <div className="shell sm:px-10">
         {/* Closing call to action */}
         <div className="flex flex-col justify-between gap-10 border-b border-white/10 pt-20 pb-16 sm:pt-28 lg:flex-row lg:items-end">
-          <h2 className="max-w-3xl text-5xl leading-[1] font-normal text-white sm:text-7xl">Ready When You Are</h2>
+          <h2 className="max-w-3xl text-5xl leading-[1] text-white sm:text-7xl">Ready When You Are</h2>
           <a href="#contact" data-intent="event" className="btn-light w-fit">
             Start planning <Arrow />
           </a>
@@ -48,10 +48,10 @@ export async function SiteFooter() {
       {/* Oversized wordmark */}
       <div
         aria-hidden
-        className="mx-4 aspect-[625/239] bg-white/[0.07] sm:mx-8 min-[98rem]:mx-auto min-[98rem]:max-w-[94rem]"
+        className="mx-4 aspect-[625/160] bg-white/[0.07] sm:mx-8 min-[98rem]:mx-auto min-[98rem]:max-w-[94rem]"
         style={{
-          maskImage: "url(/logos/lowveld-events-wordmark.svg)",
-          WebkitMaskImage: "url(/logos/lowveld-events-wordmark.svg)",
+          maskImage: "url(/logos/lowveld-wordmark.svg)",
+          WebkitMaskImage: "url(/logos/lowveld-wordmark.svg)",
           maskSize: "contain",
           WebkitMaskSize: "contain",
           maskRepeat: "no-repeat",

@@ -29,7 +29,7 @@ export function Partnership() {
 
         <Reveal delay={0.1}>
           <p className="eyebrow text-leaf dark:text-leaf">The Partnership</p>
-          <h2 className="mt-4 text-4xl leading-[1.05] font-normal tracking-tight sm:text-5xl">Two Firms, One Team</h2>
+          <h2 className="mt-4 text-4xl leading-[1.05] tracking-tight sm:text-5xl">Two Firms, One Team</h2>
           <p className="mt-6 text-lg leading-relaxed text-white/70">
             Lowveld Events runs the event. Third Eye Africa brings the HR and strategy depth, so every programme is
             built around what HR leaders actually need.
@@ -37,7 +37,7 @@ export function Partnership() {
           <dl className="list-rows-dark mt-10">
             {pillars.map((p) => (
               <div key={p.lead} className="grid gap-1 py-5 sm:grid-cols-[12rem_1fr] sm:gap-6">
-                <dt className="font-heading text-xl">{p.lead}</dt>
+                <dt className="font-heading text-xl font-semibold">{p.lead}</dt>
                 <dd className="leading-relaxed text-white/65">{p.text}</dd>
               </div>
             ))}
