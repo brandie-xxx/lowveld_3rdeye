@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+   Lowveld Events design tokens
+   Forest  #134630  (wordmark)      Leaf  #58A746 (tree icon)
+   Ember   #FF5A1F  (Third Eye Africa partner accent, used sparingly)
+------------------------------------------------------------------- */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-manrope);
+  --font-heading: var(--font-fraunces);
+  --font-serif: var(--font-fraunces);
+
+  --color-forest: oklch(0.36 0.07 158);
+  --color-forest-deep: oklch(0.22 0.045 160);
+  --color-forest-ink: oklch(0.17 0.03 160);
+  --color-leaf: oklch(0.66 0.15 140);
+  --color-leaf-soft: oklch(0.93 0.05 138);
+  --color-ivory: oklch(0.985 0.008 100);
+  --color-ember: oklch(0.68 0.2 40);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-brand: var(--brand);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 10s ease-in-out infinite;
+  --animate-spin-slower: spin 60s linear infinite;
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+:root {
+  --radius: 0.875rem;
+  --background: oklch(0.985 0.008 100);
+  --foreground: oklch(0.22 0.03 160);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.03 160);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.03 160);
+  --primary: oklch(0.36 0.07 158);
+  --primary-foreground: oklch(0.985 0.008 100);
+  --secondary: oklch(0.955 0.018 130);
+  --secondary-foreground: oklch(0.3 0.06 158);
+  --muted: oklch(0.955 0.014 120);
+  --muted-foreground: oklch(0.48 0.025 160);
+  --accent: oklch(0.93 0.05 138);
+  --accent-foreground: oklch(0.3 0.06 158);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.905 0.018 130);
+  --input: oklch(0.89 0.02 130);
+  --ring: oklch(0.66 0.15 140);
+  --brand: oklch(0.36 0.07 158);
+}
+
+.dark {
+  --background: oklch(0.165 0.025 160);
+  --foreground: oklch(0.955 0.012 110);
+  --card: oklch(0.205 0.03 160);
+  --card-foreground: oklch(0.955 0.012 110);
+  --popover: oklch(0.205 0.03 160);
+  --popover-foreground: oklch(0.955 0.012 110);
+  --primary: oklch(0.74 0.15 140);
+  --primary-foreground: oklch(0.17 0.03 160);
+  --secondary: oklch(0.25 0.035 160);
+  --secondary-foreground: oklch(0.94 0.02 120);
+  --muted: oklch(0.24 0.03 160);
+  --muted-foreground: oklch(0.73 0.025 150);
+  --accent: oklch(0.29 0.05 155);
+  --accent-foreground: oklch(0.94 0.02 120);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.74 0.15 140);
+  --brand: oklch(0.74 0.15 140);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth font-sans;
+    scroll-padding-top: 6rem;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight text-balance;
+    font-optical-sizing: auto;
+  }
+  p { @apply text-pretty; }
+  ::selection { @apply bg-leaf/30 text-foreground; }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-ring; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.32em] text-leaf;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-current opacity-70;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .glass {
+    @apply border border-white/15 bg-white/10 backdrop-blur-xl;
+  }
+}

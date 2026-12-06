@@ -1,37 +1,61 @@
 # Lowveld Events × Third Eye Africa
 
-Static website for **Lowveld Events** (primary brand), in partnership with **Third Eye Africa Consulting Group**.
+Marketing site for **Lowveld Events** (primary brand), in partnership with **Third Eye Africa Consulting Group**.
 
-No build step. Open `index.html`, or deploy the folder as-is (Vercel, Netlify, GitHub Pages).
+**Stack:** Next.js 16 (App Router, React 19, TypeScript) · Tailwind CSS v4 · shadcn/ui (Radix) · Motion · next-themes · lucide icons
+
+## Getting started
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+npm run lint
+```
+
+## Configuration
+
+Set these in `.env.local` or your hosting dashboard (e.g. Vercel):
+
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Public URL, used for SEO, the sitemap and social previews |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Inbox for enquiries. The form opens the visitor's email app pre-filled. Until set, it shows a "not connected yet" notice. |
 
 ## Structure
 
 ```
-index.html            single-page site
-css/styles.css        styles + brand colours
-js/main.js            mobile nav, contact form
-assets/favicon.svg
-assets/logos/         vector logos (see below)
-assets/logos/source/  original PDFs supplied
+src/app/                 layout, page, theme (globals.css), OG image, robots, sitemap, manifest, icon
+src/components/sections/ hero, services, process, events, partnership, faq, contact
+src/components/ui/       shadcn/ui primitives
+src/components/          header, footer, logos, theme toggle, reveal animation
+src/lib/site.ts          site name, nav, copy constants
+public/logos/            vector logos (SVG)
+brand/source/            original logo PDFs supplied (not served)
 ```
 
-## Logos (`assets/logos/`)
+## Brand
 
-The supplied PDFs were scans (raster JPEGs). These SVGs were traced from them into true vector paths.
+- Lowveld Events is always the lead logo. Third Eye Africa appears as the partner, smaller and second.
+- Colours: forest `#134630`, leaf `#58A746`, Third Eye ember `#FF5A1F` (accent only). Tokens are in `src/app/globals.css`.
+- Type: Fraunces (display), Manrope (body).
+- Light and dark themes follow the visitor's system setting, with a toggle in the header.
+
+### Logo files (`public/logos/`)
+
+The supplied PDFs were scans, so these SVGs were traced from them.
 
 | File | Use |
 |---|---|
-| `lowveld-events-logo.svg` | Primary stacked logo (icon + wordmark) |
-| `lowveld-events-logo-horizontal.svg` | Header / wide spaces |
-| `lowveld-events-icon.svg` | Tree icon only (favicon, avatars) |
-| `lowveld-events-wordmark.svg` | "Lowveld EVENTS" text only |
-| `*-white.svg` | Versions for dark backgrounds |
-| `third-eye-africa-logo.svg` | Partner logo (secondary) |
-| `third-eye-africa-icon.svg` | Partner mark only |
+| `lowveld-events-logo.svg` / `-white` | Primary stacked logo |
+| `lowveld-events-logo-horizontal.svg` / `-white` | Header and wide spaces |
+| `lowveld-events-icon.svg` / `-white` | Tree icon (favicon, avatars) |
+| `lowveld-events-wordmark.svg` | Wordmark only |
+| `third-eye-africa-logo.svg` / `-white` | Partner logo |
+| `third-eye-africa-icon.svg` | Partner mark |
 
-Brand colours: dark green `#134630`, green `#58A746`, Third Eye orange gradient `#FF8A5B → #FF4A00`.
+## To do
 
-## TODO
-
-- Replace placeholder events in the "What's on" section of `index.html`.
-- Set `CONTACT_EMAIL` in `js/main.js` so the enquiry form works.
+- Replace placeholder listings in `src/components/sections/events.tsx`.
+- Set `NEXT_PUBLIC_CONTACT_EMAIL`, or connect the form to an email service.
+- Add real event photography when available.
