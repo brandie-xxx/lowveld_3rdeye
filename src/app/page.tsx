@@ -1,6 +1,9 @@
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { Hero } from "@/components/sections/hero";
+import { Marquee } from "@/components/sections/marquee";
+import { Manifesto } from "@/components/sections/manifesto";
 import { Services } from "@/components/sections/services";
 import { Process } from "@/components/sections/process";
 import { Events } from "@/components/sections/events";
@@ -13,13 +16,15 @@ export default function Home() {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-background focus:px-5 focus:py-3 focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-full focus:bg-background focus:px-5 focus:py-3 focus:shadow-lg"
       >
         Skip to content
       </a>
       <SiteHeader />
       <main id="main">
         <Hero />
+        <Marquee />
+        <Manifesto />
         <Services />
         <Process />
         <Events />
@@ -28,6 +33,7 @@ export default function Home() {
         <Contact />
       </main>
       <SiteFooter />
+      <SmoothScroll />
     </>
   );
 }

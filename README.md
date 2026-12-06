@@ -2,7 +2,7 @@
 
 Marketing site for **Lowveld Events** (primary brand), in partnership with **Third Eye Africa Consulting Group**.
 
-**Stack:** Next.js 16 (App Router, React 19, TypeScript) · Tailwind CSS v4 · shadcn/ui (Radix) · Motion · next-themes · lucide icons
+**Stack:** Next.js 16 (App Router, React 19, TypeScript) · Tailwind CSS v4 · shadcn/ui (Radix) · Motion · Lenis smooth scroll · next-themes · lucide icons
 
 ## Getting started
 
@@ -26,7 +26,8 @@ Set these in `.env.local` or your hosting dashboard (e.g. Vercel):
 
 ```
 src/app/                 layout, page, theme (globals.css), OG image, robots, sitemap, manifest, icon
-src/components/sections/ hero, services, process, events, partnership, faq, contact
+src/components/sections/ hero, marquee, manifesto, services, process, events, partnership, faq, contact
+src/components/scene/    illustrated Lowveld landscape (SVG) + dusk/night/dawn palettes
 src/components/ui/       shadcn/ui primitives
 src/components/          header, footer, logos, theme toggle, reveal animation
 src/lib/site.ts          site name, nav, copy constants
@@ -53,6 +54,12 @@ The supplied PDFs were scans, so these SVGs were traced from them.
 | `lowveld-events-wordmark.svg` | Wordmark only |
 | `third-eye-africa-logo.svg` / `-white` | Partner logo |
 | `third-eye-africa-icon.svg` | Partner mark |
+
+## Design notes
+
+- **Hero scene:** an illustrated golden-hour Lowveld landscape (acacias, baobab, stretch tent, festoon lights, fireflies) drawn in SVG with scroll parallax. No photos needed, and it stays sharp at any size. The same scene, with night and dawn palettes, decorates the Weddings card and the event cards.
+- **Motion:** staggered headline entrance, rotating event word, scroll-linked manifesto text, sticky process timeline with a progress line, cursor spotlight cards and a hero partner badge. All of it respects "reduce motion".
+- **Navigation:** a floating pill header (light over the hero, solid afterwards), active-section highlight, scroll progress bar, back-to-top button and Lenis smooth scrolling.
 
 ## To do
 

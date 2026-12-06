@@ -1,3 +1,5 @@
+import { MessageCircleIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/reveal";
@@ -29,24 +31,24 @@ export function Faq() {
   return (
     <section id="faq" className="py-24 sm:py-32">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <SectionHeading
-          eyebrow="FAQ"
-          title="Questions, answered"
-          description={
-            <>
-              Can&apos;t find what you need?{" "}
-              <a href="#contact" className="font-medium text-foreground underline decoration-leaf underline-offset-4">
-                Ask us directly
-              </a>
-              .
-            </>
-          }
-        />
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <SectionHeading eyebrow="FAQ" title="Questions, answered" description="Everything you might want to know before we talk." />
+          <Reveal delay={0.1} className="mt-10 rounded-3xl border border-border bg-gradient-to-br from-card to-secondary p-7">
+            <span className="grid size-11 place-items-center rounded-2xl bg-primary text-primary-foreground">
+              <MessageCircleIcon className="size-5" />
+            </span>
+            <p className="mt-5 font-heading text-2xl">Still curious?</p>
+            <p className="mt-2 text-muted-foreground">Tell us about your event and we&apos;ll answer anything we haven&apos;t covered here.</p>
+            <Button asChild variant="outline" className="mt-6 h-11 rounded-full px-5">
+              <a href="#contact">Ask us directly</a>
+            </Button>
+          </Reveal>
+        </div>
         <Reveal delay={0.1}>
           <Accordion type="single" collapsible defaultValue="item-0" className="w-full">
             {faqs.map((f, i) => (
               <AccordionItem key={f.q} value={`item-${i}`} className="border-border py-2">
-                <AccordionTrigger className="py-5 font-heading text-xl font-normal hover:no-underline">{f.q}</AccordionTrigger>
+                <AccordionTrigger className="py-6 font-heading text-xl font-normal hover:no-underline sm:text-2xl">{f.q}</AccordionTrigger>
                 <AccordionContent className="pb-5 text-base leading-relaxed text-muted-foreground">{f.a}</AccordionContent>
               </AccordionItem>
             ))}

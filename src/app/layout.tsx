@@ -50,7 +50,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning className={`${fraunces.variable} ${manrope.variable}`}>
-      <body className="min-h-dvh">
+      <body className="grain min-h-dvh">
         <Providers>
           {children}
           <Toaster position="bottom-center" richColors closeButton />

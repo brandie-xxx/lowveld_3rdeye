@@ -1,128 +1,157 @@
-import Image from "next/image";
-import { ArrowRightIcon, CalendarHeartIcon, ClipboardCheckIcon, PaletteIcon } from "lucide-react";
+"use client";
+
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { ArrowDownIcon, ArrowRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { ThirdEyeLogo } from "@/components/logo";
-import { Reveal } from "@/components/reveal";
+import { LowveldScene } from "@/components/scene/lowveld-scene";
 
-const pillars = ["Weddings", "Corporate", "Festivals", "Private celebrations"];
+const words = ["weddings", "galas", "festivals", "celebrations", "launches"];
+const ease = [0.22, 1, 0.36, 1] as const;
 
-const floating = [
-  { icon: PaletteIcon, title: "Concept & design", text: "Styling, décor, experience", className: "left-[-1.5rem] top-[24%] animate-float" },
-  { icon: ClipboardCheckIcon, title: "Full production", text: "Suppliers, staging, logistics", className: "right-[-1.25rem] top-[52%] animate-float-slow" },
-  { icon: CalendarHeartIcon, title: "On the day", text: "Coordinated end to end", className: "left-[8%] bottom-[-1.25rem] animate-float" },
-];
+function RotatingWord() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((v) => (v + 1) % words.length), 2600);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <span className="relative grid overflow-hidden pb-[0.1em]">
+      {/* Reserve width for the longest word so the line never jumps */}
+      <span className="invisible col-start-1 row-start-1 italic">celebrations</span>
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={words[i]}
+          initial={{ y: "100%", opacity: 0, filter: "blur(8px)" }}
+          animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+          exit={{ y: "-100%", opacity: 0, filter: "blur(8px)" }}
+          transition={{ duration: 0.8, ease }}
+          className="text-gradient-gold col-start-1 row-start-1 italic"
+        >
+          {words[i]}
+        </motion.span>
+      </AnimatePresence>
+      <span className="sr-only">weddings, galas, festivals and celebrations</span>
+    </span>
+  );
+}
+
+function Line({ children, delay }: { children: React.ReactNode; delay: number }) {
+  return (
+    <span className="block overflow-hidden pb-[0.08em]">
+      <motion.span
+        className="block"
+        initial={{ y: "110%" }}
+        animate={{ y: "0%" }}
+        transition={{ duration: 1.1, delay, ease }}
+      >
+        {children}
+      </motion.span>
+    </span>
+  );
+}
 
 export function Hero() {
+  // Drive parallax from page scroll in pixels: exact at load, no layout measurement needed.
+  const { scrollY } = useScroll();
+  const scrollYProgress = useTransform(scrollY, [0, 900], [0, 1], { clamp: true });
+  const contentY = useTransform(scrollY, [0, 900], [0, 160]);
+  const contentOpacity = useTransform(scrollY, [0, 600], [1, 0]);
+  const sceneScale = useTransform(scrollY, [0, 900], [1, 1.12]);
+
   return (
-    <section id="top" className="relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 lg:pb-32">
-      {/* Atmosphere */}
-      <div aria-hidden className="absolute inset-0 -z-10">
-        <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]" />
-        <div className="absolute -top-40 right-[-10%] size-[42rem] rounded-full bg-leaf/20 blur-3xl dark:bg-leaf/10" />
-        <div className="absolute top-1/3 left-[-15%] size-[32rem] rounded-full bg-forest/10 blur-3xl dark:bg-forest/30" />
-      </div>
+    <section id="top" className="relative p-2 sm:p-3">
+      <div className="relative isolate flex h-[calc(100svh-1rem)] min-h-[640px] flex-col overflow-hidden rounded-[1.75rem] bg-forest-ink text-white sm:h-[calc(100svh-1.5rem)] sm:rounded-[2.25rem]">
+        {/* Scene */}
+        <motion.div
+          className="absolute inset-0 -z-10"
+          style={{ scale: sceneScale }}
+          initial={{ opacity: 0, scale: 1.08 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.8, ease }}
+        >
+          <LowveldScene progress={scrollYProgress} />
+        </motion.div>
+        {/* Legibility scrims */}
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-ink/85 via-forest-ink/35 to-transparent" />
+        <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-forest-ink/70 to-transparent" />
 
-      <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
-        <div>
-          <Reveal>
-            <Badge variant="outline" className="h-8 gap-2 rounded-full border-border bg-background/60 px-3.5 text-xs font-medium backdrop-blur">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-leaf opacity-60" />
-                <span className="relative inline-flex size-2 rounded-full bg-leaf" />
-              </span>
-              Lowveld Events × Third Eye Africa
-            </Badge>
-          </Reveal>
+        <motion.div
+          style={{ y: contentY, opacity: contentOpacity }}
+          className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pt-24 sm:px-10"
+        >
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease }}
+            className="glass inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-2 text-xs font-medium tracking-wide text-white/90"
+          >
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-gold opacity-70" />
+              <span className="relative inline-flex size-2 rounded-full bg-gold" />
+            </span>
+            Lowveld Events × Third Eye Africa
+          </motion.p>
 
-          <Reveal delay={0.08}>
-            <h1 className="mt-7 text-5xl leading-[0.98] font-light sm:text-6xl lg:text-[5.25rem]">
-              Unforgettable events,{" "}
-              <em className="font-normal text-forest italic dark:text-leaf">rooted</em> in the Lowveld.
-            </h1>
-          </Reveal>
+          <h1 className="mt-7 max-w-4xl text-[clamp(2.9rem,8.2vw,7.4rem)] leading-[0.95] font-light tracking-[-0.03em]">
+            <Line delay={0.35}>Unforgettable</Line>
+            <Line delay={0.5}>
+              <RotatingWord />
+            </Line>
+            <Line delay={0.65}>rooted in the Lowveld.</Line>
+          </h1>
 
-          <Reveal delay={0.16}>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              From intimate celebrations to large-scale festivals, we plan, design and produce events that people talk about
-              long after the last guest leaves.
-            </p>
-          </Reveal>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.95, ease }}
+            className="mt-8 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl"
+          >
+            We plan, design and produce events that people talk about long after the last light goes down.
+          </motion.p>
 
-          <Reveal delay={0.24} className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Button asChild className="group h-12 rounded-full px-7 text-base shadow-lg shadow-forest/20">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 1.1, ease }}
+            className="mt-10 flex flex-col gap-3 sm:flex-row"
+          >
+            <Button
+              asChild
+              className="group h-13 rounded-full bg-white px-7 text-base text-forest-ink shadow-[0_10px_40px_-10px_rgb(255_200_120/0.6)] hover:bg-gold hover:text-forest-ink"
+            >
               <a href="#contact">
                 Plan your event
-                <ArrowRightIcon data-icon="inline-end" className="transition-transform group-hover:translate-x-0.5" />
+                <ArrowRightIcon data-icon="inline-end" className="transition-transform group-hover:translate-x-1" />
               </a>
             </Button>
-            <Button asChild variant="outline" className="h-12 rounded-full px-7 text-base">
-              <a href="#services">Explore our services</a>
+            <Button asChild variant="ghost" className="glass h-13 rounded-full px-7 text-base text-white hover:bg-white/20 hover:text-white">
+              <a href="#services">Discover what we do</a>
             </Button>
-          </Reveal>
+          </motion.div>
+        </motion.div>
 
-          <Reveal delay={0.32}>
-            <ul className="mt-12 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-              {pillars.map((p) => (
-                <li key={p} className="flex items-center gap-2">
-                  <span aria-hidden className="size-1.5 rounded-full bg-leaf" />
-                  {p}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-
-        {/* Signature panel */}
-        <Reveal delay={0.15} y={40} className="relative mx-auto w-full max-w-md lg:max-w-none">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-forest via-forest-deep to-forest-ink shadow-2xl shadow-forest/30 ring-1 ring-white/10 dark:shadow-black/40 dark:ring-leaf/20">
-            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,oklch(0.66_0.15_140/0.35),transparent_55%)]" />
-            <div aria-hidden className="absolute inset-0 grid place-items-center">
-              {[88, 68, 48].map((s) => (
-                <span key={s} className="absolute rounded-full border border-white/10" style={{ width: `${s}%`, aspectRatio: "1" }} />
-              ))}
-              <span className="absolute aspect-square w-[88%] animate-spin-slower rounded-full border-t border-leaf/60" />
-            </div>
-            <div className="absolute inset-0 grid place-items-center">
-              <Image
-                src="/logos/lowveld-events-icon.svg"
-                alt=""
-                width={378}
-                height={469}
-                loading="eager"
-                className="w-[34%] drop-shadow-[0_10px_40px_oklch(0.66_0.15_140/0.45)]"
-              />
-            </div>
-            <div className="absolute inset-x-0 top-0 flex items-start justify-between p-7 text-white/80">
-              <span className="font-heading text-2xl text-white italic">Lowveld Events</span>
-              <span className="hidden text-[0.65rem] tracking-[0.3em] uppercase sm:block">Est. in the Lowveld</span>
-            </div>
+        {/* Bottom bar */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 1.4 }}
+          className="mx-auto flex w-full max-w-7xl items-end justify-between gap-6 px-5 pb-6 sm:px-10 sm:pb-8"
+        >
+          <a href="#manifesto" className="group flex items-center gap-3 text-xs tracking-[0.3em] text-white/70 uppercase">
+            <span className="relative grid h-12 w-7 place-items-start justify-center overflow-hidden rounded-full border border-white/30 pt-2">
+              <span className="block h-4 w-px animate-scroll-cue bg-white" />
+            </span>
+            <span className="hidden transition-colors group-hover:text-white sm:inline">Scroll to explore</span>
+            <ArrowDownIcon className="size-4 sm:hidden" />
+          </a>
+          <div className="glass flex items-center gap-4 rounded-2xl px-4 py-3">
+            <span className="hidden text-[0.65rem] tracking-[0.28em] text-white/70 uppercase sm:inline">In partnership with</span>
+            <ThirdEyeLogo tone="light" className="h-auto w-28 sm:w-32" />
           </div>
-
-          {floating.map(({ icon: Icon, title, text, className }) => (
-            <div
-              key={title}
-              className={`absolute hidden items-center gap-3 rounded-2xl border border-border/60 bg-background/85 p-3.5 pr-5 shadow-xl backdrop-blur-xl sm:flex ${className}`}
-            >
-              <span className="grid size-10 place-items-center rounded-xl bg-accent text-accent-foreground">
-                <Icon className="size-5" />
-              </span>
-              <span>
-                <span className="block text-sm font-semibold">{title}</span>
-                <span className="block text-xs text-muted-foreground">{text}</span>
-              </span>
-            </div>
-          ))}
-        </Reveal>
+        </motion.div>
       </div>
-
-      {/* Partner strip */}
-      <Reveal delay={0.4} className="mx-auto mt-24 max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col items-center justify-center gap-4 rounded-3xl border border-border/70 bg-card/60 px-6 py-5 backdrop-blur sm:flex-row sm:gap-8">
-          <span className="text-xs font-medium tracking-[0.28em] text-muted-foreground uppercase">In partnership with</span>
-          <ThirdEyeLogo className="h-auto w-40" />
-        </div>
-      </Reveal>
     </section>
   );
 }

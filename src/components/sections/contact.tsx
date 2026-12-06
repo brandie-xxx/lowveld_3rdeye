@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Reveal } from "@/components/reveal";
 import { eventTypes, site } from "@/lib/site";
 
@@ -17,15 +17,22 @@ const promises = [
   { icon: CheckCircle2Icon, title: "One team throughout", text: "From first idea to final farewell." },
 ];
 
+const guestRanges = ["Under 50", "50–150", "150–300", "300+"];
+
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
+
+const chip =
+  "h-10 rounded-full border border-border bg-background px-4 text-sm font-medium transition-all hover:border-leaf/60 hover:bg-background data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground";
 
 export function Contact() {
   const [type, setType] = useState<string>(eventTypes[0]);
+  const [guests, setGuests] = useState<string>("");
   const [errors, setErrors] = useState<Errors>({});
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
@@ -35,9 +42,9 @@ export function Contact() {
     if (!/^\S+@\S+\.\S+$/.test(email)) next.email = "Please enter a valid email address.";
     if (message.length < 10) next.message = "A few more details will help us plan.";
     setErrors(next);
-    if (Object.keys(next).length) {
-      const first = Object.keys(next)[0];
-      e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+    const first = Object.keys(next)[0];
+    if (first) {
+      form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
 
@@ -51,8 +58,8 @@ export function Contact() {
       `Email: ${email}`,
       `Phone: ${data.get("phone") || "-"}`,
       `Event type: ${type}`,
-      `Date: ${data.get("date") || "-"}`,
-      `Guests: ${data.get("guests") || "-"}`,
+      `Preferred date: ${data.get("date") || "-"}`,
+      `Guests: ${guests || "-"}`,
       "",
       message,
     ];
@@ -63,12 +70,13 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32">
-      <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        <Reveal>
+    <section id="contact" className="relative overflow-hidden py-24 sm:py-32">
+      <div aria-hidden className="absolute top-1/3 -right-40 -z-10 size-[36rem] rounded-full bg-leaf/10 blur-3xl" />
+      <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+        <Reveal className="lg:sticky lg:top-32 lg:self-start">
           <p className="eyebrow">Get in touch</p>
-          <h2 className="mt-4 text-4xl leading-[1.05] font-normal sm:text-5xl">
-            Let&apos;s plan something <em className="italic text-forest dark:text-leaf">unforgettable.</em>
+          <h2 className="mt-4 text-4xl leading-[1.05] font-normal sm:text-6xl">
+            Let&apos;s plan something <em className="text-forest italic dark:text-leaf">unforgettable.</em>
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
             Tell us a little about your event. The more we know, the better our first conversation will be.
@@ -92,10 +100,28 @@ export function Contact() {
           <form
             noValidate
             onSubmit={onSubmit}
-            className="rounded-[2rem] border border-border bg-card p-6 shadow-2xl shadow-forest/5 sm:p-10"
             aria-label="Event enquiry"
+            className="relative rounded-[2rem] border border-border bg-card/80 p-6 shadow-2xl shadow-forest/10 backdrop-blur sm:p-10"
           >
-            <div className="grid gap-5 sm:grid-cols-2">
+            <fieldset>
+              <legend className="text-sm font-medium">What are you planning?</legend>
+              <ToggleGroup
+                type="single"
+                value={type}
+                onValueChange={(v) => v && setType(v)}
+                spacing={2}
+                className="mt-3 flex flex-wrap justify-start"
+                aria-label="Event type"
+              >
+                {eventTypes.map((t) => (
+                  <ToggleGroupItem key={t} value={t} className={chip}>
+                    {t}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+            </fieldset>
+
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
               <Field id="name" label="Full name" error={errors.name}>
                 <Input id="name" name="name" autoComplete="name" placeholder="Your name" aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined} className="h-12 rounded-xl px-4" />
               </Field>
@@ -105,34 +131,44 @@ export function Contact() {
               <Field id="phone" label="Phone" optional>
                 <Input id="phone" name="phone" type="tel" autoComplete="tel" placeholder="Optional" className="h-12 rounded-xl px-4" />
               </Field>
-              <Field id="type" label="Event type">
-                <Select value={type} onValueChange={setType}>
-                  <SelectTrigger id="type" className="h-12! w-full rounded-xl px-4">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {eventTypes.map((t) => (
-                      <SelectItem key={t} value={t}>{t}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </Field>
               <Field id="date" label="Preferred date" optional>
                 <Input id="date" name="date" type="date" className="h-12 rounded-xl px-4" />
               </Field>
-              <Field id="guests" label="Guests" optional>
-                <Input id="guests" name="guests" type="number" min={1} inputMode="numeric" placeholder="Approx. number" className="h-12 rounded-xl px-4" />
-              </Field>
-              <div className="sm:col-span-2">
-                <Field id="message" label="Tell us about your event" error={errors.message}>
-                  <Textarea id="message" name="message" rows={5} placeholder="Vision, venue ideas, budget range…" aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined} className="min-h-32 rounded-xl px-4 py-3" />
-                </Field>
-              </div>
             </div>
-            <Button type="submit" className="group mt-8 h-12 w-full rounded-full text-base sm:w-auto sm:px-8">
-              Send enquiry
-              <ArrowRightIcon data-icon="inline-end" className="transition-transform group-hover:translate-x-0.5" />
-            </Button>
+
+            <fieldset className="mt-8">
+              <legend className="text-sm font-medium">
+                Guests <span className="font-normal text-muted-foreground">(optional)</span>
+              </legend>
+              <ToggleGroup
+                type="single"
+                value={guests}
+                onValueChange={setGuests}
+                spacing={2}
+                className="mt-3 flex flex-wrap justify-start"
+                aria-label="Number of guests"
+              >
+                {guestRanges.map((g) => (
+                  <ToggleGroupItem key={g} value={g} className={chip}>
+                    {g}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+            </fieldset>
+
+            <div className="mt-8">
+              <Field id="message" label="Tell us about your event" error={errors.message}>
+                <Textarea id="message" name="message" rows={5} placeholder="Vision, venue ideas, budget range…" aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined} className="min-h-36 rounded-xl px-4 py-3" />
+              </Field>
+            </div>
+
+            <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+              <p className="text-sm text-muted-foreground">We&apos;ll only use your details to reply to your enquiry.</p>
+              <Button type="submit" className="group h-13 w-full rounded-full px-8 text-base sm:w-auto">
+                Send enquiry
+                <ArrowRightIcon data-icon="inline-end" className="transition-transform group-hover:translate-x-1" />
+              </Button>
+            </div>
           </form>
         </Reveal>
       </div>

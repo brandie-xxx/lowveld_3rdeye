@@ -1,14 +1,15 @@
-import { CalendarIcon, ImageIcon, MapPinIcon } from "lucide-react";
+import { ArrowUpRightIcon, CalendarIcon, ImageIcon, MapPinIcon } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Badge } from "@/components/ui/badge";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/reveal";
+import { LowveldScene } from "@/components/scene/lowveld-scene";
+import { palettes } from "@/components/scene/palettes";
 
 // TODO: replace with real listings (or load them from a CMS / database).
 const upcoming = [
-  { title: "Event name", venue: "Venue to be announced", category: "Festival", hue: "from-forest to-leaf" },
-  { title: "Event name", venue: "Venue to be announced", category: "Gala", hue: "from-forest-ink to-forest" },
-  { title: "Event name", venue: "Venue to be announced", category: "Showcase", hue: "from-leaf/80 to-forest-deep" },
+  { title: "Event name", venue: "Venue to be announced", category: "Festival", palette: palettes.dusk, seed: 3 },
+  { title: "Event name", venue: "Venue to be announced", category: "Gala evening", palette: palettes.night, seed: 11 },
+  { title: "Event name", venue: "Venue to be announced", category: "Garden showcase", palette: palettes.dawn, seed: 17 },
 ];
 
 export function Events() {
@@ -19,7 +20,7 @@ export function Events() {
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <SectionHeading eyebrow="What's on" title="Upcoming events" description="Dates and tickets are announced here first." />
             <Reveal>
-              <TabsList className="h-11 rounded-full p-1">
+              <TabsList className="h-12 rounded-full p-1">
                 <TabsTrigger value="upcoming" className="rounded-full px-5">Upcoming</TabsTrigger>
                 <TabsTrigger value="past" className="rounded-full px-5">Past events</TabsTrigger>
               </TabsList>
@@ -30,14 +31,19 @@ export function Events() {
             <div className="grid gap-6 md:grid-cols-3">
               {upcoming.map((e, i) => (
                 <Reveal key={i} delay={i * 0.08}>
-                  <article className="group overflow-hidden rounded-3xl border border-border bg-card transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-forest/10">
-                    <div className={`relative aspect-[16/11] overflow-hidden bg-gradient-to-br ${e.hue}`}>
-                      <div aria-hidden className="bg-grid absolute inset-0 opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-                      <div aria-hidden className="absolute -right-10 -bottom-10 size-48 rounded-full border border-white/20 transition-transform duration-700 group-hover:scale-125" />
-                      <Badge className="absolute top-5 left-5 rounded-full bg-white/90 text-forest backdrop-blur">{e.category}</Badge>
-                      <div className="absolute bottom-5 left-5 rounded-2xl bg-black/20 px-4 py-2 text-white backdrop-blur-md">
-                        <span className="block font-heading text-2xl leading-none">TBA</span>
-                        <span className="text-[0.65rem] tracking-[0.25em] uppercase">Date</span>
+                  <article className="group relative overflow-hidden rounded-3xl border border-border bg-card transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-forest/15">
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <div className="absolute inset-0 transition-transform duration-[1.4s] ease-out group-hover:scale-110">
+                        <LowveldScene palette={e.palette} seed={e.seed} fireflies={false} tent={i !== 1} />
+                      </div>
+                      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                      <span className="glass absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-medium text-white">{e.category}</span>
+                      <span className="glass absolute top-4 right-4 grid size-9 place-items-center rounded-full text-white opacity-0 transition-all duration-500 group-hover:opacity-100">
+                        <ArrowUpRightIcon className="size-4" />
+                      </span>
+                      <div className="absolute bottom-4 left-4 text-white">
+                        <span className="block font-heading text-3xl leading-none font-light">TBA</span>
+                        <span className="text-[0.65rem] tracking-[0.25em] text-white/80 uppercase">Date</span>
                       </div>
                     </div>
                     <div className="p-7">
