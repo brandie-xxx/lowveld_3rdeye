@@ -65,22 +65,7 @@ export function FloatingDock() {
               <a href="#hr-day" className="min-w-0 flex-1 leading-tight sm:flex-none">
                 <span className="block truncate text-sm font-semibold">HR Day 2027</span>
                 <span className="block truncate font-mono text-[0.7rem] text-white/65 tabular-nums">
-                  {c ? (
-                    c.done ? (
-                      "Happening today"
-                    ) : (
-                      <>
-                        {c.days} days
-                        <span className="hidden sm:inline">
-                          {" "}
-                          · {String(c.hours).padStart(2, "0")}h {String(c.minutes).padStart(2, "0")}m
-                        </span>{" "}
-                        to go
-                      </>
-                    )
-                  ) : (
-                    hrDay.dateLabel
-                  )}
+                  {c ? (c.done ? "Happening today" : `${c.days} days to go`) : hrDay.dateLabel}
                 </span>
               </a>
               <button
