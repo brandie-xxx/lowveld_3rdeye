@@ -30,9 +30,9 @@ export default function Home() {
         <Services />
         <Process />
         <Events />
+        <Faq />
         <Sponsors />
         <Partnership />
-        <Faq />
         <Contact />
       </main>
       <SiteFooter />

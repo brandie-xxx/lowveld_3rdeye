@@ -32,7 +32,7 @@ export function HrDay() {
     <section
       id="hr-day"
       aria-labelledby="hr-day-title"
-      className="m-2 rounded-[2rem] bg-[oklch(0.18_0.025_45)] py-20 text-white sm:m-3 sm:py-24"
+      className="backdrop-night m-2 rounded-[2rem] py-20 text-white sm:m-3 sm:py-24"
     >
       <div className="shell sm:px-12">
         {/* Co-host lockup */}
@@ -90,15 +90,15 @@ export function HrDay() {
           role="timer"
           aria-live="off"
           aria-label={c ? `${c.days} days until ${hrDay.name}` : `Countdown to ${hrDay.dateLabel}`}
-          className="mt-14 grid grid-cols-4 divide-x divide-white/12 rounded-2xl border border-white/12"
+          className="mt-16 grid grid-cols-4 gap-4"
         >
           {units.map((u) => (
             <p
               key={u.label}
-              className="px-3 py-6 text-center font-mono text-3xl font-medium tabular-nums sm:py-8 sm:text-6xl"
+              className="font-hero text-4xl font-semibold tracking-[-0.02em] tabular-nums sm:text-7xl"
             >
               {u.value === undefined ? "--" : String(u.value).padStart(2, "0")}
-              <span className="mt-2 block font-sans text-[0.6rem] font-normal tracking-[0.25em] text-white/55 uppercase sm:text-xs">
+              <span className="mt-3 block font-sans text-[0.6rem] font-normal tracking-[0.25em] text-white/55 uppercase sm:text-xs">
                 {u.label}
               </span>
             </p>
@@ -169,7 +169,7 @@ export function HrDay() {
                 )}
               >
                 {t.featured ? (
-                  <span className="absolute top-8 right-8 rounded-full border border-ember px-3 py-1 text-[0.65rem] font-semibold tracking-wider text-ember uppercase sm:top-10 sm:right-10">
+                  <span className="mb-5 self-start rounded-full border border-ember px-3 py-1 text-[0.65rem] font-semibold tracking-wider text-ember uppercase sm:absolute sm:top-10 sm:right-10 sm:mb-0">
                     For exhibitors
                   </span>
                 ) : null}
@@ -178,7 +178,7 @@ export function HrDay() {
                 <p className="mt-8 text-sm text-white/60">
                   <span
                     className={cn(
-                      "mr-2 font-display text-6xl font-extrabold tracking-tight text-white tabular-nums sm:text-7xl",
+                      "mr-2 font-hero text-6xl font-semibold tracking-[-0.03em] text-white tabular-nums sm:text-7xl",
                       t.featured && "text-ember",
                     )}
                   >

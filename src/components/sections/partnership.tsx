@@ -13,7 +13,7 @@ const pillars = [
 
 export function Partnership() {
   return (
-    <section id="partnership" className="mx-2 my-12 rounded-[2rem] bg-forest-ink py-20 text-white sm:mx-3 sm:my-16 sm:py-24">
+    <section id="partnership" className="mx-2 my-12 backdrop-dawn rounded-[2rem] py-20 text-white sm:mx-3 sm:my-16 sm:py-24">
       <div className="shell grid gap-12 sm:px-14 lg:grid-cols-2 lg:gap-20">
         <Reveal>
           <p className="eyebrow text-leaf dark:text-leaf">The Partnership</p>

@@ -91,7 +91,7 @@ export function Sponsors() {
             <p className="mt-6 text-sm text-muted-foreground">
               {t.price ? (
                 <>
-                  <span className="mr-2 font-display text-4xl font-extrabold text-foreground tabular-nums">
+                  <span className="mr-2 font-hero text-4xl font-semibold tracking-[-0.02em] text-foreground tabular-nums">
                     {formatUsd(t.price)}
                   </span>
                   USD / ticket

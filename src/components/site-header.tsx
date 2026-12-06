@@ -9,7 +9,7 @@ import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTri
 import { LowveldLogo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useCountdown } from "@/lib/use-countdown";
-import { hrDay, nav, navFlat } from "@/lib/site";
+import { hrDay, nav } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
@@ -37,12 +37,14 @@ export function SiteHeader() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    const sections = ["#top", ...navFlat.map((n) => n.href)]
+    const sections = ["#top", ...nav.map((n) => n.href), "#faq"]
       .map((href) => document.querySelector<HTMLElement>(href))
       .filter((el): el is HTMLElement => Boolean(el));
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id === "top" ? "" : `#${e.target.id}`);
+        // The FAQ sits under Events, so it lights up Events in the menu.
+        for (const e of entries)
+          if (e.isIntersecting) setActive(e.target.id === "top" ? "" : e.target.id === "faq" ? "#events" : `#${e.target.id}`);
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
@@ -62,9 +64,9 @@ export function SiteHeader() {
       />
       <header
         className={cn(
-          "fixed inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] z-50 mx-auto flex h-16 max-w-6xl items-center justify-between rounded-2xl border pr-2 pl-5 transition-[translate,background-color,border-color,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:translate-y-0 sm:inset-x-6 sm:top-5 sm:pl-6",
-          solid ? "border-border bg-background/80 backdrop-blur-xl" : "border-white/10 bg-white/5 text-white backdrop-blur-md",
-          hidden && !menuOpen && "-translate-y-[calc(100%+2rem)]",
+          "fixed inset-x-0 top-0 z-50 flex h-[calc(4.5rem+env(safe-area-inset-top))] items-center justify-between border-b px-5 pt-[env(safe-area-inset-top)] transition-[translate,background-color,border-color,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:translate-y-0 sm:px-8 xl:px-[calc((100%-80rem)/2+2rem)]",
+          solid ? "border-border bg-background" : "border-transparent text-white",
+          hidden && !menuOpen && "-translate-y-full",
         )}
       >
           <a href="#top" aria-label="Lowveld Events, back to top" className="rounded-md">
@@ -72,45 +74,25 @@ export function SiteHeader() {
           </a>
 
           <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
-            {nav.map((item) => {
-              const link = (href: string, label: string, extra?: string) => (
-                <a
-                  key={href}
-                  href={href}
-                  aria-current={active === href ? "true" : undefined}
-                  className={cn(
-                    "block px-3.5 py-2 text-sm font-medium transition-colors",
-                    active === href
-                      ? solid
-                        ? "text-ember-deep dark:text-ember"
-                        : "text-gold"
-                      : solid
-                        ? "text-muted-foreground hover:text-foreground"
-                        : "text-white/75 hover:text-white",
-                    extra,
-                  )}
-                >
-                  {label}
-                </a>
-              );
-              if (!item.children) return link(item.href, item.label);
-              // A small menu under Events (FAQ), opened on hover or keyboard focus.
-              return (
-                <div key={item.href} className="group relative">
-                  {link(item.href, item.label)}
-                  <ul
-                    className={cn(
-                      "invisible absolute top-full left-0 min-w-40 translate-y-1 rounded-xl border p-1 opacity-0 transition-[opacity,translate,visibility] group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100",
-                      solid ? "border-border bg-background" : "border-white/10 bg-forest-ink",
-                    )}
-                  >
-                    {item.children.map((child) => (
-                      <li key={child.href}>{link(child.href, child.label, "rounded-lg")}</li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
+            {nav.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={active === item.href ? "true" : undefined}
+                className={cn(
+                  "px-3.5 py-2 text-sm font-medium transition-colors",
+                  active === item.href
+                    ? solid
+                      ? "text-ember-deep dark:text-ember"
+                      : "text-gold"
+                    : solid
+                      ? "text-muted-foreground hover:text-foreground"
+                      : "text-white/75 hover:text-white",
+                )}
+              >
+                {item.label}
+              </a>
+            ))}
           </nav>
 
           <div className={cn("flex items-center gap-1", !solid && "[&_button]:text-white [&_button:hover]:bg-white/15")}>
@@ -153,7 +135,7 @@ export function SiteHeader() {
                         ] as const
                       ).map(([u, v]) => (
                         <span key={u}>
-                          <span className="text-2xl">{v === undefined ? "--" : String(v).padStart(2, "0")}</span>
+                          <span className="font-hero text-2xl font-semibold">{v === undefined ? "--" : String(v).padStart(2, "0")}</span>
                           <span className="ml-0.5 text-white/55">{u}</span>
                         </span>
                       ))}
@@ -161,7 +143,7 @@ export function SiteHeader() {
                   </a>
                 </SheetClose>
                 <nav aria-label="Mobile" className="flex flex-col p-4">
-                  {[...nav, { href: "#contact", label: "Contact", children: undefined }].map((item, i) => [
+                  {[...nav, { href: "#contact", label: "Contact" }].map((item, i) => (
                     <SheetClose asChild key={item.href}>
                       <a
                         href={item.href}
@@ -171,19 +153,8 @@ export function SiteHeader() {
                         <span className="font-heading text-sm text-muted-foreground group-aria-[current]:text-ember">0{i + 1}</span>
                         <span className="font-heading text-3xl font-semibold tracking-tight">{item.label}</span>
                       </a>
-                    </SheetClose>,
-                    ...(item.children ?? []).map((child) => (
-                      <SheetClose asChild key={child.href}>
-                        <a
-                          href={child.href}
-                          aria-current={active === child.href ? "true" : undefined}
-                          className="-mt-1 pb-3 pl-[3.75rem] text-xl font-medium text-muted-foreground transition-colors hover:text-ember-deep aria-[current]:text-ember-deep dark:hover:text-ember dark:aria-[current]:text-ember"
-                        >
-                          {child.label}
-                        </a>
-                      </SheetClose>
-                    )),
-                  ])}
+                    </SheetClose>
+                  ))}
                 </nav>
                 <div className="mt-auto space-y-6 border-t border-border p-6">
                   <SheetClose asChild>

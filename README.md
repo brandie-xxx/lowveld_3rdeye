@@ -40,7 +40,7 @@ brand/source/            original logo PDFs supplied (not served)
 - Lowveld Events is always the lead logo. Third Eye Africa appears as the partner, smaller and second.
 - Colours: forest `#134630`, leaf `#58A746`, Third Eye ember `#FF5A1F` (accent only). Tokens are in `src/app/globals.css`.
 - Colour balance: Lowveld greens lead, and Third Eye ember runs through the site as the second voice (HR Day section, sponsor tier, accents, the leaf → gold → ember blend). Utilities: `text-gradient-brand`, `bg-brand-blend`, `text-gradient-ember`, `eyebrow-ember`.
-- Type: **Geist** for everything, with headings, subheadings and the hero in semibold, plus **Coda** only for the big display figures (ticket prices, the 20/05/27 date) at 800. Two families; both load through `next/font` in `src/app/layout.tsx`. Emphasis uses solid colour rather than slant.
+- Type: two families, both loaded through `next/font` in `src/app/layout.tsx`. **Geist** for section headings, subheadings and body copy; **Miranda Sans** for the hero headline and every display figure (the 20/05/27 date, the countdown and ticket prices). Use the `font-heading` and `font-hero` utilities; emphasis uses solid colour rather than slant.
 - Light and dark themes follow the visitor's system setting, with a toggle in the header.
 
 ### Logo files (`public/logos/`)
@@ -69,10 +69,11 @@ All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue 
 
 - **One smart enquiry form.** Every call to action carries `data-intent` (`attend`, `sponsor`, `speak`, `event`) and optionally `data-intent-option`, so clicking e.g. "Request the prospectus" on the Gold tier scrolls to the form with *Sponsor or exhibit → Gold sponsor* already chosen. Client code can call `requestEnquiry()` from `src/lib/enquiry.ts`.
 - **Adaptive questions.** The form only asks what each visitor type needs (organisation and role for HR Day, organisation, date and delegate numbers for HR events), validates when a field is left, autosaves a draft on the device, and offers to restore it on the next visit. After sending, a confirmation panel gives a copy-to-clipboard fallback in case the email app doesn't open.
-- **Navigation.** Upcoming (HR Day), Tickets, Services, Events (with FAQ underneath) and Sponsors; the header shows the Lowveld mark only, with the full logo in the menu, footer and 404 page.
+- **Navigation.** Upcoming (HR Day), Tickets, Services, Events and Sponsors; the header shows the Lowveld mark only, with the full logo in the menu, footer and 404 page. The FAQ sits on the page directly under Events (not in the menu) and is linked from the footer.
 - **Floating HR Day dock.** After the HR Day section, a compact live countdown with a Register button follows the visitor until they reach the form; it can be dismissed. It sits beside back-to-top and respects the phone's safe area.
 - **Header** tucks away while reading down and returns on scroll up; the mobile menu carries a live countdown and highlights the current section.
 - **FAQ** has search with highlighted matches and topic filters.
+- **Panel backdrops.** The HR Day, Partnership and footer panels carry a scene image (`public/images/backdrop-*.jpg`) pinned to the bottom and faded into the panel colour (`.backdrop-night/-dawn/-dusk` in `globals.css`). They are stand-ins rendered from the site illustration; swap in real event photography at the same file names.
 - **Theme switch** reveals the new theme as a circle growing from the toggle (skipped for reduced motion).
 - Branded 404 page, share sheet support, and touch, keyboard and screen reader friendly controls throughout.
 
@@ -86,7 +87,7 @@ All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue 
 - **Lean markup:** sections carry their own layout (`shell` class) instead of nesting wrappers; `<Reveal as="ol">`, `as="article"` etc. animate the element itself; row numbers come from the CSS `numbered` counter; the landscape scene draws stars, lights and poles as shared paths.
 - **Copy:** short, specific sentences. No emoji.
 - **Motion:** a quiet fade-up on entry and the hero parallax. All of it respects "reduce motion".
-- **Navigation:** a floating pill header (light over the hero, solid afterwards), active-section highlight, a flat scroll progress line, back-to-top button and Lenis smooth scrolling.
+- **Navigation:** a flat full-width header bar (transparent over the hero, solid with a hairline afterwards), active-section highlight, a flat scroll progress line, back-to-top button and Lenis smooth scrolling.
 - **Logos:** the Third Eye Africa logo appears once, in the hero. Everywhere else the partnership is named in text.
 - **HR Day image:** `public/images/hr-day-2027.jpg` is a stand-in rendered from the illustration; replace it with a real event photo (4:3, dark at the top so the date stays readable).
 - **Header:** active section is shown by coloured text, and "Plan your event" is a text link, not a filled button.
