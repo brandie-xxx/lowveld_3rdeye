@@ -52,18 +52,18 @@ export function HrDay() {
               A day for the people who look after people. HR leaders, practitioners and partners from across the
               country, together on 20 May, International HR Day.
             </p>
-            <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-white/60">
+            <p className="mt-4 text-sm text-white/60">
               This year&apos;s global message: <q className="text-white/85">Lead change. Keep it human.</q>
-              <button
-                type="button"
-                onClick={() => copyText(hrDay.hashtag, "Hashtag")}
-                aria-label={`Copy hashtag ${hrDay.hashtag}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-2.5 py-0.5 text-xs transition-colors hover:border-white/50 hover:text-white"
-              >
-                {hrDay.hashtag}
-                <CopyIcon className="size-3" strokeWidth={1.5} />
-              </button>
             </p>
+            <button
+              type="button"
+              onClick={() => copyText(hrDay.hashtag, "Hashtag")}
+              aria-label={`Copy hashtag ${hrDay.hashtag}`}
+              className="mt-6 inline-flex items-center gap-2.5 rounded-xl border border-ember/60 bg-ember/10 px-4 py-2.5 text-lg font-semibold text-ember transition-colors hover:border-ember hover:bg-ember/20 sm:text-xl"
+            >
+              {hrDay.hashtag}
+              <CopyIcon className="size-4" strokeWidth={1.75} />
+            </button>
           </Reveal>
 
           {/* Event image with the date laid over it. Swap public/images/hr-day-2027.jpg for a real photo. */}
@@ -75,13 +75,11 @@ export function HrDay() {
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
             />
-            <figcaption className="absolute inset-x-0 top-0 p-6 sm:p-8">
-              <span className="block font-display text-[clamp(3rem,7vw,5.5rem)] leading-none tabular-nums">
-                20<span className="text-ember">/</span>05<span className="text-ember">/</span>27
-              </span>
-              <span className="mt-3 block text-xs tracking-[0.28em] text-white/75 uppercase">
-                Thursday · {hrDay.dateLabel}
-              </span>
+            <figcaption
+              aria-label={`Thursday, ${hrDay.dateLabel}`}
+              className="absolute inset-x-0 bottom-0 bg-[oklch(0.18_0.025_45)]/85 px-6 py-5 font-hero text-[clamp(3rem,7vw,5.5rem)] leading-none font-semibold tracking-[-0.02em] tabular-nums sm:px-8 sm:py-6"
+            >
+              20<span className="text-ember">/</span>05<span className="text-ember">/</span>27
             </figcaption>
           </Reveal>
         </div>

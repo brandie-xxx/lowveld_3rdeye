@@ -69,7 +69,7 @@ All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue 
 
 - **One smart enquiry form.** Every call to action carries `data-intent` (`attend`, `sponsor`, `speak`, `event`) and optionally `data-intent-option`, so clicking e.g. "Request the prospectus" on the Gold tier scrolls to the form with *Sponsor or exhibit → Gold sponsor* already chosen. Client code can call `requestEnquiry()` from `src/lib/enquiry.ts`.
 - **Adaptive questions.** The form only asks what each visitor type needs (organisation and role for HR Day, organisation, date and delegate numbers for HR events), validates when a field is left, autosaves a draft on the device, and offers to restore it on the next visit. After sending, a confirmation panel gives a copy-to-clipboard fallback in case the email app doesn't open.
-- **Quick menu.** Press `⌘K` / `Ctrl K` or `/` (or the search icon) to jump to a section, register, request the prospectus, add HR Day to a calendar, share, copy the hashtag, or switch theme.
+- **Navigation.** Upcoming (HR Day), Tickets, Services, Events (with FAQ underneath) and Sponsors; the header shows the Lowveld mark only, with the full logo in the menu, footer and 404 page.
 - **Floating HR Day dock.** After the HR Day section, a compact live countdown with a Register button follows the visitor until they reach the form; it can be dismissed. It sits beside back-to-top and respects the phone's safe area.
 - **Header** tucks away while reading down and returns on scroll up; the mobile menu carries a live countdown and highlights the current section.
 - **FAQ** has search with highlighted matches and topic filters.

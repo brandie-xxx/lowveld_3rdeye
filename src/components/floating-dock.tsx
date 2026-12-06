@@ -62,10 +62,10 @@ export function FloatingDock() {
           >
             <div className="flex h-13 min-w-0 flex-1 items-center gap-3 rounded-full border border-white/10 bg-[oklch(0.18_0.025_45)] pr-2 pl-4 text-white sm:pl-5">
               <span aria-hidden className="size-2 shrink-0 rounded-full bg-ember" />
-              <a href="#hr-day" className="min-w-0 flex-1 leading-tight sm:flex-none">
-                <span className="block truncate text-sm font-semibold">HR Day 2027</span>
-                <span className="block truncate font-mono text-[0.7rem] text-white/65 tabular-nums">
-                  {c ? (c.done ? "Happening today" : `${c.days} days to go`) : hrDay.dateLabel}
+              <a href="#hr-day" className="min-w-0 flex-1 truncate text-sm font-semibold sm:flex-none">
+                HR Day 2027
+                <span className="ml-2 font-mono text-xs font-normal text-white/65 tabular-nums">
+                  {c ? (c.done ? "today" : `${c.days} days`) : hrDay.dateLabel}
                 </span>
               </a>
               <button

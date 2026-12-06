@@ -1,6 +1,6 @@
 import { Arrow } from "@/components/arrow";
 import { LowveldLogo } from "@/components/logo";
-import { nav, site } from "@/lib/site";
+import { navFlat, site } from "@/lib/site";
 
 async function getYear() {
   "use cache";
@@ -28,7 +28,7 @@ export async function SiteFooter() {
           <nav aria-label="Footer">
             <h2 className="text-xs font-semibold tracking-[0.28em] text-white uppercase">Explore</h2>
             <ul className="mt-5 space-y-3">
-              {[...nav, { href: "#contact", label: "Contact" }].map((n) => (
+              {[...navFlat, { href: "#contact", label: "Contact" }].map((n) => (
                 <li key={n.href}>
                   <a href={n.href} className="transition-colors hover:text-white">
                     {n.label}

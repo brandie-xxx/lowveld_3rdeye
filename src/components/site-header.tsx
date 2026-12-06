@@ -8,9 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { LowveldLogo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { CommandMenu } from "@/components/command-menu";
 import { useCountdown } from "@/lib/use-countdown";
-import { hrDay, nav } from "@/lib/site";
+import { hrDay, nav, navFlat } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
@@ -38,7 +37,7 @@ export function SiteHeader() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    const sections = ["#top", ...nav.map((n) => n.href)]
+    const sections = ["#top", ...navFlat.map((n) => n.href)]
       .map((href) => document.querySelector<HTMLElement>(href))
       .filter((el): el is HTMLElement => Boolean(el));
     const io = new IntersectionObserver(
@@ -69,40 +68,52 @@ export function SiteHeader() {
         )}
       >
           <a href="#top" aria-label="Lowveld Events, back to top" className="rounded-md">
-            {solid ? (
-              <LowveldLogo variant="horizontal" eager className="h-auto w-36" />
-            ) : (
-              <LowveldLogo variant="horizontal" tone="light" eager className="h-auto w-36" />
-            )}
+            <LowveldLogo variant="icon" tone={solid ? "auto" : "dark"} eager className="h-10 w-auto" />
           </a>
 
           <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
             {nav.map((item) => {
-              const isActive = active === item.href;
-              return (
+              const link = (href: string, label: string, extra?: string) => (
                 <a
-                  key={item.href}
-                  href={item.href}
-                  aria-current={isActive ? "true" : undefined}
+                  key={href}
+                  href={href}
+                  aria-current={active === href ? "true" : undefined}
                   className={cn(
-                    "px-3.5 py-2 text-sm font-medium transition-colors",
-                    isActive
+                    "block px-3.5 py-2 text-sm font-medium transition-colors",
+                    active === href
                       ? solid
                         ? "text-ember-deep dark:text-ember"
                         : "text-gold"
                       : solid
                         ? "text-muted-foreground hover:text-foreground"
                         : "text-white/75 hover:text-white",
+                    extra,
                   )}
                 >
-                  {item.label}
+                  {label}
                 </a>
+              );
+              if (!item.children) return link(item.href, item.label);
+              // A small menu under Events (FAQ), opened on hover or keyboard focus.
+              return (
+                <div key={item.href} className="group relative">
+                  {link(item.href, item.label)}
+                  <ul
+                    className={cn(
+                      "invisible absolute top-full left-0 min-w-40 translate-y-1 rounded-xl border p-1 opacity-0 transition-[opacity,translate,visibility] group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100",
+                      solid ? "border-border bg-background" : "border-white/10 bg-forest-ink",
+                    )}
+                  >
+                    {item.children.map((child) => (
+                      <li key={child.href}>{link(child.href, child.label, "rounded-lg")}</li>
+                    ))}
+                  </ul>
+                </div>
               );
             })}
           </nav>
 
           <div className={cn("flex items-center gap-1", !solid && "[&_button]:text-white [&_button:hover]:bg-white/15")}>
-            <CommandMenu className={solid ? "text-muted-foreground hover:bg-muted hover:text-foreground" : "text-white hover:bg-white/15"} />
             <ThemeToggle />
             <a
               href="#contact"
@@ -150,7 +161,7 @@ export function SiteHeader() {
                   </a>
                 </SheetClose>
                 <nav aria-label="Mobile" className="flex flex-col p-4">
-                  {[...nav, { href: "#contact", label: "Contact" }].map((item, i) => (
+                  {[...nav, { href: "#contact", label: "Contact", children: undefined }].map((item, i) => [
                     <SheetClose asChild key={item.href}>
                       <a
                         href={item.href}
@@ -158,12 +169,21 @@ export function SiteHeader() {
                         className="group flex items-baseline gap-4 px-4 py-3 transition-colors hover:text-ember-deep aria-[current]:text-ember-deep dark:hover:text-ember dark:aria-[current]:text-ember"
                       >
                         <span className="font-heading text-sm text-muted-foreground group-aria-[current]:text-ember">0{i + 1}</span>
-                        <span className="font-heading text-3xl font-semibold tracking-tight">
-                          {item.label}
-                        </span>
+                        <span className="font-heading text-3xl font-semibold tracking-tight">{item.label}</span>
                       </a>
-                    </SheetClose>
-                  ))}
+                    </SheetClose>,
+                    ...(item.children ?? []).map((child) => (
+                      <SheetClose asChild key={child.href}>
+                        <a
+                          href={child.href}
+                          aria-current={active === child.href ? "true" : undefined}
+                          className="-mt-1 pb-3 pl-[3.75rem] text-xl font-medium text-muted-foreground transition-colors hover:text-ember-deep aria-[current]:text-ember-deep dark:hover:text-ember dark:aria-[current]:text-ember"
+                        >
+                          {child.label}
+                        </a>
+                      </SheetClose>
+                    )),
+                  ])}
                 </nav>
                 <div className="mt-auto space-y-6 border-t border-border p-6">
                   <SheetClose asChild>

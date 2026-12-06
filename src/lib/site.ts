@@ -10,14 +10,19 @@ export const site = {
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
 } as const;
 
-export const nav = [
-  { href: "#hr-day", label: "HR Day 2027" },
+export type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
+
+/** Header navigation. FAQ sits under Events. */
+export const nav: NavItem[] = [
+  { href: "#hr-day", label: "Upcoming" },
   { href: "#tickets", label: "Tickets" },
   { href: "#services", label: "Services" },
-  { href: "#events", label: "Events" },
+  { href: "#events", label: "Events", children: [{ href: "#faq", label: "FAQ" }] },
   { href: "#sponsors", label: "Sponsors" },
-  { href: "#faq", label: "FAQ" },
-] as const;
+];
+
+/** Every nav destination in one flat list (footer, mobile menu, section tracking). */
+export const navFlat = nav.flatMap((n) => [{ href: n.href, label: n.label }, ...(n.children ?? [])]);
 
 export const eventTypes = [
   "HR conference / summit",
