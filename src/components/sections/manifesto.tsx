@@ -8,14 +8,18 @@ import { cn } from "@/lib/utils";
 const text =
   "We believe the best events feel *effortless.* That's because every detail behind them was anything but. From the first idea to the final farewell, we sweat the details so you can *savour* the moment.";
 
+// "savour" takes the Third Eye ember; "effortless" the Lowveld green.
+const isEmberWord = (w: string) => w.includes("savour");
+
 function Word({ word, range, progress }: { word: string; range: [number, number]; progress: MotionValue<number> }) {
   const accent = word.startsWith("*");
+  const ember = isEmberWord(word);
   const clean = word.replace(/\*/g, "");
   const opacity = useTransform(progress, range, [0.14, 1]);
   const y = useTransform(progress, range, [6, 0]);
   return (
     <span className="relative mr-[0.25em] inline-block">
-      <motion.span style={{ opacity, y }} className={cn("inline-block", accent && "text-forest italic dark:text-leaf")}>
+      <motion.span style={{ opacity, y }} className={cn("inline-block", accent && (ember ? "text-ember italic" : "text-forest italic dark:text-leaf"))}>
         {clean}
       </motion.span>
     </span>

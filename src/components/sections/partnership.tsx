@@ -31,13 +31,16 @@ export function Partnership() {
                 ×
               </span>
             </div>
-            <ThirdEyeLogo tone="light" className="h-auto w-40 sm:w-44" />
+            <div className="relative grid place-items-center">
+              <span aria-hidden className="absolute size-52 rounded-full bg-ember/15 blur-2xl" />
+              <ThirdEyeLogo tone="light" className="relative h-auto w-44 sm:w-48" />
+            </div>
           </Reveal>
 
           <Reveal delay={0.1}>
             <p className="eyebrow text-leaf">The partnership</p>
             <h2 className="mt-4 text-4xl leading-[1.05] font-light sm:text-6xl">
-              Creative production, <em className="text-gradient-gold italic">strategic depth.</em>
+              Creative production, <em className="text-gradient-ember italic">strategic depth.</em>
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-white/70">
               Together we deliver events that are as well run as they are memorable, with the creativity to wow your guests

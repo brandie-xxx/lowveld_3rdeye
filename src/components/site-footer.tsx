@@ -20,7 +20,7 @@ export async function SiteFooter() {
         <div className="mx-auto max-w-7xl px-5 pt-20 sm:px-10 sm:pt-28">
           <div className="flex flex-col justify-between gap-10 border-b border-white/10 pb-16 lg:flex-row lg:items-end">
             <h2 className="max-w-3xl text-5xl leading-[1] font-light text-white sm:text-7xl">
-              Ready when <em className="text-gradient-gold italic">you are.</em>
+              Ready when <em className="text-gradient-brand italic">you are.</em>
             </h2>
             <Button
               asChild

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { site } from "@/lib/site";
@@ -13,8 +13,16 @@ const fraunces = Fraunces({
   display: "swap",
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+// Type system: Fraunces (display, echoes the Lowveld wordmark), Geist (UI and body),
+// Geist Mono (dates, countdowns, agenda times). See README for alternatives.
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -33,7 +41,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: site.name,
     description: site.description,
-    locale: "en_ZA",
+    locale: "en_ZW",
   },
   twitter: { card: "summary_large_image", title: site.name, description: site.description },
   robots: { index: true, follow: true },
@@ -49,7 +57,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${fraunces.variable} ${manrope.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${fraunces.variable} ${geist.variable} ${geistMono.variable}`}>
       <body className="grain min-h-dvh">
         <Providers>
           {children}

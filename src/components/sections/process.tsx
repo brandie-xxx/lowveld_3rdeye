@@ -44,7 +44,7 @@ export function Process() {
           <Reveal>
             <p className="eyebrow">How we work</p>
             <h2 className="mt-4 text-4xl leading-[1.05] font-normal sm:text-5xl">
-              A calm, <em className="text-forest italic dark:text-leaf">considered</em> process.
+              A calm, <em className="text-gradient-brand italic">considered</em> process.
             </h2>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
               Four clear stages, one dedicated team, and no surprises along the way. You always know what happens next.
@@ -54,7 +54,7 @@ export function Process() {
 
         <ol ref={ref} className="relative space-y-6 pl-10 sm:pl-14">
           <li aria-hidden className="absolute top-2 bottom-2 left-[0.6rem] w-px bg-border sm:left-[1.1rem]">
-            <motion.span style={{ scaleY }} className="absolute inset-0 origin-top bg-gradient-to-b from-leaf via-leaf to-gold" />
+            <motion.span style={{ scaleY }} className="absolute inset-0 origin-top bg-gradient-to-b from-leaf via-gold to-ember" />
           </li>
           {steps.map(({ icon: Icon, title, text, tags }, i) => (
             <Reveal as="li" key={title} delay={0.05} className="relative">

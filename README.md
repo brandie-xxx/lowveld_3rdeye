@@ -1,6 +1,6 @@
 # Lowveld Events × Third Eye Africa
 
-Marketing site for **Lowveld Events** (primary brand), in partnership with **Third Eye Africa Consulting Group**.
+Events site for **Lowveld Events** (primary brand) and **Third Eye Africa Consulting Group**, co-hosts of **International HR Day Zimbabwe, 20 May 2027**.
 
 **Stack:** Next.js 16 (App Router, React 19, TypeScript) · Tailwind CSS v4 · shadcn/ui (Radix) · Motion · Lenis smooth scroll · next-themes · lucide icons
 
@@ -39,7 +39,8 @@ brand/source/            original logo PDFs supplied (not served)
 
 - Lowveld Events is always the lead logo. Third Eye Africa appears as the partner, smaller and second.
 - Colours: forest `#134630`, leaf `#58A746`, Third Eye ember `#FF5A1F` (accent only). Tokens are in `src/app/globals.css`.
-- Type: Fraunces (display), Manrope (body).
+- Colour balance: Lowveld greens lead, and Third Eye ember runs through the site as the second voice (HR Day section, sponsor tier, accents, the leaf → gold → ember blend). Utilities: `text-gradient-brand`, `bg-brand-blend`, `text-gradient-ember`, `eyebrow-ember`.
+- Type: **Fraunces** (display headings) + **Geist** (body and UI) + **Geist Mono** (dates, countdown, agenda times). Alternatives considered: Instrument Serif + Inter (classic corporate), Geist only (modern tech), Bricolage Grotesque + Plus Jakarta Sans (bold and festive). Swap fonts in `src/app/layout.tsx`.
 - Light and dark themes follow the visitor's system setting, with a toggle in the header.
 
 ### Logo files (`public/logos/`)
@@ -54,6 +55,14 @@ The supplied PDFs were scans, so these SVGs were traced from them.
 | `lowveld-events-wordmark.svg` | Wordmark only |
 | `third-eye-africa-logo.svg` / `-white` | Partner logo |
 | `third-eye-africa-icon.svg` | Partner mark |
+
+## International HR Day Zimbabwe 2027
+
+All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue and hashtag. Update the venue there once it's confirmed.
+
+- `#hr-day`: flagship section with a live countdown (client-only), save-the-date links (`/hr-day-2027.ics` and Google Calendar), programme formats and calls to action.
+- `#sponsors`: Headline, Gold and Exhibitor packages (indicative; confirm before launch), plus "host your own HR Day moment", "speak at HR Day" and a campaign toolkit (coming soon).
+- References: internationalhrday.org (20 May; 2027 message "Lead change. Keep it human."; #internationalHRday; toolkit and partner pages) and the AfriConfex/ZITF event page pattern (register, book a stand, add to calendar, programme coming soon).
 
 ## Design notes
 

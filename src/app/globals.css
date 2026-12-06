@@ -12,7 +12,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-manrope);
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-fraunces);
   --font-serif: var(--font-fraunces);
 
@@ -23,6 +24,8 @@
   --color-leaf-soft: oklch(0.93 0.05 138);
   --color-ivory: oklch(0.985 0.008 100);
   --color-ember: oklch(0.68 0.2 40);
+  --color-ember-deep: oklch(0.55 0.19 38);
+  --color-ember-soft: oklch(0.95 0.035 55);
 
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -145,7 +148,6 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: "ss01", "cv11";
   }
   h1, h2, h3, h4 {
     @apply font-heading tracking-tight text-balance;
@@ -167,8 +169,10 @@
   }
   .eyebrow::before {
     content: "";
-    @apply h-px w-8 bg-current opacity-70;
+    @apply h-px w-8 bg-gradient-to-r from-leaf to-ember;
   }
+  .eyebrow-ember { @apply text-ember; }
+  .eyebrow-ember::before { @apply from-ember to-gold; }
   .bg-grid {
     background-image:
       linear-gradient(to right, color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px),
@@ -187,7 +191,23 @@
   }
   .dark .grain::after { opacity: 0.07; }
   .text-gradient-gold {
-    background: linear-gradient(100deg, oklch(0.9 0.1 85), oklch(0.78 0.15 60) 55%, oklch(0.72 0.17 45));
+    background-image: linear-gradient(100deg, oklch(0.9 0.1 85), oklch(0.78 0.15 60) 55%, oklch(0.72 0.17 45));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* The two-brand blend: Lowveld leaf -> gold -> Third Eye ember */
+  .text-gradient-brand {
+    background-image: linear-gradient(100deg, var(--color-leaf), var(--color-gold) 50%, var(--color-ember));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-brand-blend {
+    background-image: linear-gradient(100deg, var(--color-leaf), var(--color-gold) 50%, var(--color-ember));
+  }
+  .text-gradient-ember {
+    background-image: linear-gradient(100deg, oklch(0.8 0.15 60), var(--color-ember) 60%, var(--color-ember-deep));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

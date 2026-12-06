@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ThirdEyeLogo } from "@/components/logo";
 import { LowveldScene } from "@/components/scene/lowveld-scene";
 
-const words = ["weddings", "galas", "festivals", "celebrations", "launches"];
+const words = ["HR summits", "conferences", "galas", "celebrations", "launches"];
 const ease = [0.22, 1, 0.36, 1] as const;
 
 function RotatingWord() {
@@ -32,7 +32,7 @@ function RotatingWord() {
           {words[i]}
         </motion.span>
       </AnimatePresence>
-      <span className="sr-only">weddings, galas, festivals and celebrations</span>
+      <span className="sr-only">HR summits, conferences, galas and celebrations</span>
     </span>
   );
 }
@@ -81,18 +81,17 @@ export function Hero() {
           style={{ y: contentY, opacity: contentOpacity }}
           className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pt-24 sm:px-10"
         >
-          <motion.p
+          <motion.a
+            href="#hr-day"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease }}
-            className="glass inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-2 text-xs font-medium tracking-wide text-white/90"
+            className="group glass inline-flex w-fit items-center gap-3 rounded-full py-1.5 pr-4 pl-1.5 text-xs font-medium text-white/90 transition-colors hover:bg-white/15"
           >
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-gold opacity-70" />
-              <span className="relative inline-flex size-2 rounded-full bg-gold" />
-            </span>
-            Lowveld Events × Third Eye Africa
-          </motion.p>
+            <span className="rounded-full bg-ember px-2.5 py-1 font-mono text-[0.65rem] tracking-wider text-white uppercase">20.05.27</span>
+            International HR Day Zimbabwe
+            <ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+          </motion.a>
 
           <h1 className="mt-7 max-w-4xl text-[clamp(2.9rem,8.2vw,7.4rem)] leading-[0.95] font-light tracking-[-0.03em]">
             <Line delay={0.35}>Unforgettable</Line>
@@ -127,7 +126,10 @@ export function Hero() {
               </a>
             </Button>
             <Button asChild variant="ghost" className="glass h-13 rounded-full px-7 text-base text-white hover:bg-white/20 hover:text-white">
-              <a href="#services">Discover what we do</a>
+              <a href="#hr-day">
+                <span className="size-2 rounded-full bg-ember shadow-[0_0_12px_var(--color-ember)]" />
+                HR Day 2027
+              </a>
             </Button>
           </motion.div>
         </motion.div>

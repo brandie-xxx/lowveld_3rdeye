@@ -6,6 +6,18 @@ import { Reveal } from "@/components/reveal";
 
 const faqs = [
   {
+    q: "When and where is International HR Day Zimbabwe 2027?",
+    a: "Thursday, 20 May 2027, which is International HR Day worldwide. The venue and full programme will be announced here first. Register your interest to be notified.",
+  },
+  {
+    q: "Who is HR Day Zimbabwe for?",
+    a: "HR directors, managers and practitioners, people leaders, students entering the profession, and the organisations and suppliers who support them.",
+  },
+  {
+    q: "How can my organisation sponsor or exhibit?",
+    a: "Choose the Sponsors section above and request the prospectus. We'll share the available packages and help you pick the one that fits your goals.",
+  },
+  {
     q: "How far in advance should we book?",
     a: "As early as you can, especially for weddings and peak-season dates. Get in touch even if your plans are still taking shape and we'll advise on timelines.",
   },

@@ -1,4 +1,5 @@
 const items = [
+  "International HR Day · 20.05.27",
   "Weddings",
   "Corporate galas",
   "Festivals",
@@ -15,7 +16,7 @@ function Row({ hidden }: { hidden?: boolean }) {
       {items.map((t) => (
         <li key={t} className="flex items-center">
           <span className="px-8 font-heading text-4xl font-light whitespace-nowrap italic sm:text-6xl">{t}</span>
-          <svg viewBox="0 0 24 24" className="size-5 shrink-0 text-leaf sm:size-6" aria-hidden>
+          <svg viewBox="0 0 24 24" className="size-5 shrink-0 text-ember sm:size-6" aria-hidden>
             <path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0Z" fill="currentColor" />
           </svg>
         </li>

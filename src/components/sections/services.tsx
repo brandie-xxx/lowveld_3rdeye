@@ -7,10 +7,10 @@ import { palettes } from "@/components/scene/palettes";
 import { cn } from "@/lib/utils";
 
 const services = [
-  { icon: BriefcaseIcon, title: "Corporate events", text: "Conferences, launches, year-end functions and retreats, delivered on brief and on budget." },
-  { icon: MusicIcon, title: "Festivals & concerts", text: "Staging, sound, lighting, ticketing and crowd flow for outdoor and large-scale productions." },
-  { icon: PartyPopperIcon, title: "Private celebrations", text: "Birthdays, anniversaries and milestones, designed entirely around you and your guests." },
-  { icon: FlowerIcon, title: "Décor & styling", text: "Concepts, florals, furniture and lighting that turn a space into an atmosphere." },
+  { icon: BriefcaseIcon, ember: false, title: "Conferences & corporate", text: "HR summits, conferences, launches and year-end functions, delivered on brief and on budget." },
+  { icon: MusicIcon, ember: true, title: "Festivals & concerts", text: "Staging, sound, lighting, ticketing and crowd flow for outdoor and large-scale productions." },
+  { icon: PartyPopperIcon, ember: false, title: "Private celebrations", text: "Birthdays, anniversaries and milestones, designed entirely around you and your guests." },
+  { icon: FlowerIcon, ember: true, title: "Décor & styling", text: "Concepts, florals, furniture and lighting that turn a space into an atmosphere." },
 ];
 
 export function Services() {
@@ -53,11 +53,16 @@ export function Services() {
             </article>
           </Reveal>
 
-          {services.map(({ icon: Icon, title, text }, i) => (
+          {services.map(({ icon: Icon, title, text, ember }, i) => (
             <Reveal key={title} delay={0.05 + i * 0.06}>
               <Spotlight className="h-full rounded-3xl border border-border bg-card transition-all duration-500 hover:-translate-y-1 hover:border-leaf/40 hover:shadow-2xl hover:shadow-forest/10">
                 <article className="flex h-full flex-col p-7 sm:p-8">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-accent text-accent-foreground transition-transform duration-500 group-hover/spot:scale-110 group-hover/spot:-rotate-6">
+                  <span
+                    className={cn(
+                      "grid size-12 place-items-center rounded-2xl transition-transform duration-500 group-hover/spot:scale-110 group-hover/spot:-rotate-6",
+                      ember ? "bg-ember/12 text-ember" : "bg-accent text-accent-foreground",
+                    )}
+                  >
                     <Icon className="size-5" />
                   </span>
                   <h3 className="mt-8 text-2xl font-normal">{title}</h3>

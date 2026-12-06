@@ -76,10 +76,10 @@ export function Contact() {
         <Reveal className="lg:sticky lg:top-32 lg:self-start">
           <p className="eyebrow">Get in touch</p>
           <h2 className="mt-4 text-4xl leading-[1.05] font-normal sm:text-6xl">
-            Let&apos;s plan something <em className="text-forest italic dark:text-leaf">unforgettable.</em>
+            Let&apos;s plan something <em className="text-gradient-brand italic">unforgettable.</em>
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-            Tell us a little about your event. The more we know, the better our first conversation will be.
+            Registering interest in HR Day 2027, enquiring about sponsorship, or planning your own event? Tell us a little and we&apos;ll be in touch.
           </p>
           <ul className="mt-12 space-y-6">
             {promises.map(({ icon: Icon, title, text }) => (
