@@ -36,16 +36,16 @@ export function HrDay() {
     >
       <div className="shell sm:px-12">
         {/* Co-host lockup */}
-        <Reveal as="p" className="eyebrow eyebrow-ember flex border-b border-white/12 pb-8 tracking-[0.18em] sm:tracking-[0.28em]">
+        <Reveal
+          as="p"
+          className="eyebrow eyebrow-ember flex border-b border-white/12 pb-8 tracking-[0.18em] sm:tracking-[0.28em]"
+        >
           Co-hosted by Lowveld Events &amp; Third Eye Africa
         </Reveal>
 
         <div className="mt-12 grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal>
-            <h2
-              id="hr-day-title"
-              className="text-[clamp(2.2rem,4.6vw,4.25rem)] leading-[1.02] tracking-[-0.035em]"
-            >
+            <h2 id="hr-day-title" className="text-[clamp(2.2rem,4.6vw,4.25rem)] leading-[1.02] tracking-[-0.035em]">
               International HR Day <span className="text-ember">Zimbabwe {hrDay.edition}</span>
             </h2>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/75">
@@ -93,10 +93,7 @@ export function HrDay() {
           className="mt-16 grid grid-cols-4 gap-4"
         >
           {units.map((u) => (
-            <p
-              key={u.label}
-              className="font-hero text-4xl font-semibold tracking-[-0.02em] tabular-nums sm:text-7xl"
-            >
+            <p key={u.label} className="font-hero text-4xl font-semibold tracking-[-0.02em] tabular-nums sm:text-7xl">
               {u.value === undefined ? "--" : String(u.value).padStart(2, "0")}
               <span className="mt-3 block font-sans text-[0.6rem] font-normal tracking-[0.25em] text-white/55 uppercase sm:text-xs">
                 {u.label}
