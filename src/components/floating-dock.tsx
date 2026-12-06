@@ -85,11 +85,10 @@ export function FloatingDock() {
               </span>
             </a>
             <a
-              href="#contact"
-              data-intent="attend"
+              href="#tickets"
               className="h-10 shrink-0 rounded-full bg-ember px-4 text-sm leading-10 font-semibold text-white transition-colors hover:bg-ember-deep sm:px-5"
             >
-              Register
+              Tickets
             </a>
             <button
               type="button"

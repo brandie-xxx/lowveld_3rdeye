@@ -40,7 +40,7 @@ export function Partnership() {
           <Reveal delay={0.1}>
             <p className="eyebrow text-leaf">The partnership</p>
             <h2 className="mt-4 text-4xl leading-[1.05] font-light sm:text-6xl">
-              Creative production, <em className="text-gradient-ember italic">strategic depth.</em>
+              Creative production, <em className="text-gradient-ember not-italic">strategic depth.</em>
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-white/70">
               Together we deliver events that are as well run as they are memorable, with the creativity to engage your delegates

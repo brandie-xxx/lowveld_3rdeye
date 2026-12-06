@@ -8,7 +8,8 @@ import {
   MapPinIcon,
   MicIcon,
   PresentationIcon,
-  QrCodeIcon,
+  CheckIcon,
+  TicketIcon,
   Share2Icon,
   UsersIcon,
   WrenchIcon,
@@ -16,7 +17,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { LowveldLogo, ThirdEyeLogo } from "@/components/logo";
 import { Reveal } from "@/components/reveal";
-import { hrDay, hrDayCalendar } from "@/lib/site";
+import { formatUsd, hrDay, hrDayCalendar, tickets } from "@/lib/site";
+import { cn } from "@/lib/utils";
 import { copyText, shareHrDay } from "@/lib/share";
 import { useCountdown } from "@/lib/use-countdown";
 
@@ -60,8 +62,8 @@ export function HrDay() {
 
           <div className="mt-10 grid items-end gap-12 lg:grid-cols-[1.25fr_0.75fr]">
             <Reveal delay={0.05}>
-              <h2 id="hr-day-title" className="text-[clamp(2.6rem,6.5vw,6rem)] leading-[0.95] font-light tracking-[-0.03em]">
-                International HR Day <em className="text-gradient-ember italic">Zimbabwe {hrDay.edition}</em>
+              <h2 id="hr-day-title" className="text-[clamp(2.3rem,5.6vw,5.25rem)] leading-[1] font-light tracking-[-0.035em]">
+                International HR Day <em className="text-gradient-ember not-italic">Zimbabwe {hrDay.edition}</em>
               </h2>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/75">
                 A day to celebrate the people who look after people. HR leaders, practitioners and partners from across the
@@ -69,7 +71,7 @@ export function HrDay() {
               </p>
               <p className="mt-4 text-sm text-white/55">
                 This year&apos;s global message:{" "}
-                <span className="font-heading text-base text-white/85 italic">&ldquo;Lead change. Keep it human.&rdquo;</span>{" "}
+                <span className="font-heading text-base text-white/85 not-italic">&ldquo;Lead change. Keep it human.&rdquo;</span>{" "}
                 <button
                   type="button"
                   onClick={() => copyText(hrDay.hashtag, "Hashtag")}
@@ -128,9 +130,9 @@ export function HrDay() {
                 <dd className="text-white/80">HR leaders, practitioners & partners</dd>
               </div>
               <div className="flex items-center gap-2.5">
-                <QrCodeIcon className="size-4 text-ember" />
-                <dt className="sr-only">Registration</dt>
-                <dd className="text-white/80">Registration opens soon</dd>
+                <TicketIcon className="size-4 text-ember" />
+                <dt className="sr-only">Tickets</dt>
+                <dd className="text-white/80">Tickets from {formatUsd(tickets[0].price)}</dd>
               </div>
             </dl>
             <div className="flex flex-col gap-3 sm:flex-row">
@@ -138,8 +140,8 @@ export function HrDay() {
                 asChild
                 className="group h-13 rounded-full bg-ember px-7 text-base text-white shadow-[0_12px_40px_-12px_var(--color-ember)] hover:bg-ember-deep"
               >
-                <a href="#contact" data-intent="attend">
-                  Register your interest
+                <a href="#tickets">
+                  Get tickets
                   <ArrowRightIcon data-icon="inline-end" className="transition-transform group-hover:translate-x-1" />
                 </a>
               </Button>
@@ -167,6 +169,73 @@ export function HrDay() {
               <Share2Icon className="size-3.5" /> Share with your team
             </button>
           </Reveal>
+
+          {/* Tickets */}
+          <div id="tickets" className="mt-20 scroll-mt-28 border-t border-white/10 pt-14">
+            <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="eyebrow eyebrow-ember">Tickets</p>
+                <h3 className="mt-4 text-3xl font-light sm:text-5xl">Choose your ticket</h3>
+              </div>
+              <p className="max-w-sm text-sm leading-relaxed text-white/60 sm:text-right">
+                Prices in US dollars, per ticket. Request yours below and we&apos;ll reply to confirm your booking.
+              </p>
+            </Reveal>
+            <div className="mt-10 grid gap-5 lg:grid-cols-2">
+              {tickets.map((t, i) => (
+                <Reveal key={t.id} delay={i * 0.08}>
+                  <div className={cn("h-full rounded-[2rem] p-px", t.featured ? "bg-brand-blend shadow-[0_30px_80px_-30px_var(--color-ember)]" : "bg-white/12")}>
+                    <article className="relative flex h-full flex-col overflow-hidden rounded-[calc(2rem-1px)] bg-[oklch(0.2_0.03_45)] p-8 sm:p-10">
+                      {t.featured ? (
+                        <span aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-ember/30 blur-3xl" />
+                      ) : null}
+                      <div className="relative flex items-start justify-between gap-4">
+                        <div>
+                          <h4 className="font-heading text-2xl font-bold">{t.name}</h4>
+                          <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/65 sm:min-h-[2.75rem]">{t.summary}</p>
+                        </div>
+                        {t.featured ? (
+                          <span className="shrink-0 rounded-full bg-ember px-3 py-1 text-[0.65rem] font-semibold tracking-wider text-white uppercase">
+                            For exhibitors
+                          </span>
+                        ) : null}
+                      </div>
+                      <p className="relative mt-8 flex items-baseline gap-2">
+                        <span className={cn("font-heading text-6xl font-bold tracking-tight sm:text-7xl", t.featured && "text-gradient-ember")}>
+                          {formatUsd(t.price)}
+                        </span>
+                        <span className="text-sm text-white/60">USD / ticket</span>
+                      </p>
+                      <ul className="relative mt-8 space-y-3">
+                        {t.includes.map((inc) => (
+                          <li key={inc} className="flex gap-3 text-sm text-white/80">
+                            <CheckIcon className="mt-0.5 size-4 shrink-0 text-ember" />
+                            {inc}
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="relative mt-auto pt-10">
+                        <Button
+                          asChild
+                          className={cn(
+                            "group h-13 w-full rounded-full text-base",
+                            t.featured
+                              ? "bg-ember text-white shadow-[0_12px_40px_-12px_var(--color-ember)] hover:bg-ember-deep"
+                              : "bg-white text-forest-ink hover:bg-gold hover:text-forest-ink",
+                          )}
+                        >
+                          <a href="#contact" data-intent="attend" data-intent-option={t.option}>
+                            Request {t.featured ? "exhibition tickets" : "delegate tickets"}
+                            <ArrowRightIcon data-icon="inline-end" className="transition-transform group-hover:translate-x-1" />
+                          </a>
+                        </Button>
+                      </div>
+                    </article>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
 
           {/* Programme formats */}
           <div className="mt-20 border-t border-white/10 pt-14">

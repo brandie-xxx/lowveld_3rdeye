@@ -3,7 +3,10 @@ import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/reveal";
 import { Spotlight } from "@/components/spotlight";
+import { formatUsd, tickets } from "@/lib/site";
 import { cn } from "@/lib/utils";
+
+const exhibition = tickets[1];
 
 // Package contents are indicative; confirm with the hosts before launch.
 const tiers = [
@@ -11,6 +14,7 @@ const tiers = [
     name: "Headline partner",
     note: "Premier",
     featured: true,
+    price: undefined as number | undefined,
     perks: [
       "Naming alongside the hosts on all event branding",
       "Keynote or welcome address slot",
@@ -22,12 +26,16 @@ const tiers = [
   {
     name: "Gold sponsor",
     note: "Featured",
+    featured: false,
+    price: undefined as number | undefined,
     perks: ["Panel or workshop slot", "Exhibition space", "Delegate passes", "Logo on stage and the website"],
   },
   {
     name: "Exhibitor",
     note: "Stand",
-    perks: ["Exhibition stand", "Two delegate passes", "Listing on the website", "Access to networking sessions"],
+    featured: false,
+    price: exhibition.price as number | undefined,
+    perks: ["Exhibition space at HR Day 2027", "One delegate ticket included", "Keynotes, panels, workshops and networking"],
   },
 ];
 
@@ -68,7 +76,7 @@ export function Sponsors() {
           eyebrow="Partner with HR Day 2027"
           title={
             <>
-              Put your brand in front of <em className="text-gradient-brand italic">Zimbabwe&apos;s HR community.</em>
+              Put your brand in front of <em className="text-gradient-brand not-italic">Zimbabwe&apos;s HR community.</em>
             </>
           }
           description="Sponsor and exhibitor packages connect you with the leaders who shape how organisations hire, develop and look after their people."
@@ -98,6 +106,14 @@ export function Sponsors() {
                       {t.note}
                     </span>
                   </div>
+                  {t.price ? (
+                    <p className="mt-6 flex items-baseline gap-2">
+                      <span className="font-heading text-4xl font-bold">{formatUsd(t.price)}</span>
+                      <span className="text-sm text-muted-foreground">USD / ticket</span>
+                    </p>
+                  ) : (
+                    <p className="mt-6 text-sm text-muted-foreground">Pricing in the sponsor prospectus</p>
+                  )}
                   <ul className="mt-8 space-y-3.5">
                     {t.perks.map((p) => (
                       <li key={p} className="flex gap-3 text-sm leading-relaxed">
@@ -112,9 +128,15 @@ export function Sponsors() {
                       variant={t.featured ? "default" : "outline"}
                       className={cn("h-12 w-full rounded-full text-base", t.featured && "bg-ember text-white hover:bg-ember-deep")}
                     >
-                      <a href="#contact" data-intent="sponsor" data-intent-option={t.name}>
-                        Request the prospectus
-                      </a>
+                      {t.price ? (
+                        <a href="#contact" data-intent="attend" data-intent-option={exhibition.option}>
+                          Book exhibition space
+                        </a>
+                      ) : (
+                        <a href="#contact" data-intent="sponsor" data-intent-option={t.name}>
+                          Request the prospectus
+                        </a>
+                      )}
                     </Button>
                   </div>
                 </Spotlight>
@@ -125,7 +147,7 @@ export function Sponsors() {
 
         <Reveal>
           <p className="mt-8 text-center text-sm text-muted-foreground">
-            Packages shown are indicative. Final benefits and pricing are in the sponsor prospectus.
+            Headline and Gold benefits shown are indicative; final details and pricing are in the sponsor prospectus.
           </p>
         </Reveal>
 

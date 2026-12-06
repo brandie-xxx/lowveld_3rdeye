@@ -22,7 +22,7 @@ export function Services() {
             eyebrow="What we do"
             title={
               <>
-                Every detail, <em className="text-forest italic dark:text-leaf">handled.</em>
+                Every detail, <em className="text-forest not-italic dark:text-leaf">handled.</em>
               </>
             }
             description="HR events are all we do. Choose a single service or hand us the whole programme."

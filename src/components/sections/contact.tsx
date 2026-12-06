@@ -14,6 +14,8 @@ import {
   HistoryIcon,
   MessageCircleHeartIcon,
   MicIcon,
+  MinusIcon,
+  PlusIcon,
   RotateCcwIcon,
   TicketIcon,
   XIcon,
@@ -27,7 +29,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Reveal } from "@/components/reveal";
 import { ENQUIRY_EVENT, intents, isIntent, type EnquiryRequest, type IntentId } from "@/lib/enquiry";
 import { copyText } from "@/lib/share";
-import { eventTypes, site } from "@/lib/site";
+import { eventTypes, formatUsd, site, tickets } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const promises = [
@@ -58,18 +60,18 @@ const config: Record<
   }
 > = {
   attend: {
-    optionLabel: "How many people?",
-    options: ["Just me", "2–5", "6–20", "20+"],
+    optionLabel: "Which ticket?",
+    options: tickets.map((t) => t.option),
     org: true,
     messageLabel: "Anything we should know?",
-    placeholder: "Topics you'd like covered, accessibility needs, questions…",
+    placeholder: "Names of other delegates, invoicing details, accessibility needs…",
     messageRequired: false,
-    subject: "HR Day 2027: registration of interest",
-    submit: "Register interest",
+    subject: "HR Day 2027: ticket request",
+    submit: "Request tickets",
   },
   sponsor: {
     optionLabel: "Which package interests you?",
-    options: ["Headline partner", "Gold sponsor", "Exhibitor", "Not sure yet"],
+    options: ["Headline partner", "Gold sponsor", "Not sure yet"],
     org: true,
     messageLabel: "Your goals for HR Day",
     placeholder: "Who you'd like to reach, products to showcase, budget range…",
@@ -106,7 +108,7 @@ type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
 // ---- Draft autosave -------------------------------------------------------------------------
 const DRAFT_KEY = "lowveld-enquiry-draft";
-type Draft = { intent: IntentId; option: string; guests: string; fields: Partial<Record<TextField, string>> };
+type Draft = { intent: IntentId; option: string; guests: string; qty?: number; fields: Partial<Record<TextField, string>> };
 
 // Read once per page load, so the "restore" prompt reflects the previous visit, not this one.
 let draftAtLoad: string | undefined;
@@ -146,6 +148,7 @@ export function Contact() {
   const [intent, setIntent] = useState<IntentId>("attend");
   const [options, setOptions] = useState<Partial<Record<IntentId, string>>>({});
   const [guests, setGuests] = useState("");
+  const [qty, setQty] = useState(1);
   const [errors, setErrors] = useState<Errors>({});
   const [messageLength, setMessageLength] = useState(0);
   const [sent, setSent] = useState<string | null>(null);
@@ -157,6 +160,7 @@ export function Contact() {
 
   const cfg = config[intent];
   const option = options[intent] ?? "";
+  const ticket = intent === "attend" ? tickets.find((t) => t.option === option) : undefined;
   const savedDraft = parseDraft(useSyncExternalStore(noSubscribe, readDraftAtLoad, emptyDraft));
   const showDraft = Boolean(savedDraft) && !draftDismissed && !sent;
 
@@ -203,7 +207,7 @@ export function Contact() {
     clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(() => {
       try {
-        const draft: Draft = { intent, option, guests, fields: readFields() };
+        const draft: Draft = { intent, option, guests, qty, fields: readFields() };
         if (draft.fields.name || draft.fields.message) localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
       } catch {
         /* storage unavailable: autosave is a nicety */
@@ -217,6 +221,7 @@ export function Contact() {
       setIntent(savedDraft.intent);
       if (savedDraft.option) setOptions((o) => ({ ...o, [savedDraft.intent]: savedDraft.option }));
       setGuests(savedDraft.guests);
+      setQty(savedDraft.qty ?? 1);
       setDraftDismissed(true);
     });
     const form = formRef.current;
@@ -264,6 +269,8 @@ export function Contact() {
     const lines = [
       `Enquiry: ${intentLabel}`,
       option && `${cfg.optionLabel.replace("?", "")}: ${option}`,
+      ticket && `Number of tickets: ${qty}`,
+      ticket && `Estimated total: ${formatUsd(ticket.price * qty)} USD`,
       `Name: ${f.name}`,
       `Email: ${f.email}`,
       f.phone && `Phone: ${f.phone}`,
@@ -281,7 +288,7 @@ export function Contact() {
     }
 
     const subject = intent === "event" && option ? `${cfg.subject}: ${option}` : cfg.subject;
-    window.location.href = `mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.assign(`mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
     try {
       localStorage.removeItem(DRAFT_KEY);
     } catch {}
@@ -292,6 +299,7 @@ export function Contact() {
     setSent(null);
     setErrors({});
     setGuests("");
+    setQty(1);
     setMessageLength(0);
   }
 
@@ -303,7 +311,7 @@ export function Contact() {
         <Reveal className="lg:sticky lg:top-32 lg:self-start">
           <p className="eyebrow">Get in touch</p>
           <h2 className="mt-4 text-4xl leading-[1.05] font-normal sm:text-6xl">
-            Let&apos;s plan your next <em className="text-gradient-brand italic">HR event.</em>
+            Let&apos;s plan your next <em className="text-gradient-brand not-italic">HR event.</em>
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
             Registering for HR Day 2027, sponsoring, speaking, or planning an HR event for your organisation? Choose what fits
@@ -485,6 +493,40 @@ export function Contact() {
                       </fieldset>
                     </motion.div>
                   </AnimatePresence>
+
+                  {intent === "attend" ? (
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-background/60 p-4 sm:px-5">
+                      <div>
+                        <p id="qty-label" className="text-sm font-medium">Number of tickets</p>
+                        <p className="mt-0.5 text-xs text-muted-foreground" aria-live="polite">
+                          {ticket ? (
+                            <>
+                              {qty} × {formatUsd(ticket.price)} ={" "}
+                              <span className="font-semibold text-foreground tabular-nums">{formatUsd(ticket.price * qty)} USD</span>
+                            </>
+                          ) : (
+                            "Choose a ticket above to see your total"
+                          )}
+                        </p>
+                      </div>
+                      <div role="group" aria-labelledby="qty-label" className="flex items-center gap-1 rounded-full border border-border bg-background p-1">
+                        <Button type="button" variant="ghost" size="icon" className="size-9 rounded-full" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label="One fewer ticket">
+                          <MinusIcon />
+                        </Button>
+                        <input
+                          name="qty"
+                          inputMode="numeric"
+                          value={qty}
+                          onChange={(e) => setQty(Math.min(200, Math.max(1, Number(e.target.value.replace(/\D/g, "")) || 1)))}
+                          aria-label="Number of tickets"
+                          className="w-10 bg-transparent text-center text-base font-semibold tabular-nums outline-none"
+                        />
+                        <Button type="button" variant="ghost" size="icon" className="size-9 rounded-full" onClick={() => setQty((q) => Math.min(200, q + 1))} aria-label="One more ticket">
+                          <PlusIcon />
+                        </Button>
+                      </div>
+                    </div>
+                  ) : null}
 
                   <div className="mt-8 grid gap-5 sm:grid-cols-2">
                     <Field id="name" label="Full name" error={errors.name}>

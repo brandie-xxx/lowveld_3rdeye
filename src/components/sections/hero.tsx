@@ -19,8 +19,8 @@ function RotatingWord() {
   return (
     <span className="relative grid overflow-hidden pb-[0.1em]">
       {/* Reserve width for the longest word so the line never jumps */}
-      <span className="invisible col-start-1 row-start-1 italic">masterclasses</span>
-      <span className="invisible col-start-1 row-start-1 italic">wellness days</span>
+      <span className="invisible col-start-1 row-start-1 not-italic">masterclasses</span>
+      <span className="invisible col-start-1 row-start-1 not-italic">wellness days</span>
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={words[i]}
@@ -28,7 +28,7 @@ function RotatingWord() {
           animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
           exit={{ y: "-100%", opacity: 0, filter: "blur(8px)" }}
           transition={{ duration: 0.8, ease }}
-          className="text-gradient-gold col-start-1 row-start-1 italic"
+          className="text-gradient-gold col-start-1 row-start-1 not-italic"
         >
           {words[i]}
         </motion.span>
@@ -94,7 +94,7 @@ export function Hero() {
             <ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" />
           </motion.a>
 
-          <h1 className="mt-7 max-w-4xl text-[clamp(2.9rem,8.2vw,7.4rem)] leading-[0.95] font-light tracking-[-0.03em]">
+          <h1 className="mt-7 max-w-6xl text-[clamp(2.5rem,6vw,5.5rem)] leading-[1] font-light tracking-[-0.035em]">
             <Line delay={0.35}>Unforgettable</Line>
             <Line delay={0.5}>
               <RotatingWord />

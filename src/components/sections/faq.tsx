@@ -8,7 +8,12 @@ const faqs: Faq[] = [
   {
     cat: "HR Day",
     q: "When and where is International HR Day Zimbabwe 2027?",
-    a: "Thursday, 20 May 2027, which is International HR Day worldwide. The venue and full programme will be announced here first. Register your interest to be notified.",
+    a: "Thursday, 20 May 2027, which is International HR Day worldwide. The venue and full programme will be announced here first.",
+  },
+  {
+    cat: "HR Day",
+    q: "How much are HR Day 2027 tickets?",
+    a: "A delegate ticket is $100. A delegate ticket with exhibition space is $350. Prices are in US dollars, per ticket. Request tickets through the form and we'll reply to confirm your booking.",
   },
   {
     cat: "HR Day",
@@ -18,7 +23,7 @@ const faqs: Faq[] = [
   {
     cat: "HR Day",
     q: "How can my organisation sponsor or exhibit?",
-    a: "Choose the Sponsors section above and request the prospectus. We'll share the available packages and help you pick the one that fits your goals.",
+    a: "To exhibit, book the $350 delegate + exhibition ticket. For Headline and Gold sponsorship, request the prospectus in the Sponsors section and we'll help you pick the package that fits your goals.",
   },
   {
     cat: "Planning",

@@ -12,8 +12,8 @@ export const site = {
 
 export const nav = [
   { href: "#hr-day", label: "HR Day 2027" },
+  { href: "#tickets", label: "Tickets" },
   { href: "#services", label: "Services" },
-  { href: "#process", label: "Process" },
   { href: "#events", label: "Events" },
   { href: "#sponsors", label: "Sponsors" },
   { href: "#faq", label: "FAQ" },
@@ -50,3 +50,27 @@ export const hrDayCalendar = {
     "Hosted by Lowveld Events and Third Eye Africa. Details at the event website.",
   )}&location=${encodeURIComponent(hrDay.city)}`,
 } as const;
+
+/** HR Day 2027 ticket prices (USD). `option` is the label used in the enquiry form. */
+export const tickets = [
+  {
+    id: "delegate",
+    name: "Delegate",
+    price: 100,
+    option: "Delegate ($100)",
+    summary: "Your seat at International HR Day Zimbabwe 2027.",
+    includes: ["Keynotes, panels and workshops", "Networking with HR peers, partners and sponsors"],
+    featured: false,
+  },
+  {
+    id: "exhibition",
+    name: "Delegate + exhibition",
+    price: 350,
+    option: "Delegate + exhibition ($350)",
+    summary: "A delegate ticket plus space to showcase your organisation to the HR community.",
+    includes: ["Everything in the Delegate ticket", "Exhibition space at HR Day 2027"],
+    featured: true,
+  },
+] as const;
+
+export const formatUsd = (n: number) => "$" + n.toLocaleString("en-US");

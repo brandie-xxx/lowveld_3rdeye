@@ -22,7 +22,7 @@ import {
 import { requestEnquiry } from "@/lib/enquiry";
 import { scrollToId } from "@/lib/scroll";
 import { copyText, shareHrDay } from "@/lib/share";
-import { hrDay, hrDayCalendar, nav } from "@/lib/site";
+import { formatUsd, hrDay, hrDayCalendar, nav, tickets } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const noSubscribe = () => () => {};
@@ -54,7 +54,8 @@ export function CommandMenu({ className }: { className?: string }) {
         keywords: n.href,
         run: () => scrollToId(n.href.slice(1)),
       })),
-      { id: "attend", group: "HR Day 2027", label: "Register interest", icon: TicketIcon, keywords: "attend delegate ticket book", run: () => requestEnquiry({ intent: "attend" }) },
+      { id: "delegate", group: "HR Day 2027", label: "Request delegate tickets", icon: TicketIcon, keywords: "attend register book price", hint: formatUsd(tickets[0].price), run: () => requestEnquiry({ intent: "attend", option: tickets[0].option }) },
+      { id: "exhibition", group: "HR Day 2027", label: "Request exhibition tickets", icon: TicketIcon, keywords: "exhibit stand exhibitor book price", hint: formatUsd(tickets[1].price), run: () => requestEnquiry({ intent: "attend", option: tickets[1].option }) },
       { id: "sponsor", group: "HR Day 2027", label: "Request the sponsor prospectus", icon: HandshakeIcon, keywords: "sponsor exhibit partner package", run: () => requestEnquiry({ intent: "sponsor" }) },
       { id: "speak", group: "HR Day 2027", label: "Propose a session", icon: MicIcon, keywords: "speak keynote panel workshop", run: () => requestEnquiry({ intent: "speak" }) },
       { id: "ics", group: "HR Day 2027", label: "Add to Apple / Outlook calendar", icon: CalendarPlusIcon, keywords: "save the date ics", hint: hrDay.dateLabel, run: () => (window.location.href = hrDayCalendar.ics) },

@@ -1,28 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Geist, Sintony } from "next/font/google";
 import { Providers } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  axes: ["opsz", "SOFT"],
-  style: ["normal", "italic"],
+// Type system: two families only.
+// Sintony: headings, display numbers and short labels (400 and 700).
+// Geist: body copy, UI, forms and the countdown (variable weight, tabular figures).
+const sintony = Sintony({
+  variable: "--font-sintony",
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "700"],
   display: "swap",
 });
 
-// Type system: Fraunces (display, echoes the Lowveld wordmark), Geist (UI and body),
-// Geist Mono (dates, countdowns, agenda times). See README for alternatives.
 const geist = Geist({
   variable: "--font-geist",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -58,7 +52,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${fraunces.variable} ${geist.variable} ${geistMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${sintony.variable} ${geist.variable}`}>
       <body className="grain min-h-dvh">
         <Providers>
           {children}

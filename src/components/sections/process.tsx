@@ -44,7 +44,7 @@ export function Process() {
           <Reveal>
             <p className="eyebrow">How we work</p>
             <h2 className="mt-4 text-4xl leading-[1.05] font-normal sm:text-5xl">
-              A calm, <em className="text-gradient-brand italic">considered</em> process.
+              A calm, <em className="text-gradient-brand not-italic">considered</em> process.
             </h2>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
               Four clear stages, one dedicated team, and no surprises along the way. You always know what happens next.

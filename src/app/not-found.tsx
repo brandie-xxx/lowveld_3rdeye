@@ -20,7 +20,7 @@ export default function NotFound() {
           <LowveldLogo variant="horizontal" tone="light" className="mx-auto h-auto w-40" />
           <p className="mt-12 font-mono text-sm tracking-[0.3em] text-ember uppercase">Error 404</p>
           <h1 className="mt-4 text-5xl leading-[1] font-light sm:text-7xl">
-            Lost in the <em className="text-gradient-gold italic">bush.</em>
+            Lost in the <em className="text-gradient-gold not-italic">bush.</em>
           </h1>
           <p className="mx-auto mt-6 max-w-md text-lg text-white/75">
             The page you&apos;re looking for has wandered off. Let&apos;s get you back to the programme.

@@ -40,7 +40,7 @@ brand/source/            original logo PDFs supplied (not served)
 - Lowveld Events is always the lead logo. Third Eye Africa appears as the partner, smaller and second.
 - Colours: forest `#134630`, leaf `#58A746`, Third Eye ember `#FF5A1F` (accent only). Tokens are in `src/app/globals.css`.
 - Colour balance: Lowveld greens lead, and Third Eye ember runs through the site as the second voice (HR Day section, sponsor tier, accents, the leaf → gold → ember blend). Utilities: `text-gradient-brand`, `bg-brand-blend`, `text-gradient-ember`, `eyebrow-ember`.
-- Type: **Fraunces** (display headings) + **Geist** (body and UI) + **Geist Mono** (dates, countdown, agenda times). Alternatives considered: Instrument Serif + Inter (classic corporate), Geist only (modern tech), Bricolage Grotesque + Plus Jakarta Sans (bold and festive). Swap fonts in `src/app/layout.tsx`.
+- Type: **Sintony** (headings, prices and display numbers; 400 and 700) + **Geist** (body, UI, forms, countdown and labels, with tabular figures). Two families only; both load through `next/font` in `src/app/layout.tsx`. Sintony has no italic, so emphasis uses colour (brand gradients), not slant.
 - Light and dark themes follow the visitor's system setting, with a toggle in the header.
 
 ### Logo files (`public/logos/`)
@@ -61,7 +61,8 @@ The supplied PDFs were scans, so these SVGs were traced from them.
 All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue and hashtag. Update the venue there once it's confirmed.
 
 - `#hr-day`: flagship section with a live countdown (client-only), save-the-date links (`/hr-day-2027.ics` and Google Calendar), programme formats and calls to action.
-- `#sponsors`: Headline, Gold and Exhibitor packages (indicative; confirm before launch), plus "host your own HR Day moment", "speak at HR Day" and a campaign toolkit (coming soon).
+- `#tickets`: Delegate **$100** and Delegate + exhibition **$350** (USD, per ticket). Prices live in `tickets` in `src/lib/site.ts`; the form shows a live total for the chosen ticket and quantity.
+- `#sponsors`: Headline and Gold packages (indicative; pricing in the prospectus) and the $350 Exhibitor option, plus "host your own HR Day moment", "speak at HR Day" and a campaign toolkit (coming soon).
 - References: internationalhrday.org (20 May; 2027 message "Lead change. Keep it human."; #internationalHRday; toolkit and partner pages) and the AfriConfex/ZITF event page pattern (register, book a stand, add to calendar, programme coming soon).
 
 ## User experience

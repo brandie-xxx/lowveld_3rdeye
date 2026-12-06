@@ -6,7 +6,7 @@ import { scrollToId } from "@/lib/scroll";
  * server components; client code can call `requestEnquiry` directly.
  */
 export const intents = [
-  { id: "attend", label: "Attend HR Day 2027", hint: "Register interest for you or your team" },
+  { id: "attend", label: "Get HR Day tickets", hint: "Delegate $100 · with exhibition $350" },
   { id: "sponsor", label: "Sponsor or exhibit", hint: "Request the HR Day prospectus" },
   { id: "speak", label: "Speak or take part", hint: "Propose a session or HR Day activity" },
   { id: "event", label: "Plan an HR event", hint: "Conferences, awards, masterclasses, wellness days" },
