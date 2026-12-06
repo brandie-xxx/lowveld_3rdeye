@@ -61,7 +61,7 @@ export function CommandMenu({ className }: { className?: string }) {
       { id: "gcal", group: "HR Day 2027", label: "Add to Google Calendar", icon: CalendarPlusIcon, keywords: "save the date", run: () => window.open(hrDayCalendar.google, "_blank", "noopener,noreferrer") },
       { id: "share", group: "HR Day 2027", label: "Share HR Day", icon: Share2Icon, keywords: "link send", run: () => void shareHrDay() },
       { id: "hashtag", group: "HR Day 2027", label: "Copy the hashtag", icon: HashIcon, hint: hrDay.hashtag, run: () => void copyText(hrDay.hashtag, "Hashtag") },
-      { id: "event", group: "Lowveld Events", label: "Plan my own event", icon: CalendarHeartIcon, keywords: "wedding conference gala enquiry quote", run: () => requestEnquiry({ intent: "event" }) },
+      { id: "event", group: "Lowveld Events", label: "Plan an HR event", icon: CalendarHeartIcon, keywords: "conference summit awards masterclass workshop wellness engagement forum enquiry quote", run: () => requestEnquiry({ intent: "event" }) },
       { id: "light", group: "Appearance", label: "Light theme", icon: SunIcon, keywords: "mode", run: () => setTheme("light") },
       { id: "dark", group: "Appearance", label: "Dark theme", icon: MoonIcon, keywords: "mode night", run: () => setTheme("dark") },
       { id: "system", group: "Appearance", label: "Match my device", icon: LaptopIcon, keywords: "system auto theme", run: () => setTheme("system") },

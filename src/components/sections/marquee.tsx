@@ -1,13 +1,13 @@
 const items = [
   "International HR Day · 20.05.27",
-  "Weddings",
-  "Corporate galas",
-  "Festivals",
-  "Product launches",
-  "Conferences",
-  "Private celebrations",
-  "Year-end functions",
-  "Concerts",
+  "HR summits",
+  "HR excellence awards",
+  "Masterclasses",
+  "Leadership forums",
+  "Wellness days",
+  "Engagement days",
+  "Networking breakfasts",
+  "HR conferences",
 ];
 
 function Row({ hidden }: { hidden?: boolean }) {
@@ -27,7 +27,7 @@ function Row({ hidden }: { hidden?: boolean }) {
 
 export function Marquee() {
   return (
-    <section aria-label="Events we produce" className="mask-fade-x group relative overflow-hidden py-14 sm:py-20">
+    <section aria-label="HR events we produce" className="mask-fade-x group relative overflow-hidden py-14 sm:py-20">
       <div className="flex w-max animate-marquee text-foreground/85 group-hover:[animation-play-state:paused]">
         <Row />
         <Row hidden />

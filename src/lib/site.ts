@@ -1,9 +1,9 @@
 export const site = {
   name: "Lowveld Events",
   partner: "Third Eye Africa Consulting Group",
-  tagline: "Unforgettable events, rooted in the Lowveld.",
+  tagline: "HR events for the people who look after people.",
   description:
-    "Lowveld Events and Third Eye Africa Consulting Group host International HR Day Zimbabwe on 20 May 2027, and plan, design and produce conferences, corporate functions and celebrations.",
+    "Lowveld Events and Third Eye Africa Consulting Group host International HR Day Zimbabwe on 20 May 2027, and plan and produce HR conferences, awards, masterclasses and employee engagement events.",
   // Set NEXT_PUBLIC_SITE_URL in your hosting environment (used for SEO and social previews).
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   // Set NEXT_PUBLIC_CONTACT_EMAIL to the inbox that should receive enquiries.
@@ -20,12 +20,12 @@ export const nav = [
 ] as const;
 
 export const eventTypes = [
-  "Conference / summit",
-  "Wedding",
-  "Corporate event",
-  "Festival / concert",
-  "Private celebration",
-  "Other",
+  "HR conference / summit",
+  "HR awards evening",
+  "Workshop / masterclass",
+  "Leadership forum",
+  "Engagement / wellness day",
+  "Other HR event",
 ] as const;
 
 /** Flagship event. Keep these details in one place so every section stays in sync. */

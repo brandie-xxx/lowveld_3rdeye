@@ -3,7 +3,7 @@ import { Reveal } from "@/components/reveal";
 
 const pillars = [
   { lead: "Lowveld Events", text: "Creative direction, design and on-the-ground production." },
-  { lead: "Third Eye Africa", text: "Strategic, business and consulting expertise." },
+  { lead: "Third Eye Africa", text: "HR, strategy and business consulting expertise." },
 ];
 
 export function Partnership() {
@@ -43,7 +43,7 @@ export function Partnership() {
               Creative production, <em className="text-gradient-ember italic">strategic depth.</em>
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-white/70">
-              Together we deliver events that are as well run as they are memorable, with the creativity to wow your guests
+              Together we deliver events that are as well run as they are memorable, with the creativity to engage your delegates
               and the rigour to deliver on every promise.
             </p>
             <dl className="mt-10 grid gap-4 sm:grid-cols-2">

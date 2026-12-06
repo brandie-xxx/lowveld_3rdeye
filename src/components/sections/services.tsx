@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon, BriefcaseIcon, FlowerIcon, HeartIcon, MusicIcon, PartyPopperIcon, SparklesIcon } from "lucide-react";
+import { ArrowUpRightIcon, AwardIcon, GraduationCapIcon, HeartPulseIcon, MicIcon, SparklesIcon, UsersRoundIcon } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/reveal";
 import { Spotlight } from "@/components/spotlight";
@@ -7,10 +7,10 @@ import { palettes } from "@/components/scene/palettes";
 import { cn } from "@/lib/utils";
 
 const services = [
-  { icon: BriefcaseIcon, ember: false, title: "Conferences & corporate", text: "HR summits, conferences, launches and year-end functions, delivered on brief and on budget." },
-  { icon: MusicIcon, ember: true, title: "Festivals & concerts", text: "Staging, sound, lighting, ticketing and crowd flow for outdoor and large-scale productions." },
-  { icon: PartyPopperIcon, ember: false, title: "Private celebrations", text: "Birthdays, anniversaries and milestones, designed entirely around you and your guests." },
-  { icon: FlowerIcon, ember: true, title: "Décor & styling", text: "Concepts, florals, furniture and lighting that turn a space into an atmosphere." },
+  { icon: AwardIcon, ember: true, title: "HR awards & recognition", text: "Awards evenings that celebrate HR excellence and the people practices behind great workplaces." },
+  { icon: GraduationCapIcon, ember: false, title: "Workshops & masterclasses", text: "Focused learning days for HR teams and people leaders, from briefing facilitators to the last evaluation form." },
+  { icon: UsersRoundIcon, ember: false, title: "Leadership & HR forums", text: "Roundtables, networking breakfasts and member forums where practitioners compare notes." },
+  { icon: HeartPulseIcon, ember: true, title: "Engagement & wellness days", text: "Employee wellness, engagement and team days that HR teams can be proud to put their name to." },
 ];
 
 export function Services() {
@@ -25,7 +25,7 @@ export function Services() {
                 Every detail, <em className="text-forest italic dark:text-leaf">handled.</em>
               </>
             }
-            description="One team from first idea to final farewell. Choose a single service or hand us the whole event."
+            description="HR events are all we do. Choose a single service or hand us the whole programme."
           />
           <Reveal>
             <a href="#contact" data-intent="event" className="group inline-flex items-center gap-2 text-sm font-semibold">
@@ -36,7 +36,7 @@ export function Services() {
         </div>
 
         <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[auto_auto_auto]">
-          {/* Featured: weddings, with a night-time scene */}
+          {/* Featured: HR conferences & summits, with a night-time scene */}
           <Reveal className="sm:col-span-2 lg:col-span-1 lg:row-span-2">
             <article className="group relative isolate flex h-full min-h-[26rem] flex-col justify-end overflow-hidden rounded-3xl bg-forest-ink p-8 text-white">
               <div className="absolute inset-0 -z-10 transition-transform duration-[1.6s] ease-out group-hover:scale-105">
@@ -44,11 +44,11 @@ export function Services() {
               </div>
               <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-ink via-forest-ink/50 to-transparent" />
               <span className="glass grid size-12 place-items-center rounded-2xl text-gold">
-                <HeartIcon className="size-5" />
+                <MicIcon className="size-5" />
               </span>
-              <h3 className="mt-6 text-4xl font-light">Weddings</h3>
+              <h3 className="mt-6 text-4xl font-light">HR conferences & summits</h3>
               <p className="mt-3 max-w-sm leading-relaxed text-white/75">
-                Venue sourcing, décor, catering and on-the-day coordination, so you can be present for every moment of your day.
+                Programme design, speakers, delegate registration and on-the-day coordination for the HR community, from 50 delegates to a national summit.
               </p>
             </article>
           </Reveal>
@@ -84,10 +84,10 @@ export function Services() {
                 </span>
                 <h3 className="text-2xl font-normal lg:w-64 lg:shrink-0">Production & logistics</h3>
                 <p className="leading-relaxed text-muted-foreground lg:max-w-xl">
-                  Supplier management, run-sheets, permits and transport: the details guests never see, handled flawlessly.
+                  Venues, AV, delegate registration, badges and run-sheets: the details delegates never see, handled flawlessly.
                 </p>
                 <ul className={cn("flex flex-wrap gap-2 lg:ml-auto")}>
-                  {["Run-sheets", "Suppliers", "Permits", "Transport"].map((t) => (
+                  {["Venues & AV", "Registration", "Badges", "Run-sheets"].map((t) => (
                     <li key={t} className="rounded-full border border-border bg-background/60 px-3 py-1 text-xs font-medium">
                       {t}
                     </li>

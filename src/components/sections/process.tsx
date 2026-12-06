@@ -9,26 +9,26 @@ const steps = [
   {
     icon: CompassIcon,
     title: "Discover",
-    text: "We listen first: your vision, your guests, your budget, and the feeling you want people to leave with.",
-    tags: ["Vision", "Budget", "Guest list"],
+    text: "We listen first: your objectives, your audience, your budget, and what you want people to take back to work.",
+    tags: ["Objectives", "Audience", "Budget"],
   },
   {
     icon: PenToolIcon,
     title: "Design",
-    text: "A clear concept, venue and supplier plan, with a transparent proposal you can sign off on with confidence.",
-    tags: ["Concept", "Venue", "Proposal"],
+    text: "A programme, venue and speaker plan, with a transparent proposal you can sign off on with confidence.",
+    tags: ["Programme", "Venue", "Proposal"],
   },
   {
     icon: SparklesIcon,
     title: "Produce",
     text: "We coordinate every supplier, timeline and detail so that nothing is left to chance.",
-    tags: ["Suppliers", "Run-sheet", "Rehearsal"],
+    tags: ["Speakers", "Registration", "Run-sheet"],
   },
   {
     icon: WineIcon,
-    title: "Celebrate",
-    text: "On the day, our team runs the show quietly in the background, so you can simply enjoy it.",
-    tags: ["Coordination", "Hosting", "Wrap-up"],
+    title: "Deliver",
+    text: "On the day, our team runs the programme quietly in the background, so you can focus on your people.",
+    tags: ["Check-in", "Coordination", "Debrief"],
   },
 ];
 

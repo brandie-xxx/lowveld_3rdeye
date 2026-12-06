@@ -1,6 +1,6 @@
 # Lowveld Events × Third Eye Africa
 
-Events site for **Lowveld Events** (primary brand) and **Third Eye Africa Consulting Group**, co-hosts of **International HR Day Zimbabwe, 20 May 2027**.
+HR events site for **Lowveld Events** (primary brand) and **Third Eye Africa Consulting Group**, co-hosts of **International HR Day Zimbabwe, 20 May 2027**.
 
 **Stack:** Next.js 16 (App Router, React 19, TypeScript) · Tailwind CSS v4 · shadcn/ui (Radix) · Motion · Lenis smooth scroll · next-themes · lucide icons
 
@@ -67,7 +67,7 @@ All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue 
 ## User experience
 
 - **One smart enquiry form.** Every call to action carries `data-intent` (`attend`, `sponsor`, `speak`, `event`) and optionally `data-intent-option`, so clicking e.g. "Request the prospectus" on the Gold tier scrolls to the form with *Sponsor or exhibit → Gold sponsor* already chosen. Client code can call `requestEnquiry()` from `src/lib/enquiry.ts`.
-- **Adaptive questions.** The form only asks what each visitor type needs (organisation and role for HR Day, date and guests for own events), validates when a field is left, autosaves a draft on the device, and offers to restore it on the next visit. After sending, a confirmation panel gives a copy-to-clipboard fallback in case the email app doesn't open.
+- **Adaptive questions.** The form only asks what each visitor type needs (organisation and role for HR Day, organisation, date and delegate numbers for HR events), validates when a field is left, autosaves a draft on the device, and offers to restore it on the next visit. After sending, a confirmation panel gives a copy-to-clipboard fallback in case the email app doesn't open.
 - **Quick menu.** Press `⌘K` / `Ctrl K` or `/` (or the search icon) to jump to a section, register, request the prospectus, add HR Day to a calendar, share, copy the hashtag, or switch theme.
 - **Floating HR Day dock.** After the HR Day section, a compact live countdown with a Register button follows the visitor until they reach the form; it can be dismissed. It sits beside back-to-top and respects the phone's safe area.
 - **Header** tucks away while reading down and returns on scroll up; the mobile menu carries a live countdown and highlights the current section.
@@ -77,7 +77,7 @@ All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue 
 
 ## Design notes
 
-- **Hero scene:** an illustrated golden-hour Lowveld landscape (acacias, baobab, stretch tent, festoon lights, fireflies) drawn in SVG with scroll parallax. No photos needed, and it stays sharp at any size. The same scene, with night and dawn palettes, decorates the Weddings card and the event cards.
+- **Hero scene:** an illustrated golden-hour Lowveld landscape (acacias, baobab, stretch tent, festoon lights, fireflies) drawn in SVG with scroll parallax. No photos needed, and it stays sharp at any size. The same scene, with night and dawn palettes, decorates the HR conferences card and the event cards.
 - **Motion:** staggered headline entrance, rotating event word, scroll-linked manifesto text, sticky process timeline with a progress line, cursor spotlight cards and a hero partner badge. All of it respects "reduce motion".
 - **Navigation:** a floating pill header (light over the hero, solid afterwards), active-section highlight, scroll progress bar, back-to-top button and Lenis smooth scrolling.
 

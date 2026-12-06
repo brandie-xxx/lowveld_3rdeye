@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ThirdEyeLogo } from "@/components/logo";
 import { LowveldScene } from "@/components/scene/lowveld-scene";
 
-const words = ["HR summits", "conferences", "galas", "celebrations", "launches"];
+const words = ["HR summits", "HR awards", "masterclasses", "HR forums", "wellness days"];
 const ease = [0.22, 1, 0.36, 1] as const;
 
 function RotatingWord() {
@@ -19,7 +19,8 @@ function RotatingWord() {
   return (
     <span className="relative grid overflow-hidden pb-[0.1em]">
       {/* Reserve width for the longest word so the line never jumps */}
-      <span className="invisible col-start-1 row-start-1 italic">celebrations</span>
+      <span className="invisible col-start-1 row-start-1 italic">masterclasses</span>
+      <span className="invisible col-start-1 row-start-1 italic">wellness days</span>
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={words[i]}
@@ -32,7 +33,7 @@ function RotatingWord() {
           {words[i]}
         </motion.span>
       </AnimatePresence>
-      <span className="sr-only">HR summits, conferences, galas and celebrations</span>
+      <span className="sr-only">HR summits, HR awards, masterclasses, HR forums and wellness days</span>
     </span>
   );
 }
@@ -107,7 +108,7 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.95, ease }}
             className="mt-8 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl"
           >
-            We plan, design and produce events that people talk about long after the last light goes down.
+            We plan and produce events for the people profession: HR conferences, awards, masterclasses and engagement days that leaders talk about long after the last session.
           </motion.p>
 
           <motion.div

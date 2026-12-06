@@ -6,7 +6,7 @@ import { motion, useScroll, useTransform, type MotionValue } from "motion/react"
 import { cn } from "@/lib/utils";
 
 const text =
-  "We believe the best events feel *effortless.* That's because every detail behind them was anything but. From the first idea to the final farewell, we sweat the details so you can *savour* the moment.";
+  "We believe the best HR events feel *effortless.* That's because every detail behind them was anything but. From the first brief to the final session, we sweat the details so your people can *savour* the moment.";
 
 // "savour" takes the Third Eye ember; "effortless" the Lowveld green.
 const isEmberWord = (w: string) => w.includes("savour");

@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  keywords: ["Lowveld Events", "event planning", "weddings", "corporate events", "festivals", "Third Eye Africa"],
+  keywords: ["Lowveld Events", "Third Eye Africa", "International HR Day Zimbabwe", "HR events", "HR conference Zimbabwe", "HR awards", "HR masterclass", "employee engagement events"],
   openGraph: {
     type: "website",
     siteName: site.name,

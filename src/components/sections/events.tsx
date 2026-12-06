@@ -17,8 +17,8 @@ const upcoming = [
     seed: 3,
     href: "#hr-day",
   },
-  { title: "Event name", venue: "Venue to be announced", category: "Gala evening", palette: palettes.night, seed: 11 },
-  { title: "Event name", venue: "Venue to be announced", category: "Garden showcase", palette: palettes.dawn, seed: 17 },
+  { title: "Event name", venue: "Venue to be announced", category: "Awards evening", palette: palettes.night, seed: 11 },
+  { title: "Event name", venue: "Venue to be announced", category: "Leadership forum", palette: palettes.dawn, seed: 17 },
 ] as {
   title: string;
   venue: string;
@@ -36,7 +36,7 @@ export function Events() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Tabs defaultValue="upcoming" className="gap-0">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <SectionHeading eyebrow="What's on" title="Upcoming events" description="Dates and tickets are announced here first." />
+            <SectionHeading eyebrow="What's on" title="Upcoming HR events" description="Dates and tickets are announced here first." />
             <Reveal>
               <TabsList className="h-12 rounded-full p-1">
                 <TabsTrigger value="upcoming" className="rounded-full px-5">Upcoming</TabsTrigger>

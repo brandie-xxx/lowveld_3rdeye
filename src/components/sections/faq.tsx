@@ -23,12 +23,12 @@ const faqs: Faq[] = [
   {
     cat: "Planning",
     q: "How far in advance should we book?",
-    a: "As early as you can, especially for weddings and peak-season dates. Get in touch even if your plans are still taking shape and we'll advise on timelines.",
+    a: "As early as you can, especially for conferences and dates around HR Day in May. Get in touch even if your plans are still taking shape and we'll advise on timelines.",
   },
   {
     cat: "Planning",
-    q: "Do you plan the full event, or individual parts?",
-    a: "Both. We can take care of everything from concept to clean-up, or support you with specific services such as décor, production or on-the-day coordination.",
+    q: "Do you plan the full HR event, or individual parts?",
+    a: "Both. We can take care of everything from programme to wrap-up, or support you with specific parts such as venue and AV, delegate registration or on-the-day coordination.",
   },
   {
     cat: "Planning",
@@ -43,7 +43,7 @@ const faqs: Faq[] = [
   {
     cat: "Partnership",
     q: "What does the partnership with Third Eye Africa mean for me?",
-    a: "Access to strategic and business expertise alongside our creative team, which is especially valuable for corporate and large-scale events.",
+    a: "HR and strategic expertise alongside our production team, so programmes are built around what HR leaders actually need.",
   },
 ];
 
@@ -58,7 +58,7 @@ export function Faq() {
               <MessageCircleIcon className="size-5" />
             </span>
             <p className="mt-5 font-heading text-2xl">Still curious?</p>
-            <p className="mt-2 text-muted-foreground">Tell us about your event and we&apos;ll answer anything we haven&apos;t covered here.</p>
+            <p className="mt-2 text-muted-foreground">Tell us about your HR event and we&apos;ll answer anything we haven&apos;t covered here.</p>
             <Button asChild variant="outline" className="mt-6 h-11 rounded-full px-5">
               <a href="#contact" data-intent="event">Ask us directly</a>
             </Button>

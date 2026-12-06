@@ -9,7 +9,7 @@ export const intents = [
   { id: "attend", label: "Attend HR Day 2027", hint: "Register interest for you or your team" },
   { id: "sponsor", label: "Sponsor or exhibit", hint: "Request the HR Day prospectus" },
   { id: "speak", label: "Speak or take part", hint: "Propose a session or HR Day activity" },
-  { id: "event", label: "Plan my own event", hint: "Conferences, galas, weddings and more" },
+  { id: "event", label: "Plan an HR event", hint: "Conferences, awards, masterclasses, wellness days" },
 ] as const;
 
 export type IntentId = (typeof intents)[number]["id"];

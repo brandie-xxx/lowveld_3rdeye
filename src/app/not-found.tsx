@@ -23,7 +23,7 @@ export default function NotFound() {
             Lost in the <em className="text-gradient-gold italic">bush.</em>
           </h1>
           <p className="mx-auto mt-6 max-w-md text-lg text-white/75">
-            The page you&apos;re looking for has wandered off. Let&apos;s get you back to the celebration.
+            The page you&apos;re looking for has wandered off. Let&apos;s get you back to the programme.
           </p>
           <Button asChild className="group mt-10 h-13 rounded-full bg-white px-7 text-base text-forest-ink hover:bg-gold hover:text-forest-ink">
             <Link href="/">

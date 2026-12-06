@@ -33,7 +33,7 @@ import { cn } from "@/lib/utils";
 const promises = [
   { icon: MessageCircleHeartIcon, title: "A real conversation", text: "Speak to a planner, not a form letter." },
   { icon: Clock3Icon, title: "Tailored to you", text: "Every plan starts from your brief, not a template." },
-  { icon: CheckCircle2Icon, title: "One team throughout", text: "From first idea to final farewell." },
+  { icon: CheckCircle2Icon, title: "One team throughout", text: "From first brief to final session." },
 ];
 
 const intentIcons: Record<IntentId, typeof TicketIcon> = {
@@ -91,15 +91,15 @@ const config: Record<
     optionLabel: "What are you planning?",
     options: eventTypes,
     org: false,
-    messageLabel: "Tell us about your event",
-    placeholder: "Vision, venue ideas, budget range…",
+    messageLabel: "Tell us about your HR event",
+    placeholder: "Objectives, audience, venue ideas, budget range…",
     messageRequired: true,
-    subject: "Event enquiry",
+    subject: "HR event enquiry",
     submit: "Send enquiry",
   },
 };
 
-const guestRanges = ["Under 50", "50–150", "150–300", "300+"];
+const guestRanges = ["Under 50", "50–150", "150–300", "300+"]; // delegates
 const textFields = ["name", "email", "phone", "organisation", "role", "date", "message"] as const;
 type TextField = (typeof textFields)[number];
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
@@ -270,7 +270,7 @@ export function Contact() {
       f.organisation && `Organisation: ${f.organisation}`,
       f.role && `Role: ${f.role}`,
       intent === "event" && f.date && `Preferred date: ${f.date}`,
-      intent === "event" && guests && `Guests: ${guests}`,
+      intent === "event" && guests && `Delegates: ${guests}`,
       f.message && `\n${f.message}`,
     ].filter(Boolean) as string[];
     const body = lines.join("\n");
@@ -303,11 +303,11 @@ export function Contact() {
         <Reveal className="lg:sticky lg:top-32 lg:self-start">
           <p className="eyebrow">Get in touch</p>
           <h2 className="mt-4 text-4xl leading-[1.05] font-normal sm:text-6xl">
-            Let&apos;s plan something <em className="text-gradient-brand italic">unforgettable.</em>
+            Let&apos;s plan your next <em className="text-gradient-brand italic">HR event.</em>
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-            Registering for HR Day 2027, sponsoring, speaking, or planning your own event? Choose what fits and we&apos;ll
-            only ask what we need.
+            Registering for HR Day 2027, sponsoring, speaking, or planning an HR event for your organisation? Choose what fits
+            and we&apos;ll only ask what we need.
           </p>
           <ul className="mt-12 space-y-6">
             {promises.map(({ icon: Icon, title, text }) => (
@@ -493,21 +493,19 @@ export function Contact() {
                     <Field id="email" label="Email" error={errors.email}>
                       <Input id="email" name="email" type="email" inputMode="email" autoComplete="email" enterKeyHint="next" placeholder="you@example.com" aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} className="h-12 rounded-xl px-4" />
                     </Field>
+                    <Field id="organisation" label="Organisation" optional>
+                      <Input id="organisation" name="organisation" autoComplete="organization" enterKeyHint="next" placeholder="Company or institution" className="h-12 rounded-xl px-4" />
+                    </Field>
                     {cfg.org ? (
-                      <>
-                        <Field id="organisation" label="Organisation" optional>
-                          <Input id="organisation" name="organisation" autoComplete="organization" enterKeyHint="next" placeholder="Company or institution" className="h-12 rounded-xl px-4" />
-                        </Field>
-                        <Field id="role" label="Role" optional>
-                          <Input id="role" name="role" autoComplete="organization-title" enterKeyHint="next" placeholder="e.g. HR Manager" className="h-12 rounded-xl px-4" />
-                        </Field>
-                      </>
+                      <Field id="role" label="Role" optional>
+                        <Input id="role" name="role" autoComplete="organization-title" enterKeyHint="next" placeholder="e.g. HR Manager" className="h-12 rounded-xl px-4" />
+                      </Field>
                     ) : (
                       <Field id="date" label="Preferred date" optional>
                         <Input id="date" name="date" type="date" className="h-12 rounded-xl px-4" />
                       </Field>
                     )}
-                    <Field id="phone" label="Phone" optional className={cfg.org ? "sm:col-span-2" : undefined}>
+                    <Field id="phone" label="Phone" optional className="sm:col-span-2">
                       <Input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" enterKeyHint="next" placeholder="+263…" className="h-12 rounded-xl px-4" />
                     </Field>
                   </div>
@@ -515,7 +513,7 @@ export function Contact() {
                   {intent === "event" ? (
                     <fieldset className="mt-8">
                       <legend className="text-sm font-medium">
-                        Guests <span className="font-normal text-muted-foreground">(optional)</span>
+                        Delegates <span className="font-normal text-muted-foreground">(optional)</span>
                       </legend>
                       <ToggleGroup
                         type="single"
@@ -523,7 +521,7 @@ export function Contact() {
                         onValueChange={setGuests}
                         spacing={2}
                         className="mt-3 flex flex-wrap justify-start"
-                        aria-label="Number of guests"
+                        aria-label="Number of delegates"
                       >
                         {guestRanges.map((g) => (
                           <ToggleGroupItem key={g} value={g} className={chip}>
