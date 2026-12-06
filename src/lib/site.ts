@@ -64,7 +64,7 @@ export const tickets = [
   },
   {
     id: "exhibition",
-    name: "Delegate + exhibition",
+    name: "Delegate + Exhibition",
     price: 350,
     option: "Delegate + exhibition ($350)",
     summary: "A delegate ticket plus space to showcase your organisation to the HR community.",

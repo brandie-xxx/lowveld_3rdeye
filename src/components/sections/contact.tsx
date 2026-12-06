@@ -3,15 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  CheckIcon,
-  CopyIcon,
-  HistoryIcon,
-  MinusIcon,
-  PlusIcon,
-  RotateCcwIcon,
-  XIcon,
-} from "lucide-react";
+import { CheckIcon, CopyIcon, HistoryIcon, MinusIcon, PlusIcon, RotateCcwIcon, XIcon } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,11 +18,10 @@ import { eventTypes, formatUsd, site, tickets } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const promises = [
-  { title: "A real conversation", text: "You speak to a planner, not a form letter." },
-  { title: "Built from your brief", text: "No templates. Every plan starts with what you need." },
-  { title: "One team throughout", text: "From the first brief to the final session." },
+  { title: "A Real Conversation", text: "You speak to a planner, not a form letter." },
+  { title: "Built From Your Brief", text: "No templates. Every plan starts with what you need." },
+  { title: "One Team Throughout", text: "From the first brief to the final session." },
 ];
-
 
 /** What each kind of visitor is asked. Only the relevant questions are shown. */
 const config: Record<
@@ -95,7 +86,13 @@ type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
 // ---- Draft autosave -------------------------------------------------------------------------
 const DRAFT_KEY = "lowveld-enquiry-draft";
-type Draft = { intent: IntentId; option: string; guests: string; qty?: number; fields: Partial<Record<TextField, string>> };
+type Draft = {
+  intent: IntentId;
+  option: string;
+  guests: string;
+  qty?: number;
+  fields: Partial<Record<TextField, string>>;
+};
 
 // Read once per page load, so the "restore" prompt reflects the previous visit, not this one.
 let draftAtLoad: string | undefined;
@@ -127,7 +124,8 @@ const chip =
 function validate(field: keyof Errors, value: string, messageRequired: boolean): string | undefined {
   if (field === "name" && !value.trim()) return "Please tell us your name.";
   if (field === "email" && !/^\S+@\S+\.\S+$/.test(value.trim())) return "Please enter a valid email address.";
-  if (field === "message" && messageRequired && value.trim().length < 10) return "A few more details will help us plan.";
+  if (field === "message" && messageRequired && value.trim().length < 10)
+    return "A few more details will help us plan.";
   return undefined;
 }
 
@@ -275,7 +273,9 @@ export function Contact() {
     }
 
     const subject = intent === "event" && option ? `${cfg.subject}: ${option}` : cfg.subject;
-    window.location.assign(`mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+    window.location.assign(
+      `mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    );
     try {
       localStorage.removeItem(DRAFT_KEY);
     } catch {}
@@ -291,296 +291,379 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="py-24 sm:py-32">
-      <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-        <Reveal className="lg:sticky lg:top-32 lg:self-start">
-          <p className="eyebrow">Get in touch</p>
-          <h2 className="mt-4 text-4xl leading-[1.05] font-normal sm:text-6xl">let&apos;s talk.</h2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-            Tickets, sponsorship, a speaking slot or your own HR event. Pick one and we&apos;ll only ask what we need.
-          </p>
-          <ul className="list-rows mt-12">
-            {promises.map(({ title, text }) => (
-              <li key={title} className="py-4">
-                <span className="block font-medium">{title}</span>
-                <span className="block text-muted-foreground">{text}</span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+    <section id="contact" className="shell grid gap-14 py-24 sm:py-32 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+      <Reveal className="lg:sticky lg:top-32 lg:self-start">
+        <p className="eyebrow">Get in touch</p>
+        <h2 className="mt-4 text-4xl leading-[1.05] font-normal sm:text-6xl">Let’s Talk</h2>
+        <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
+          Tickets, sponsorship, a speaking slot or your own HR event. Pick one and we&apos;ll only ask what we need.
+        </p>
+        <ul className="list-rows mt-12">
+          {promises.map(({ title, text }) => (
+            <li key={title} className="py-4 text-muted-foreground">
+              <strong className="block font-medium text-foreground">{title}</strong>
+              {text}
+            </li>
+          ))}
+        </ul>
+      </Reveal>
 
-        <Reveal delay={0.1}>
-          <div
-            ref={cardRef}
-            className="relative rounded-[2rem] border border-border bg-card"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              {sent ? (
-                <motion.div
-                  key="sent"
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="p-8 text-center sm:p-14"
-                  role="status"
-                >
-                  <motion.span
-                    initial={{ scale: 0.4, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.1 }}
-                    className="mx-auto grid size-16 place-items-center rounded-full border border-border text-leaf"
+      <Reveal delay={0.1} ref={cardRef} className="relative rounded-[2rem] border border-border bg-card">
+        <AnimatePresence mode="wait" initial={false}>
+          {sent ? (
+            <motion.div
+              key="sent"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="p-8 text-center sm:p-14"
+              role="status"
+            >
+              <motion.span
+                initial={{ scale: 0.4, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.1 }}
+                className="mx-auto grid size-16 place-items-center rounded-full border border-border text-leaf"
+              >
+                <CheckIcon className="size-7" strokeWidth={1.5} />
+              </motion.span>
+              <h3 className="mt-6 text-3xl font-normal sm:text-4xl">Almost There</h3>
+              <p className="mx-auto mt-3 max-w-sm leading-relaxed text-muted-foreground">
+                Your email app should now be open with everything filled in. Press send and we&apos;ll take it from
+                there.
+              </p>
+              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+                <Button variant="outline" className="h-11 rounded-full px-5" onClick={() => copyText(sent, "Enquiry")}>
+                  <CopyIcon data-icon="inline-start" /> Didn&apos;t open? Copy it
+                </Button>
+                <Button variant="ghost" className="h-11 rounded-full px-5" onClick={reset}>
+                  <RotateCcwIcon data-icon="inline-start" /> New enquiry
+                </Button>
+              </div>
+              {site.contactEmail ? (
+                <p className="mt-6 text-sm text-muted-foreground">
+                  Or email us at{" "}
+                  <a
+                    href={`mailto:${site.contactEmail}`}
+                    className="font-medium text-foreground underline underline-offset-4"
                   >
-                    <CheckIcon className="size-7" strokeWidth={1.5} />
-                  </motion.span>
-                  <h3 className="mt-6 text-3xl font-normal sm:text-4xl">almost there.</h3>
-                  <p className="mx-auto mt-3 max-w-sm leading-relaxed text-muted-foreground">
-                    Your email app should now be open with everything filled in. Press send and we&apos;ll take it from there.
-                  </p>
-                  <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                    <Button variant="outline" className="h-11 rounded-full px-5" onClick={() => copyText(sent, "Enquiry")}>
-                      <CopyIcon data-icon="inline-start" /> Didn&apos;t open? Copy it
-                    </Button>
-                    <Button variant="ghost" className="h-11 rounded-full px-5" onClick={reset}>
-                      <RotateCcwIcon data-icon="inline-start" /> New enquiry
-                    </Button>
-                  </div>
-                  {site.contactEmail ? (
-                    <p className="mt-6 text-sm text-muted-foreground">
-                      Or email us at{" "}
-                      <a href={`mailto:${site.contactEmail}`} className="font-medium text-foreground underline underline-offset-4">
-                        {site.contactEmail}
-                      </a>
-                    </p>
-                  ) : null}
-                </motion.div>
-              ) : (
-                <motion.form
-                  key="form"
-                  ref={formRef}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  noValidate
-                  onSubmit={onSubmit}
-                  onInput={saveDraft}
-                  onBlur={onBlur}
-                  aria-labelledby={headingId}
-                  className="p-6 sm:p-10"
-                >
-                  <h3 id={headingId} className="sr-only">
-                    Enquiry form
-                  </h3>
+                    {site.contactEmail}
+                  </a>
+                </p>
+              ) : null}
+            </motion.div>
+          ) : (
+            <motion.form
+              key="form"
+              ref={formRef}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              noValidate
+              onSubmit={onSubmit}
+              onInput={saveDraft}
+              onBlur={onBlur}
+              aria-labelledby={headingId}
+              className="p-6 sm:p-10"
+            >
+              <h3 id={headingId} className="sr-only">
+                Enquiry form
+              </h3>
 
-                  <AnimatePresence initial={false}>
-                    {showDraft ? (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="overflow-hidden"
+              <AnimatePresence initial={false}>
+                {showDraft ? (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="mb-8 flex flex-wrap items-center gap-3 rounded-2xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm">
+                      <HistoryIcon className="size-4 shrink-0 text-ember-deep dark:text-gold" />
+                      <span className="mr-auto">You have an unfinished enquiry.</span>
+                      <Button type="button" size="sm" className="h-8 rounded-full px-3" onClick={restoreDraft}>
+                        Restore
+                      </Button>
+                      <Button
+                        type="button"
+                        size="icon-sm"
+                        variant="ghost"
+                        className="rounded-full"
+                        onClick={discardDraft}
+                        aria-label="Discard draft"
                       >
-                        <div className="mb-8 flex flex-wrap items-center gap-3 rounded-2xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm">
-                          <HistoryIcon className="size-4 shrink-0 text-ember-deep dark:text-gold" />
-                          <span className="mr-auto">You have an unfinished enquiry.</span>
-                          <Button type="button" size="sm" className="h-8 rounded-full px-3" onClick={restoreDraft}>
-                            Restore
-                          </Button>
-                          <Button type="button" size="icon-sm" variant="ghost" className="rounded-full" onClick={discardDraft} aria-label="Discard draft">
-                            <XIcon />
-                          </Button>
-                        </div>
-                      </motion.div>
-                    ) : null}
-                  </AnimatePresence>
+                        <XIcon />
+                      </Button>
+                    </div>
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
 
-                  <fieldset>
-                    <legend className="text-sm font-medium">How can we help?</legend>
+              <fieldset>
+                <legend className="text-sm font-medium">How can we help?</legend>
+                <ToggleGroup
+                  type="single"
+                  value={intent}
+                  onValueChange={(v) => {
+                    if (!isIntent(v)) return;
+                    setIntent(v);
+                    setErrors((e) => ({ ...e, message: undefined }));
+                  }}
+                  spacing={2}
+                  className="mt-3 grid w-full grid-cols-2 gap-2"
+                  aria-label="Enquiry type"
+                >
+                  {intents.map((it) => {
+                    return (
+                      <ToggleGroupItem
+                        key={it.id}
+                        value={it.id}
+                        className="group/intent relative h-auto w-full flex-col items-start justify-start gap-0 rounded-2xl border border-border bg-background p-4 text-left whitespace-normal transition-colors hover:border-foreground/30 hover:bg-background data-[state=on]:border-foreground sm:p-5"
+                      >
+                        <span className="flex w-full items-center justify-between">
+                          <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                            {String(intents.indexOf(it) + 1).padStart(2, "0")}
+                          </span>
+                          <span className="grid size-5 place-items-center rounded-full border border-border transition-all group-data-[state=on]/intent:border-foreground group-data-[state=on]/intent:bg-foreground">
+                            <CheckIcon className="size-3 text-background opacity-0 group-data-[state=on]/intent:opacity-100" />
+                          </span>
+                        </span>
+                        <span className="mt-3 text-sm leading-snug font-medium sm:text-base">{it.label}</span>
+                        <span className="mt-0.5 hidden text-xs leading-snug font-normal text-muted-foreground sm:block">
+                          {it.hint}
+                        </span>
+                      </ToggleGroupItem>
+                    );
+                  })}
+                </ToggleGroup>
+              </fieldset>
+
+              {/* Questions that depend on the visitor's choice */}
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.div
+                  key={intent}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <fieldset className="mt-8">
+                    <legend className="text-sm font-medium">
+                      {cfg.optionLabel} <span className="font-normal text-muted-foreground">(optional)</span>
+                    </legend>
                     <ToggleGroup
                       type="single"
-                      value={intent}
-                      onValueChange={(v) => {
-                        if (!isIntent(v)) return;
-                        setIntent(v);
-                        setErrors((e) => ({ ...e, message: undefined }));
-                      }}
+                      value={option}
+                      onValueChange={(v) => setOptions((o) => ({ ...o, [intent]: v }))}
                       spacing={2}
-                      className="mt-3 grid w-full grid-cols-2 gap-2"
-                      aria-label="Enquiry type"
+                      className="mt-3 flex flex-wrap justify-start"
+                      aria-label={cfg.optionLabel}
                     >
-                      {intents.map((it) => {
-                        return (
-                          <ToggleGroupItem
-                            key={it.id}
-                            value={it.id}
-                            className="group/intent relative h-auto w-full flex-col items-start justify-start gap-0 rounded-2xl border border-border bg-background p-4 text-left whitespace-normal transition-colors hover:border-foreground/30 hover:bg-background data-[state=on]:border-foreground sm:p-5"
-                          >
-                            <span className="flex w-full items-center justify-between">
-                              <span className="font-mono text-xs text-muted-foreground tabular-nums">{String(intents.indexOf(it) + 1).padStart(2, "0")}</span>
-                              <span className="grid size-5 place-items-center rounded-full border border-border transition-all group-data-[state=on]/intent:border-foreground group-data-[state=on]/intent:bg-foreground">
-                                <CheckIcon className="size-3 text-background opacity-0 group-data-[state=on]/intent:opacity-100" />
-                              </span>
-                            </span>
-                            <span className="mt-3 text-sm leading-snug font-medium sm:text-base">{it.label}</span>
-                            <span className="mt-0.5 hidden text-xs leading-snug font-normal text-muted-foreground sm:block">{it.hint}</span>
-                          </ToggleGroupItem>
-                        );
-                      })}
+                      {cfg.options.map((t) => (
+                        <ToggleGroupItem key={t} value={t} className={chip}>
+                          {t}
+                        </ToggleGroupItem>
+                      ))}
                     </ToggleGroup>
                   </fieldset>
+                </motion.div>
+              </AnimatePresence>
 
-                  {/* Questions that depend on the visitor's choice */}
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    <motion.div
-                      key={intent}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.25 }}
-                    >
-                      <fieldset className="mt-8">
-                        <legend className="text-sm font-medium">
-                          {cfg.optionLabel} <span className="font-normal text-muted-foreground">(optional)</span>
-                        </legend>
-                        <ToggleGroup
-                          type="single"
-                          value={option}
-                          onValueChange={(v) => setOptions((o) => ({ ...o, [intent]: v }))}
-                          spacing={2}
-                          className="mt-3 flex flex-wrap justify-start"
-                          aria-label={cfg.optionLabel}
-                        >
-                          {cfg.options.map((t) => (
-                            <ToggleGroupItem key={t} value={t} className={chip}>
-                              {t}
-                            </ToggleGroupItem>
-                          ))}
-                        </ToggleGroup>
-                      </fieldset>
-                    </motion.div>
-                  </AnimatePresence>
-
-                  {intent === "attend" ? (
-                    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-background/60 p-4 sm:px-5">
-                      <div>
-                        <p id="qty-label" className="text-sm font-medium">Number of tickets</p>
-                        <p className="mt-0.5 text-xs text-muted-foreground" aria-live="polite">
-                          {ticket ? (
-                            <>
-                              {qty} × {formatUsd(ticket.price)} ={" "}
-                              <span className="font-semibold text-foreground tabular-nums">{formatUsd(ticket.price * qty)} USD</span>
-                            </>
-                          ) : (
-                            "Choose a ticket above to see your total"
-                          )}
-                        </p>
-                      </div>
-                      <div role="group" aria-labelledby="qty-label" className="flex items-center gap-1 rounded-full border border-border bg-background p-1">
-                        <Button type="button" variant="ghost" size="icon" className="size-9 rounded-full" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label="One fewer ticket">
-                          <MinusIcon />
-                        </Button>
-                        <input
-                          name="qty"
-                          inputMode="numeric"
-                          value={qty}
-                          onChange={(e) => setQty(Math.min(200, Math.max(1, Number(e.target.value.replace(/\D/g, "")) || 1)))}
-                          aria-label="Number of tickets"
-                          className="w-10 bg-transparent text-center text-base font-semibold tabular-nums outline-none"
-                        />
-                        <Button type="button" variant="ghost" size="icon" className="size-9 rounded-full" onClick={() => setQty((q) => Math.min(200, q + 1))} aria-label="One more ticket">
-                          <PlusIcon />
-                        </Button>
-                      </div>
-                    </div>
-                  ) : null}
-
-                  <div className="mt-8 grid gap-5 sm:grid-cols-2">
-                    <Field id="name" label="Full name" error={errors.name}>
-                      <Input id="name" name="name" autoComplete="name" enterKeyHint="next" placeholder="Your name" aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined} className="h-12 rounded-xl px-4" />
-                    </Field>
-                    <Field id="email" label="Email" error={errors.email}>
-                      <Input id="email" name="email" type="email" inputMode="email" autoComplete="email" enterKeyHint="next" placeholder="you@example.com" aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} className="h-12 rounded-xl px-4" />
-                    </Field>
-                    <Field id="organisation" label="Organisation" optional>
-                      <Input id="organisation" name="organisation" autoComplete="organization" enterKeyHint="next" placeholder="Company or institution" className="h-12 rounded-xl px-4" />
-                    </Field>
-                    {cfg.org ? (
-                      <Field id="role" label="Role" optional>
-                        <Input id="role" name="role" autoComplete="organization-title" enterKeyHint="next" placeholder="e.g. HR Manager" className="h-12 rounded-xl px-4" />
-                      </Field>
-                    ) : (
-                      <Field id="date" label="Preferred date" optional>
-                        <Input id="date" name="date" type="date" className="h-12 rounded-xl px-4" />
-                      </Field>
-                    )}
-                    <Field id="phone" label="Phone" optional className="sm:col-span-2">
-                      <Input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" enterKeyHint="next" placeholder="+263…" className="h-12 rounded-xl px-4" />
-                    </Field>
-                  </div>
-
-                  {intent === "event" ? (
-                    <fieldset className="mt-8">
-                      <legend className="text-sm font-medium">
-                        Delegates <span className="font-normal text-muted-foreground">(optional)</span>
-                      </legend>
-                      <ToggleGroup
-                        type="single"
-                        value={guests}
-                        onValueChange={setGuests}
-                        spacing={2}
-                        className="mt-3 flex flex-wrap justify-start"
-                        aria-label="Number of delegates"
-                      >
-                        {guestRanges.map((g) => (
-                          <ToggleGroupItem key={g} value={g} className={chip}>
-                            {g}
-                          </ToggleGroupItem>
-                        ))}
-                      </ToggleGroup>
-                    </fieldset>
-                  ) : null}
-
-                  <div className="mt-8">
-                    <Field
-                      id="message"
-                      label={cfg.messageLabel}
-                      optional={!cfg.messageRequired}
-                      error={errors.message}
-                      aside={
-                        <span className={cn("font-mono text-xs tabular-nums", messageLength > 1800 ? "text-ember" : "text-muted-foreground")}>
-                          {messageLength}/2000
-                        </span>
-                      }
-                    >
-                      <Textarea
-                        id="message"
-                        name="message"
-                        rows={5}
-                        maxLength={2000}
-                        placeholder={cfg.placeholder}
-                        onChange={(e) => setMessageLength(e.target.value.length)}
-                        aria-invalid={!!errors.message}
-                        aria-describedby={errors.message ? "message-error" : undefined}
-                        className="min-h-36 rounded-xl px-4 py-3"
-                      />
-                    </Field>
-                  </div>
-
-                  <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-                    <p className="text-sm text-muted-foreground">
-                      We&apos;ll only use your details to reply. Your draft is saved on this device as you type.
+              {intent === "attend" ? (
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-background/60 p-4 sm:px-5">
+                  <div>
+                    <p id="qty-label" className="text-sm font-medium">
+                      Number of tickets
                     </p>
-                    <button type="submit" className={cn("w-full shrink-0 sm:w-auto", intent === "event" ? "btn-primary" : "btn-ember")}>
-                      {cfg.submit} <Arrow />
-                    </button>
+                    <p className="mt-0.5 text-xs text-muted-foreground" aria-live="polite">
+                      {ticket ? (
+                        <>
+                          {qty} × {formatUsd(ticket.price)} ={" "}
+                          <span className="font-semibold text-foreground tabular-nums">
+                            {formatUsd(ticket.price * qty)} USD
+                          </span>
+                        </>
+                      ) : (
+                        "Choose a ticket above to see your total"
+                      )}
+                    </p>
                   </div>
-                </motion.form>
-              )}
-            </AnimatePresence>
-          </div>
-        </Reveal>
-      </div>
+                  <div
+                    role="group"
+                    aria-labelledby="qty-label"
+                    className="flex items-center gap-1 rounded-full border border-border bg-background p-1"
+                  >
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="size-9 rounded-full"
+                      onClick={() => setQty((q) => Math.max(1, q - 1))}
+                      disabled={qty <= 1}
+                      aria-label="One fewer ticket"
+                    >
+                      <MinusIcon />
+                    </Button>
+                    <input
+                      name="qty"
+                      inputMode="numeric"
+                      value={qty}
+                      onChange={(e) =>
+                        setQty(Math.min(200, Math.max(1, Number(e.target.value.replace(/\D/g, "")) || 1)))
+                      }
+                      aria-label="Number of tickets"
+                      className="w-10 bg-transparent text-center text-base font-semibold tabular-nums outline-none"
+                    />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="size-9 rounded-full"
+                      onClick={() => setQty((q) => Math.min(200, q + 1))}
+                      aria-label="One more ticket"
+                    >
+                      <PlusIcon />
+                    </Button>
+                  </div>
+                </div>
+              ) : null}
+
+              <div className="mt-8 grid gap-5 sm:grid-cols-2">
+                <Field id="name" label="Full name" error={errors.name}>
+                  <Input
+                    id="name"
+                    name="name"
+                    autoComplete="name"
+                    enterKeyHint="next"
+                    placeholder="Your name"
+                    aria-invalid={!!errors.name}
+                    aria-describedby={errors.name ? "name-error" : undefined}
+                    className="h-12 rounded-xl px-4"
+                  />
+                </Field>
+                <Field id="email" label="Email" error={errors.email}>
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    enterKeyHint="next"
+                    placeholder="you@example.com"
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? "email-error" : undefined}
+                    className="h-12 rounded-xl px-4"
+                  />
+                </Field>
+                <Field id="organisation" label="Organisation" optional>
+                  <Input
+                    id="organisation"
+                    name="organisation"
+                    autoComplete="organization"
+                    enterKeyHint="next"
+                    placeholder="Company or institution"
+                    className="h-12 rounded-xl px-4"
+                  />
+                </Field>
+                {cfg.org ? (
+                  <Field id="role" label="Role" optional>
+                    <Input
+                      id="role"
+                      name="role"
+                      autoComplete="organization-title"
+                      enterKeyHint="next"
+                      placeholder="e.g. HR Manager"
+                      className="h-12 rounded-xl px-4"
+                    />
+                  </Field>
+                ) : (
+                  <Field id="date" label="Preferred date" optional>
+                    <Input id="date" name="date" type="date" className="h-12 rounded-xl px-4" />
+                  </Field>
+                )}
+                <Field id="phone" label="Phone" optional className="sm:col-span-2">
+                  <Input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    enterKeyHint="next"
+                    placeholder="+263…"
+                    className="h-12 rounded-xl px-4"
+                  />
+                </Field>
+              </div>
+
+              {intent === "event" ? (
+                <fieldset className="mt-8">
+                  <legend className="text-sm font-medium">
+                    Delegates <span className="font-normal text-muted-foreground">(optional)</span>
+                  </legend>
+                  <ToggleGroup
+                    type="single"
+                    value={guests}
+                    onValueChange={setGuests}
+                    spacing={2}
+                    className="mt-3 flex flex-wrap justify-start"
+                    aria-label="Number of delegates"
+                  >
+                    {guestRanges.map((g) => (
+                      <ToggleGroupItem key={g} value={g} className={chip}>
+                        {g}
+                      </ToggleGroupItem>
+                    ))}
+                  </ToggleGroup>
+                </fieldset>
+              ) : null}
+
+              <Field
+                className="mt-8"
+                id="message"
+                label={cfg.messageLabel}
+                optional={!cfg.messageRequired}
+                error={errors.message}
+                aside={
+                  <span
+                    className={cn(
+                      "col-span-1! font-mono text-xs tabular-nums",
+                      messageLength > 1800 ? "text-ember" : "text-muted-foreground",
+                    )}
+                  >
+                    {messageLength}/2000
+                  </span>
+                }
+              >
+                <Textarea
+                  id="message"
+                  name="message"
+                  rows={5}
+                  maxLength={2000}
+                  placeholder={cfg.placeholder}
+                  onChange={(e) => setMessageLength(e.target.value.length)}
+                  aria-invalid={!!errors.message}
+                  aria-describedby={errors.message ? "message-error" : undefined}
+                  className="min-h-36 rounded-xl px-4 py-3"
+                />
+              </Field>
+
+              <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+                <p className="text-sm text-muted-foreground">
+                  We&apos;ll only use your details to reply. Your draft is saved on this device as you type.
+                </p>
+                <button
+                  type="submit"
+                  className={cn("w-full shrink-0 sm:w-auto", intent === "event" ? "btn-primary" : "btn-ember")}
+                >
+                  {cfg.submit} <Arrow />
+                </button>
+              </div>
+            </motion.form>
+          )}
+        </AnimatePresence>
+      </Reveal>
     </section>
   );
 }
@@ -603,14 +686,12 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className={cn("grid gap-2", className)}>
-      <div className="flex items-baseline justify-between gap-3">
-        <Label htmlFor={id} className="text-sm font-medium">
-          {label}
-          {optional ? <span className="font-normal text-muted-foreground">(optional)</span> : null}
-        </Label>
-        {aside}
-      </div>
+    <div className={cn("grid grid-cols-[1fr_auto] items-baseline gap-2 [&>*]:col-span-2 [&>label]:col-span-1", className)}>
+      <Label htmlFor={id} className="text-sm font-medium">
+        {label}
+        {optional ? <span className="font-normal text-muted-foreground">(optional)</span> : null}
+      </Label>
+      {aside}
       {children}
       <AnimatePresence initial={false}>
         {error ? (

@@ -42,6 +42,10 @@ function festoon(poles: number[], top: number, sag: number, bulbsPerSpan: number
   return { wires, bulbs };
 }
 
+/** A filled circle as path data, so many dots can share one element. */
+const dot = (x: number, y: number, r: number) =>
+  `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(2 * r).toFixed(2)} 0a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(-2 * r).toFixed(2)} 0`;
+
 function Layer({
   progress,
   depth,
@@ -88,7 +92,8 @@ export function LowveldScene({
     d: rand() * 8,
     dur: 5 + rand() * 6,
   }));
-  const { wires, bulbs } = festoon([-40, 260, 560, 860, 1160, 1460, 1720], 640, 34, 9);
+  const poles = [-40, 260, 560, 860, 1160, 1460, 1720];
+  const { wires, bulbs } = festoon(poles, 640, 34, 9);
   const sunX = 1120;
   const sunY = 612;
 
@@ -112,7 +117,8 @@ export function LowveldScene({
           <stop offset="1" stopColor={palette.sunGlow} stopOpacity="0" />
         </radialGradient>
         <radialGradient id={id("bulb")}>
-          <stop offset="0" stopColor={palette.bulb} stopOpacity="0.9" />
+          <stop offset="0.22" stopColor={palette.bulb} />
+          <stop offset="0.23" stopColor={palette.bulb} stopOpacity="0.75" />
           <stop offset="1" stopColor={palette.bulb} stopOpacity="0" />
         </radialGradient>
         <linearGradient id={id("haze")} x1="0" y1="0" x2="0" y2="1">
@@ -162,11 +168,18 @@ export function LowveldScene({
 
       {/* Sky */}
       <rect width={W} height={H} fill={`url(#${id("sky")})`} />
-      <g fill="#fff">
-        {stars.map((s, i) => (
-          <circle key={i} cx={s.x} cy={s.y} r={s.r} className="animate-twinkle" style={{ animationDelay: `${s.d}s` }} />
-        ))}
-      </g>
+      {[0, 1, 2].map((g) => (
+        <path
+          key={g}
+          fill="#fff"
+          className="animate-twinkle"
+          style={{ animationDelay: `${g * 1.3}s` }}
+          d={stars
+            .filter((_, i) => i % 3 === g)
+            .map((s) => dot(s.x, s.y, s.r))
+            .join("")}
+        />
+      ))}
 
       {/* Sun / moon */}
       <Layer progress={progress} depth={140}>
@@ -211,11 +224,13 @@ export function LowveldScene({
         {tent ? (
           <g transform="translate(840 612)">
             <rect x="40" y="70" width="400" height="66" rx="4" fill={`url(#${id("tentGlow")})`} />
-            <g fill={palette.near} opacity="0.9">
-              {[70, 120, 170, 230, 290, 350, 400].map((x) => (
-                <rect key={x} x={x} y="96" width="14" height="40" rx="7" />
-              ))}
-            </g>
+            <path
+              d={[77, 127, 177, 237, 297, 357, 407].map((x) => `M${x} 103v26`).join("")}
+              stroke={palette.near}
+              strokeWidth="14"
+              strokeLinecap="round"
+              opacity="0.9"
+            />
             <path
               d="M0 76c40-2 70-8 96-30 26-22 34-40 44-46 10 6 18 24 44 46 26 22 58 26 96 26 38 0 70-4 96-26 26-22 34-40 44-46 10 6 18 24 44 46 26 22 50 28 76 30-20 6-60 4-100 6H120C80 82 30 82 0 76Z"
               fill={palette.near}
@@ -231,20 +246,19 @@ export function LowveldScene({
       <Layer progress={progress} depth={10}>
         <path d="M0 832c300-16 700-6 1000-14s450 10 600 0V900H0Z" fill={palette.fg} />
         {lights ? (
-          <g>
-            {[-40, 260, 560, 860, 1160, 1460, 1720].map((x) => (
-              <path key={x} d={`M${x} 640V840`} stroke={palette.fg} strokeWidth="6" strokeLinecap="round" />
-            ))}
-            {wires.map((d, i) => (
-              <path key={i} d={d} fill="none" stroke={palette.fg} strokeWidth="2" opacity="0.9" />
-            ))}
-            {bulbs.map((b) => (
-              <g key={b.i} className="animate-twinkle-soft" style={{ animationDelay: `${(b.i % 7) * 0.45}s` }}>
-                <circle cx={b.x} cy={b.y + 7} r="16" fill={`url(#${id("bulb")})`} />
-                <circle cx={b.x} cy={b.y + 7} r="3.6" fill={palette.bulb} />
+          <>
+            <path d={poles.map((x) => `M${x} 640V840`).join("")} stroke={palette.fg} strokeWidth="6" strokeLinecap="round" />
+            <path d={wires.join("")} fill="none" stroke={palette.fg} strokeWidth="2" opacity="0.9" />
+            {[0, 1, 2, 3, 4, 5, 6].map((g) => (
+              <g key={g} fill={`url(#${id("bulb")})`} className="animate-twinkle-soft" style={{ animationDelay: `${g * 0.45}s` }}>
+                {bulbs
+                  .filter((b) => b.i % 7 === g)
+                  .map((b) => (
+                    <circle key={b.i} cx={b.x} cy={b.y + 7} r="16" />
+                  ))}
               </g>
             ))}
-          </g>
+          </>
         ) : null}
       </Layer>
 

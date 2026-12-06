@@ -190,6 +190,18 @@
   .list-rows-dark { border-top: 1px solid rgb(255 255 255 / 0.22); border-bottom: 1px solid rgb(255 255 255 / 0.22); }
   .list-rows-dark > * + * { border-top: 1px solid rgb(255 255 255 / 0.1); }
 
+  /* Row numbers (01, 02…) drawn by CSS, so the markup needs no extra element for them. */
+  .numbered { counter-reset: row; }
+  .numbered > * { counter-increment: row; }
+  .numbered > *::before {
+    content: counter(row, decimal-leading-zero);
+    @apply font-mono text-sm text-muted-foreground tabular-nums;
+  }
+  .numbered-dark > *::before { @apply text-white/45; }
+
+  /* Section shell: one element for width, gutters and vertical rhythm. */
+  .shell { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+
 }
 
 /* The one button: a flat pill, the thin arrow last, darkens on hover, presses in. */

@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
-import { ArrowUpRightIcon, MenuIcon } from "lucide-react";
+import { MenuIcon } from "lucide-react";
+import { Arrow } from "@/components/arrow";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { LowveldLogo, ThirdEyeLogo } from "@/components/logo";
@@ -62,18 +63,11 @@ export function SiteHeader() {
       />
       <header
         className={cn(
-          "pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:translate-y-0 sm:px-6 sm:pt-5",
-          hidden && !menuOpen && "-translate-y-[130%]",
+          "fixed inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] z-50 mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full border pr-2 pl-5 transition-[translate,background-color,border-color,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:translate-y-0 sm:inset-x-6 sm:top-5 sm:pl-6",
+          solid ? "border-border bg-background/80 backdrop-blur-xl" : "border-white/10 bg-white/5 text-white backdrop-blur-md",
+          hidden && !menuOpen && "-translate-y-[calc(100%+2rem)]",
         )}
       >
-        <div
-          className={cn(
-            "pointer-events-auto mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full pr-2 pl-5 transition-all duration-500 sm:pl-6",
-            solid
-              ? "border border-border bg-background/80 backdrop-blur-xl"
-              : "border border-white/10 bg-white/5 text-white backdrop-blur-md",
-          )}
-        >
           <a href="#top" aria-label="Lowveld Events, back to top" className="rounded-md">
             {solid ? (
               <LowveldLogo variant="horizontal" eager className="h-auto w-36" />
@@ -120,7 +114,7 @@ export function SiteHeader() {
               )}
             >
               <a href="#contact" data-intent="event">
-                Plan your event <ArrowUpRightIcon data-icon="inline-end" />
+                Plan your event <Arrow />
               </a>
             </Button>
             <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
@@ -188,7 +182,6 @@ export function SiteHeader() {
               </SheetContent>
             </Sheet>
           </div>
-        </div>
       </header>
     </>
   );

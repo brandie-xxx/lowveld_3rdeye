@@ -8,6 +8,9 @@ import { cn } from "@/lib/utils";
 
 export type Faq = { cat: "HR Day" | "Planning" | "Partnership"; q: string; a: string };
 
+// The accordion item animates itself, so no extra wrapper per question.
+const MotionItem = motion.create(AccordionItem);
+
 const categories = ["All", "HR Day", "Planning", "Partnership"] as const;
 
 function Highlight({ text, query }: { text: string; query: string }) {
@@ -41,7 +44,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
   const openValue = open && !results.some((r) => r.q === open) ? (results[0]?.q ?? "") : open;
 
   return (
-    <div>
+    <>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative flex-1">
           <SearchIcon className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -89,14 +92,15 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
       <Accordion type="single" collapsible value={openValue} onValueChange={setOpen} className="mt-4 w-full">
         <AnimatePresence initial={false}>
           {results.map((f) => (
-            <motion.div
+            <MotionItem
               key={f.q}
+              value={f.q}
               layout="position"
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, transition: { duration: 0.15 } }}
+              className="border-border py-2"
             >
-              <AccordionItem value={f.q} className="border-border py-2">
                 <AccordionTrigger className="py-6 font-heading text-xl font-normal hover:no-underline sm:text-2xl">
                   <span>
                     {f.cat === "HR Day" ? (
@@ -110,8 +114,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
                 <AccordionContent className="pb-5 text-base leading-relaxed text-muted-foreground">
                   <Highlight text={f.a} query={query} />
                 </AccordionContent>
-              </AccordionItem>
-            </motion.div>
+            </MotionItem>
           ))}
         </AnimatePresence>
       </Accordion>
@@ -130,6 +133,6 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
           </div>
         </div>
       ) : null}
-    </div>
+    </>
   );
 }

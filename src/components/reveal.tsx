@@ -2,16 +2,36 @@
 
 import { motion, type HTMLMotionProps } from "motion/react";
 
-type RevealProps = HTMLMotionProps<"div"> & { delay?: number; y?: number; as?: "div" | "li" };
+const tags = {
+  div: motion.div,
+  h3: motion.h3,
+  section: motion.section,
+  header: motion.header,
+  article: motion.article,
+  ol: motion.ol,
+  ul: motion.ul,
+  li: motion.li,
+  dl: motion.dl,
+  p: motion.p,
+  a: motion.a,
+};
 
-/** Fades and lifts content into view once, as it scrolls into the viewport. */
-export function Reveal({ delay = 0, y = 24, as = "div", ...props }: RevealProps) {
-  const anim = {
-    initial: { opacity: 0, y },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "-80px" },
-    transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const },
-  };
-  if (as === "li") return <motion.li {...anim} {...(props as HTMLMotionProps<"li">)} />;
-  return <motion.div {...anim} {...props} />;
+type Tag = keyof typeof tags;
+type RevealProps<T extends Tag> = { as?: T; delay?: number; y?: number } & HTMLMotionProps<T>;
+
+/**
+ * Fades and lifts content into view once. Renders as the element itself (`as="ol"`, `as="article"`…)
+ * so it never adds a wrapper of its own.
+ */
+export function Reveal<T extends Tag = "div">({ as, delay = 0, y = 24, ...props }: RevealProps<T>) {
+  const Comp = tags[as ?? "div"] as React.ElementType;
+  return (
+    <Comp
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      {...props}
+    />
+  );
 }

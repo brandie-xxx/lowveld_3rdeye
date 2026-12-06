@@ -82,7 +82,8 @@ All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue 
 - **Surfaces:** matte. Flat fills, hairline borders and film grain. No gradients on text, no glows, no blur orbs, no glass (except the header), no hover lifts.
 - **Buttons:** one shape, a flat pill with a thin up-right arrow last (`btn-primary`, `btn-ember`, `btn-light`, `btn-outline`, `btn-outline-dark` utilities in `globals.css`, `<Arrow />` in `src/components/arrow.tsx`).
 - **Lists:** editorial rows with hairline rules (`list-rows`, `list-rows-dark`) instead of icon-in-box card grids.
-- **Headings:** lowercase, ending in a full stop ("what we run.", "choose your ticket."). Numbers use tabular figures.
+- **Headings:** Title Case, no trailing full stop ("What We Run", "Choose Your Ticket"). Descriptions and body copy are sentence case. Labels above headings are small caps. Numbers use tabular figures.
+- **Lean markup:** sections carry their own layout (`shell` class) instead of nesting wrappers; `<Reveal as="ol">`, `as="article"` etc. animate the element itself; row numbers come from the CSS `numbered` counter; the landscape scene draws stars, lights and poles as shared paths.
 - **Copy:** short, specific sentences. No emoji.
 - **Motion:** a quiet fade-up on entry and the hero parallax. All of it respects "reduce motion".
 - **Navigation:** a floating pill header (light over the hero, solid afterwards), active-section highlight, a flat scroll progress line, back-to-top button and Lenis smooth scrolling.
