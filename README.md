@@ -40,7 +40,7 @@ brand/source/            original logo PDFs supplied (not served)
 - Lowveld Events is always the lead logo. Third Eye Africa appears as the partner, smaller and second.
 - Colours: forest `#134630`, leaf `#58A746`, Third Eye ember `#FF5A1F` (accent only). Tokens are in `src/app/globals.css`.
 - Colour balance: Lowveld greens lead, and Third Eye ember runs through the site as the second voice (HR Day section, sponsor tier, accents, the leaf → gold → ember blend). Utilities: `text-gradient-brand`, `bg-brand-blend`, `text-gradient-ember`, `eyebrow-ember`.
-- Type: **Momo Trust Display** (headings, prices and display numbers; one weight, 400) + **Geist** (body, UI, forms, countdown and labels, with tabular figures). Two families only; both load through `next/font` in `src/app/layout.tsx`. Momo Trust Display has no italic or bold, so emphasis uses colour (brand gradients) rather than slant or weight.
+- Type: **Coda** (headings, prices and display numbers; 400, with 800 for prices) + **Geist** (body, UI, forms, countdown and labels, with tabular figures). Two families only; both load through `next/font` in `src/app/layout.tsx`. Coda has no italic, so emphasis uses colour (brand gradients) rather than slant.
 - Light and dark themes follow the visitor's system setting, with a toggle in the header.
 
 ### Logo files (`public/logos/`)

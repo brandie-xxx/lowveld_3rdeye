@@ -108,7 +108,7 @@ export function Sponsors() {
                   </div>
                   {t.price ? (
                     <p className="mt-6 flex items-baseline gap-2">
-                      <span className="font-heading text-4xl">{formatUsd(t.price)}</span>
+                      <span className="font-heading text-4xl font-extrabold">{formatUsd(t.price)}</span>
                       <span className="text-sm text-muted-foreground">USD / ticket</span>
                     </p>
                   ) : (

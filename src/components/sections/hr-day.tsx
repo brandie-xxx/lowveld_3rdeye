@@ -201,7 +201,7 @@ export function HrDay() {
                         ) : null}
                       </div>
                       <p className="relative mt-8 flex items-baseline gap-2">
-                        <span className={cn("font-heading text-6xl tracking-tight sm:text-7xl", t.featured && "text-gradient-ember")}>
+                        <span className={cn("font-heading text-6xl font-extrabold tracking-tight sm:text-7xl", t.featured && "text-gradient-ember")}>
                           {formatUsd(t.price)}
                         </span>
                         <span className="text-sm text-white/60">USD / ticket</span>

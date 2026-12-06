@@ -1,17 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Momo_Trust_Display } from "next/font/google";
+import { Coda, Geist } from "next/font/google";
 import { Providers } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { site } from "@/lib/site";
 import "./globals.css";
 
 // Type system: two families only.
-// Momo Trust Display: headings, prices and display numbers (single weight, 400).
+// Coda: headings, prices and display numbers (400 regular, 800 for emphasis).
 // Geist: body copy, UI, forms, labels and the countdown (variable weight, tabular figures).
-const momo = Momo_Trust_Display({
-  variable: "--font-momo",
+const coda = Coda({
+  variable: "--font-coda",
   subsets: ["latin", "latin-ext"],
-  weight: "400",
+  weight: ["400", "800"],
   display: "swap",
   fallback: ["system-ui", "sans-serif"],
 });
@@ -53,7 +53,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${momo.variable} ${geist.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${coda.variable} ${geist.variable}`}>
       <body className="grain min-h-dvh">
         <Providers>
           {children}
