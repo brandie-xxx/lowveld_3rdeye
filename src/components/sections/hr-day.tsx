@@ -62,7 +62,7 @@ export function HrDay() {
 
           <div className="mt-10 grid items-end gap-12 lg:grid-cols-[1.25fr_0.75fr]">
             <Reveal delay={0.05}>
-              <h2 id="hr-day-title" className="text-[clamp(2.3rem,5.6vw,5.25rem)] leading-[1] font-light tracking-[-0.035em]">
+              <h2 id="hr-day-title" className="text-[clamp(2.3rem,5.6vw,5.25rem)] leading-[1] font-light tracking-[-0.025em]">
                 International HR Day <em className="text-gradient-ember not-italic">Zimbabwe {hrDay.edition}</em>
               </h2>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/75">
@@ -191,7 +191,7 @@ export function HrDay() {
                       ) : null}
                       <div className="relative flex items-start justify-between gap-4">
                         <div>
-                          <h4 className="font-heading text-2xl font-bold">{t.name}</h4>
+                          <h4 className="font-heading text-2xl">{t.name}</h4>
                           <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/65 sm:min-h-[2.75rem]">{t.summary}</p>
                         </div>
                         {t.featured ? (
@@ -201,7 +201,7 @@ export function HrDay() {
                         ) : null}
                       </div>
                       <p className="relative mt-8 flex items-baseline gap-2">
-                        <span className={cn("font-heading text-6xl font-bold tracking-tight sm:text-7xl", t.featured && "text-gradient-ember")}>
+                        <span className={cn("font-heading text-6xl tracking-tight sm:text-7xl", t.featured && "text-gradient-ember")}>
                           {formatUsd(t.price)}
                         </span>
                         <span className="text-sm text-white/60">USD / ticket</span>

@@ -1,18 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Sintony } from "next/font/google";
+import { Geist, Momo_Trust_Display } from "next/font/google";
 import { Providers } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { site } from "@/lib/site";
 import "./globals.css";
 
 // Type system: two families only.
-// Sintony: headings, display numbers and short labels (400 and 700).
-// Geist: body copy, UI, forms and the countdown (variable weight, tabular figures).
-const sintony = Sintony({
-  variable: "--font-sintony",
+// Momo Trust Display: headings, prices and display numbers (single weight, 400).
+// Geist: body copy, UI, forms, labels and the countdown (variable weight, tabular figures).
+const momo = Momo_Trust_Display({
+  variable: "--font-momo",
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "700"],
+  weight: "400",
   display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
 const geist = Geist({
@@ -52,7 +53,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${sintony.variable} ${geist.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${momo.variable} ${geist.variable}`}>
       <body className="grain min-h-dvh">
         <Providers>
           {children}

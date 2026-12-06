@@ -94,7 +94,7 @@ export function Hero() {
             <ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" />
           </motion.a>
 
-          <h1 className="mt-7 max-w-6xl text-[clamp(2.5rem,6vw,5.5rem)] leading-[1] font-light tracking-[-0.035em]">
+          <h1 className="mt-7 max-w-6xl text-[clamp(2.5rem,6vw,5.5rem)] leading-[1] font-light tracking-[-0.025em]">
             <Line delay={0.35}>Unforgettable</Line>
             <Line delay={0.5}>
               <RotatingWord />
