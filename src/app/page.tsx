@@ -5,7 +5,6 @@ import { FloatingDock } from "@/components/floating-dock";
 import { Hero } from "@/components/sections/hero";
 import { HrDay } from "@/components/sections/hr-day";
 import { Sponsors } from "@/components/sections/sponsors";
-import { Marquee } from "@/components/sections/marquee";
 import { Manifesto } from "@/components/sections/manifesto";
 import { Services } from "@/components/sections/services";
 import { Process } from "@/components/sections/process";
@@ -27,7 +26,6 @@ export default function Home() {
       <main id="main">
         <Hero />
         <HrDay />
-        <Marquee />
         <Manifesto />
         <Services />
         <Process />

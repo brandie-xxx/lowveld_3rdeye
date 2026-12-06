@@ -117,14 +117,14 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
       </Accordion>
 
       {results.length === 0 ? (
-        <div className="mt-6 rounded-3xl border border-dashed border-border p-8 text-center">
+        <div className="list-rows mt-6 py-10 text-center">
           <p className="font-heading text-2xl">No questions match{query ? ` “${query}”` : ""}.</p>
           <p className="mt-2 text-muted-foreground">Ask us directly and we&apos;ll get back to you.</p>
           <div className="mt-5 flex justify-center gap-3">
             <button type="button" onClick={() => { setQuery(""); setCat("All"); }} className="h-11 rounded-full border border-border px-5 text-sm font-medium hover:bg-muted">
               Show all questions
             </button>
-            <a href="#contact" data-intent="event" className="h-11 rounded-full bg-primary px-5 text-sm leading-11 font-medium text-primary-foreground hover:bg-primary/85">
+            <a href="#contact" data-intent="event" className="h-11 rounded-full bg-primary px-5 text-sm leading-11 font-medium text-primary-foreground hover:bg-forest-deep dark:hover:bg-leaf/85">
               Ask a question
             </a>
           </div>

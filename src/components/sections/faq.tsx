@@ -1,5 +1,4 @@
-import { MessageCircleIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Arrow } from "@/components/arrow";
 import { FaqList, type Faq } from "@/components/sections/faq-list";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/reveal";
@@ -57,16 +56,13 @@ export function Faq() {
     <section id="faq" className="py-24 sm:py-32">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <SectionHeading eyebrow="FAQ" title="Questions, answered" description="Everything you might want to know before we talk." />
-          <Reveal delay={0.1} className="mt-10 rounded-3xl border border-border bg-gradient-to-br from-card to-secondary p-7">
-            <span className="grid size-11 place-items-center rounded-2xl bg-primary text-primary-foreground">
-              <MessageCircleIcon className="size-5" />
-            </span>
-            <p className="mt-5 font-heading text-2xl">Still curious?</p>
-            <p className="mt-2 text-muted-foreground">Tell us about your HR event and we&apos;ll answer anything we haven&apos;t covered here.</p>
-            <Button asChild variant="outline" className="mt-6 h-11 rounded-full px-5">
-              <a href="#contact" data-intent="event">Ask us directly</a>
-            </Button>
+          <SectionHeading eyebrow="FAQ" title="questions, answered." description="The short version, before we talk." />
+          <Reveal delay={0.1} className="mt-10 border-t border-border pt-6">
+            <p className="font-heading text-2xl">still curious?</p>
+            <p className="mt-2 text-muted-foreground">Ask us anything we haven&apos;t covered here.</p>
+            <a href="#contact" data-intent="event" className="btn-outline mt-6">
+              Ask us directly <Arrow />
+            </a>
           </Reveal>
         </div>
         <Reveal delay={0.1}>

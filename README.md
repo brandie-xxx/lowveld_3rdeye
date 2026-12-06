@@ -79,8 +79,14 @@ All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue 
 ## Design notes
 
 - **Hero scene:** an illustrated golden-hour Lowveld landscape (acacias, baobab, stretch tent, festoon lights, fireflies) drawn in SVG with scroll parallax. No photos needed, and it stays sharp at any size. The same scene, with night and dawn palettes, decorates the HR conferences card and the event cards.
-- **Motion:** staggered headline entrance, rotating event word, scroll-linked manifesto text, sticky process timeline with a progress line, cursor spotlight cards and a hero partner badge. All of it respects "reduce motion".
-- **Navigation:** a floating pill header (light over the hero, solid afterwards), active-section highlight, scroll progress bar, back-to-top button and Lenis smooth scrolling.
+- **Surfaces:** matte. Flat fills, hairline borders and film grain. No gradients on text, no glows, no blur orbs, no glass (except the header), no hover lifts.
+- **Buttons:** one shape, a flat pill with a thin up-right arrow last (`btn-primary`, `btn-ember`, `btn-light`, `btn-outline`, `btn-outline-dark` utilities in `globals.css`, `<Arrow />` in `src/components/arrow.tsx`).
+- **Lists:** editorial rows with hairline rules (`list-rows`, `list-rows-dark`) instead of icon-in-box card grids.
+- **Headings:** lowercase, ending in a full stop ("what we run.", "choose your ticket."). Numbers use tabular figures.
+- **Copy:** short, specific sentences. No emoji.
+- **Motion:** a quiet fade-up on entry and the hero parallax. All of it respects "reduce motion".
+- **Navigation:** a floating pill header (light over the hero, solid afterwards), active-section highlight, a flat scroll progress line, back-to-top button and Lenis smooth scrolling.
+- **Credit:** the footer carries the `*exxstatix` signature, linking to x.com/exxstatix.
 
 ## To do
 

@@ -58,7 +58,7 @@ export function SiteHeader() {
       <motion.div
         aria-hidden
         style={{ scaleX: progress }}
-        className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-gradient-to-r from-leaf via-gold to-ember"
+        className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-ember"
       />
       <header
         className={cn(
@@ -70,7 +70,7 @@ export function SiteHeader() {
           className={cn(
             "pointer-events-auto mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full pr-2 pl-5 transition-all duration-500 sm:pl-6",
             solid
-              ? "border border-border/70 bg-background/75 shadow-[0_8px_40px_-12px_rgb(0_0_0/0.18)] backdrop-blur-2xl backdrop-saturate-150"
+              ? "border border-border bg-background/80 backdrop-blur-xl"
               : "border border-white/10 bg-white/5 text-white backdrop-blur-md",
           )}
         >
@@ -138,9 +138,8 @@ export function SiteHeader() {
                 <SheetClose asChild>
                   <a
                     href="#hr-day"
-                    className="relative mx-4 mt-4 block overflow-hidden rounded-3xl bg-[oklch(0.2_0.035_45)] p-5 text-white"
+                    className="relative mx-4 mt-4 block overflow-hidden rounded-3xl bg-[oklch(0.18_0.025_45)] p-5 text-white"
                   >
-                    <span aria-hidden className="absolute -top-16 -right-10 size-40 rounded-full bg-ember/50 blur-3xl" />
                     <span className="relative font-mono text-[0.65rem] tracking-[0.25em] text-ember uppercase">{hrDay.dateLabel}</span>
                     <span className="relative mt-1 block font-heading text-xl">{hrDay.name}</span>
                     <span className="relative mt-3 flex gap-4 font-mono text-sm tabular-nums">
@@ -168,7 +167,7 @@ export function SiteHeader() {
                         className="group flex items-baseline gap-4 rounded-2xl px-4 py-3 transition-colors hover:bg-muted aria-[current]:bg-muted"
                       >
                         <span className="font-heading text-sm text-muted-foreground group-aria-[current]:text-ember">0{i + 1}</span>
-                        <span className="font-heading text-3xl font-light transition-transform group-hover:translate-x-1">
+                        <span className="font-heading text-3xl">
                           {item.label}
                         </span>
                       </a>

@@ -4,20 +4,12 @@ import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore }
 import { flushSync } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  ArrowRightIcon,
-  CalendarHeartIcon,
-  CheckCircle2Icon,
   CheckIcon,
-  Clock3Icon,
   CopyIcon,
-  HandshakeIcon,
   HistoryIcon,
-  MessageCircleHeartIcon,
-  MicIcon,
   MinusIcon,
   PlusIcon,
   RotateCcwIcon,
-  TicketIcon,
   XIcon,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -27,23 +19,18 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Reveal } from "@/components/reveal";
+import { Arrow } from "@/components/arrow";
 import { ENQUIRY_EVENT, intents, isIntent, type EnquiryRequest, type IntentId } from "@/lib/enquiry";
 import { copyText } from "@/lib/share";
 import { eventTypes, formatUsd, site, tickets } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const promises = [
-  { icon: MessageCircleHeartIcon, title: "A real conversation", text: "Speak to a planner, not a form letter." },
-  { icon: Clock3Icon, title: "Tailored to you", text: "Every plan starts from your brief, not a template." },
-  { icon: CheckCircle2Icon, title: "One team throughout", text: "From first brief to final session." },
+  { title: "A real conversation", text: "You speak to a planner, not a form letter." },
+  { title: "Built from your brief", text: "No templates. Every plan starts with what you need." },
+  { title: "One team throughout", text: "From the first brief to the final session." },
 ];
 
-const intentIcons: Record<IntentId, typeof TicketIcon> = {
-  attend: TicketIcon,
-  sponsor: HandshakeIcon,
-  speak: MicIcon,
-  event: CalendarHeartIcon,
-};
 
 /** What each kind of visitor is asked. Only the relevant questions are shown. */
 const config: Record<
@@ -304,29 +291,19 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="relative overflow-hidden py-24 sm:py-32">
-      <div aria-hidden className="absolute top-1/3 -right-40 -z-10 size-[36rem] rounded-full bg-leaf/10 blur-3xl" />
-      <div aria-hidden className="absolute bottom-0 -left-40 -z-10 size-[30rem] rounded-full bg-ember/8 blur-3xl" />
+    <section id="contact" className="py-24 sm:py-32">
       <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         <Reveal className="lg:sticky lg:top-32 lg:self-start">
           <p className="eyebrow">Get in touch</p>
-          <h2 className="mt-4 text-4xl leading-[1.05] font-normal sm:text-6xl">
-            Let&apos;s plan your next <em className="text-gradient-brand not-italic">HR event.</em>
-          </h2>
+          <h2 className="mt-4 text-4xl leading-[1.05] font-normal sm:text-6xl">let&apos;s talk.</h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-            Registering for HR Day 2027, sponsoring, speaking, or planning an HR event for your organisation? Choose what fits
-            and we&apos;ll only ask what we need.
+            Tickets, sponsorship, a speaking slot or your own HR event. Pick one and we&apos;ll only ask what we need.
           </p>
-          <ul className="mt-12 space-y-6">
-            {promises.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-accent text-accent-foreground">
-                  <Icon className="size-5" />
-                </span>
-                <span>
-                  <span className="block font-semibold">{title}</span>
-                  <span className="block text-muted-foreground">{text}</span>
-                </span>
+          <ul className="list-rows mt-12">
+            {promises.map(({ title, text }) => (
+              <li key={title} className="py-4">
+                <span className="block font-medium">{title}</span>
+                <span className="block text-muted-foreground">{text}</span>
               </li>
             ))}
           </ul>
@@ -335,7 +312,7 @@ export function Contact() {
         <Reveal delay={0.1}>
           <div
             ref={cardRef}
-            className="relative rounded-[2rem] border border-border bg-card/80 shadow-2xl shadow-forest/10 backdrop-blur"
+            className="relative rounded-[2rem] border border-border bg-card"
           >
             <AnimatePresence mode="wait" initial={false}>
               {sent ? (
@@ -352,11 +329,11 @@ export function Contact() {
                     initial={{ scale: 0.4, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.1 }}
-                    className="mx-auto grid size-16 place-items-center rounded-full bg-leaf/15 text-leaf"
+                    className="mx-auto grid size-16 place-items-center rounded-full border border-border text-leaf"
                   >
-                    <CheckIcon className="size-8" strokeWidth={2.5} />
+                    <CheckIcon className="size-7" strokeWidth={1.5} />
                   </motion.span>
-                  <h3 className="mt-6 text-3xl font-normal sm:text-4xl">Almost there</h3>
+                  <h3 className="mt-6 text-3xl font-normal sm:text-4xl">almost there.</h3>
                   <p className="mx-auto mt-3 max-w-sm leading-relaxed text-muted-foreground">
                     Your email app should now be open with everything filled in. Press send and we&apos;ll take it from there.
                   </p>
@@ -433,29 +410,19 @@ export function Contact() {
                       aria-label="Enquiry type"
                     >
                       {intents.map((it) => {
-                        const Icon = intentIcons[it.id];
                         return (
                           <ToggleGroupItem
                             key={it.id}
                             value={it.id}
-                            className="group/intent relative h-auto w-full flex-col items-start justify-start gap-0 rounded-2xl border border-border bg-background p-4 text-left whitespace-normal transition-all hover:border-leaf/50 hover:bg-background data-[state=on]:border-primary data-[state=on]:bg-primary/[0.06] data-[state=on]:shadow-[inset_0_0_0_1px_var(--color-primary)] sm:p-5"
+                            className="group/intent relative h-auto w-full flex-col items-start justify-start gap-0 rounded-2xl border border-border bg-background p-4 text-left whitespace-normal transition-colors hover:border-foreground/30 hover:bg-background data-[state=on]:border-foreground sm:p-5"
                           >
                             <span className="flex w-full items-center justify-between">
-                              <span
-                                className={cn(
-                                  "grid size-9 place-items-center rounded-xl transition-colors",
-                                  it.id === "event"
-                                    ? "bg-accent text-accent-foreground group-data-[state=on]/intent:bg-primary group-data-[state=on]/intent:text-primary-foreground"
-                                    : "bg-ember/12 text-ember-deep group-data-[state=on]/intent:bg-ember group-data-[state=on]/intent:text-white dark:text-ember dark:group-data-[state=on]/intent:text-white",
-                                )}
-                              >
-                                <Icon className="size-4" />
-                              </span>
-                              <span className="grid size-5 place-items-center rounded-full border border-border transition-all group-data-[state=on]/intent:border-primary group-data-[state=on]/intent:bg-primary">
-                                <CheckIcon className="size-3 text-primary-foreground opacity-0 group-data-[state=on]/intent:opacity-100" />
+                              <span className="font-mono text-xs text-muted-foreground tabular-nums">{String(intents.indexOf(it) + 1).padStart(2, "0")}</span>
+                              <span className="grid size-5 place-items-center rounded-full border border-border transition-all group-data-[state=on]/intent:border-foreground group-data-[state=on]/intent:bg-foreground">
+                                <CheckIcon className="size-3 text-background opacity-0 group-data-[state=on]/intent:opacity-100" />
                               </span>
                             </span>
-                            <span className="mt-3 text-sm leading-snug font-semibold sm:text-base">{it.label}</span>
+                            <span className="mt-3 text-sm leading-snug font-medium sm:text-base">{it.label}</span>
                             <span className="mt-0.5 hidden text-xs leading-snug font-normal text-muted-foreground sm:block">{it.hint}</span>
                           </ToggleGroupItem>
                         );
@@ -604,16 +571,9 @@ export function Contact() {
                     <p className="text-sm text-muted-foreground">
                       We&apos;ll only use your details to reply. Your draft is saved on this device as you type.
                     </p>
-                    <Button
-                      type="submit"
-                      className={cn(
-                        "group h-13 w-full shrink-0 rounded-full px-8 text-base sm:w-auto",
-                        intent !== "event" && "bg-ember text-white shadow-[0_12px_40px_-14px_var(--color-ember)] hover:bg-ember-deep",
-                      )}
-                    >
-                      {cfg.submit}
-                      <ArrowRightIcon data-icon="inline-end" className="transition-transform group-hover:translate-x-1" />
-                    </Button>
+                    <button type="submit" className={cn("w-full shrink-0 sm:w-auto", intent === "event" ? "btn-primary" : "btn-ember")}>
+                      {cfg.submit} <Arrow />
+                    </button>
                   </div>
                 </motion.form>
               )}

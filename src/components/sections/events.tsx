@@ -1,4 +1,5 @@
-import { ArrowUpRightIcon, CalendarIcon, ImageIcon, MapPinIcon } from "lucide-react";
+import { CalendarIcon, MapPinIcon } from "lucide-react";
+import { Arrow } from "@/components/arrow";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/reveal";
@@ -36,7 +37,7 @@ export function Events() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Tabs defaultValue="upcoming" className="gap-0">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <SectionHeading eyebrow="What's on" title="Upcoming HR events" description="Dates and tickets are announced here first." />
+            <SectionHeading eyebrow="Events" title="what's on." description="Dates and tickets land here first." />
             <Reveal>
               <TabsList className="h-12 rounded-full p-1">
                 <TabsTrigger value="upcoming" className="rounded-full px-5">Upcoming</TabsTrigger>
@@ -49,25 +50,20 @@ export function Events() {
             <div className="grid gap-6 md:grid-cols-3">
               {upcoming.map((e, i) => (
                 <Reveal key={i} delay={i * 0.08}>
-                  <article className="group relative overflow-hidden rounded-3xl border border-border bg-card transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-forest/15">
+                  <article className="matte group relative overflow-hidden rounded-3xl">
                     <div className="relative aspect-[4/3] overflow-hidden">
-                      <div className="absolute inset-0 transition-transform duration-[1.4s] ease-out group-hover:scale-110">
+                      <div className="absolute inset-0">
                         <LowveldScene palette={e.palette} seed={e.seed} fireflies={false} tent={i !== 1} />
                       </div>
-                      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-                      <span className={`absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-medium text-white ${e.href ? "bg-ember" : "glass"}`}>
+                      <span className={`absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-medium ${e.href ? "bg-ember text-white" : "bg-background text-foreground"}`}>
                         {e.category}
                       </span>
-                      <span className="glass absolute top-4 right-4 grid size-9 place-items-center rounded-full text-white opacity-0 transition-all duration-500 group-hover:opacity-100">
-                        <ArrowUpRightIcon className="size-4" />
+                      <span className="absolute bottom-4 left-4 rounded-full bg-background px-3 py-1 font-mono text-xs tabular-nums">
+                        {e.date ?? "Date TBA"}
                       </span>
-                      <div className="absolute bottom-4 left-4 text-white">
-                        <span className="block font-heading text-3xl leading-none font-light">{e.date ?? "TBA"}</span>
-                        <span className="text-[0.65rem] tracking-[0.25em] text-white/80 uppercase">Date</span>
-                      </div>
                     </div>
                     <div className="p-7">
-                      <h3 className="text-2xl font-normal">
+                      <h3 className="flex items-start justify-between gap-4 text-2xl font-normal">
                         {e.href ? (
                           <a href={e.href} className="after:absolute after:inset-0">
                             {e.title}
@@ -75,6 +71,7 @@ export function Events() {
                         ) : (
                           e.title
                         )}
+                        {e.href ? <Arrow className="mt-1.5 text-muted-foreground transition-colors group-hover:text-foreground" /> : null}
                       </h3>
                       <dl className="mt-4 space-y-2 text-sm text-muted-foreground">
                         <div className="flex items-center gap-2">
@@ -96,11 +93,8 @@ export function Events() {
           </TabsContent>
 
           <TabsContent value="past" className="mt-14">
-            <div className="grid place-items-center rounded-3xl border border-dashed border-border bg-muted/40 px-6 py-24 text-center">
-              <span className="grid size-14 place-items-center rounded-2xl bg-accent text-accent-foreground">
-                <ImageIcon className="size-6" />
-              </span>
-              <h3 className="mt-6 text-2xl font-normal">Gallery coming soon</h3>
+            <div className="list-rows py-16 text-center">
+              <h3 className="text-2xl font-normal">gallery coming soon.</h3>
               <p className="mt-2 max-w-sm text-muted-foreground">Highlights from our past events will live here.</p>
             </div>
           </TabsContent>

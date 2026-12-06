@@ -57,12 +57,9 @@ export function FloatingDock() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={spring}
-            className="pointer-events-auto flex min-w-0 flex-1 items-center gap-3 rounded-full border border-white/10 bg-[oklch(0.2_0.035_45)]/90 py-1.5 pr-1.5 pl-4 text-white shadow-[0_20px_60px_-20px_rgb(0_0_0/0.6)] backdrop-blur-xl sm:flex-none sm:pl-5"
+            className="pointer-events-auto flex min-w-0 flex-1 items-center gap-3 rounded-full border border-white/10 bg-[oklch(0.18_0.025_45)] py-1.5 pr-1.5 pl-4 text-white sm:flex-none sm:pl-5"
           >
-            <span aria-hidden className="relative flex size-2 shrink-0">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-ember opacity-60" />
-              <span className="relative inline-flex size-2 rounded-full bg-ember" />
-            </span>
+            <span aria-hidden className="size-2 shrink-0 rounded-full bg-ember" />
             <a href="#hr-day" className="min-w-0 flex-1 leading-tight sm:flex-none">
               <span className="block truncate text-sm font-semibold">HR Day 2027</span>
               <span className="block truncate font-mono text-[0.7rem] text-white/65 tabular-nums">
@@ -113,7 +110,7 @@ export function FloatingDock() {
             exit={{ opacity: 0, scale: 0.8, y: 12 }}
             transition={spring}
             className={cn(
-              "pointer-events-auto ml-auto grid size-13 shrink-0 place-items-center rounded-full border border-border bg-background/80 shadow-xl backdrop-blur-xl transition-colors hover:bg-primary hover:text-primary-foreground",
+              "pointer-events-auto ml-auto grid size-13 shrink-0 place-items-center rounded-full border border-border bg-background transition-colors hover:border-foreground/40",
             )}
           >
             <ArrowUpIcon className="size-5" />
