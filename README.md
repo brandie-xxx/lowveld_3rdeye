@@ -40,7 +40,7 @@ brand/source/            original logo PDFs supplied (not served)
 - Lowveld Events is always the lead logo. Third Eye Africa appears as the partner, smaller and second.
 - Colours: forest `#134630`, leaf `#58A746`, Third Eye ember `#FF5A1F` (accent only). Tokens are in `src/app/globals.css`.
 - Colour balance: Lowveld greens lead, and Third Eye ember runs through the site as the second voice (HR Day section, sponsor tier, accents, the leaf → gold → ember blend). Utilities: `text-gradient-brand`, `bg-brand-blend`, `text-gradient-ember`, `eyebrow-ember`.
-- Type: two families, both loaded through `next/font` in `src/app/layout.tsx`. **Geist** for headings, subheadings, body copy and every number (the 20/05/27 date, the countdown and ticket prices); **Domine** for the hero headline only. Use the `font-heading` and `font-hero` utilities; emphasis uses solid colour rather than slant.
+- Type: two families, both loaded through `next/font` in `src/app/layout.tsx`. **Domine** for every heading, from the hero to card titles and FAQ questions; **Geist** for body copy, labels, buttons and every number (the 20/05/27 date, the countdown and ticket prices). Use the `font-heading` and `font-hero` utilities; emphasis uses solid colour rather than slant.
 - Light and dark themes follow the visitor's system setting, with a toggle in the header.
 
 ### Logo files (`public/logos/`)
@@ -75,7 +75,7 @@ All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue 
 - **Floating HR Day dock.** After the HR Day section, a compact live countdown with a Register button follows the visitor until they reach the form; it can be dismissed. It sits beside back-to-top and respects the phone's safe area.
 - **Header** tucks away while reading down and returns on scroll up; the mobile menu carries a live countdown and highlights the current section.
 - **FAQ** has search with highlighted matches and topic filters.
-- **Panel backgrounds.** The HR Day and Partnership panels use a full background image (`public/images/backdrop-night.jpg`, `backdrop-dawn.jpg`) covering the panel under an even tint of the panel colour (`.backdrop-night` / `.backdrop-dawn` in `globals.css`). They are stand-ins rendered from the site illustration; swap in real event photography at the same file names. The footer is a plain panel.
+- **Panel backgrounds.** The HR Day event hero (title, date, countdown) and the Partnership panel use a full background image (`public/images/backdrop-night.jpg`, `backdrop-dawn.jpg`) covering the panel under an even tint of the panel colour (`.backdrop-night` / `.backdrop-dawn` in `globals.css`). They are stand-ins rendered from the site illustration; swap in real event photography at the same file names. The footer is a plain panel.
 - **Theme switch** reveals the new theme as a circle growing from the toggle (skipped for reduced motion).
 - Branded 404 page, share sheet support, and touch, keyboard and screen reader friendly controls throughout.
 

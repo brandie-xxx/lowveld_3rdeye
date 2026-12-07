@@ -13,9 +13,9 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist);
-  /* Two families only: Geist (headings, text and all numbers) and Domine (the hero headline). */
+  /* Two families only: Domine for every heading (hero included), Geist for text, UI and all numbers. */
   --font-mono: var(--font-geist);
-  --font-heading: var(--font-geist);
+  --font-heading: var(--font-domine);
   --font-hero: var(--font-domine);
 
   --color-forest: oklch(0.36 0.07 158);
@@ -168,7 +168,7 @@
   h2,
   h3,
   h4 {
-    @apply font-heading font-semibold tracking-tight text-balance;
+    @apply font-heading font-semibold tracking-[-0.015em] text-balance;
   }
   p {
     @apply text-pretty;

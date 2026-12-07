@@ -5,7 +5,7 @@ export function Manifesto() {
   return (
     <Reveal as="section" id="manifesto" className="mx-auto max-w-5xl px-5 py-24 sm:px-8 sm:py-32">
       <h2 className="eyebrow">Who We Are</h2>
-      <p className="mt-8 font-heading text-[clamp(1.8rem,3.6vw,3rem)] leading-[1.15] font-semibold tracking-[-0.025em]">
+      <p className="mt-8 font-heading text-[clamp(1.8rem,3.6vw,3rem)] leading-[1.2] font-semibold tracking-[-0.015em]">
         We only do HR events. Conferences, awards, masterclasses, forums and engagement days,{" "}
         <span className="accent-leaf">planned and run by one team</span> from the first brief to the last session.
       </p>
