@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Serif_Display, Geist } from "next/font/google";
+import { Domine, Geist } from "next/font/google";
 import { Providers } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { site } from "@/lib/site";
@@ -7,11 +7,11 @@ import "./globals.css";
 
 // Type system: two families.
 // Geist: headings, body copy, UI and every number (the HR Day date, countdown and prices).
-// DM Serif Display: the hero headline only (a single regular weight).
-const dmSerif = DM_Serif_Display({
-  variable: "--font-dm-serif",
+// Domine: the hero headline only (variable weight).
+const domine = Domine({
+  variable: "--font-domine",
   subsets: ["latin", "latin-ext"],
-  weight: "400",
+  weight: "variable",
   display: "swap",
   fallback: ["Georgia", "serif"],
 });
@@ -62,7 +62,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${dmSerif.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${domine.variable}`}>
       <body className="grain min-h-dvh">
         <Providers>
           {children}
