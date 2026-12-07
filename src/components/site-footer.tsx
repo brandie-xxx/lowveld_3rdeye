@@ -21,7 +21,7 @@ export async function SiteFooter() {
           </a>
         </div>
 
-        <div className="grid gap-14 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="mb-8 grid gap-14 border-b border-white/10 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
           <div className="max-w-xs leading-relaxed">
             <LowveldLogo variant="stacked" tone="light" className="mb-6 block h-auto w-44" />
             <p>{site.tagline}</p>
@@ -61,23 +61,7 @@ export async function SiteFooter() {
         </div>
       </div>
 
-      {/* Oversized wordmark */}
-      <div
-        aria-hidden
-        className="mx-4 aspect-[625/160] bg-white/[0.07] sm:mx-8 min-[98rem]:mx-auto min-[98rem]:max-w-[94rem]"
-        style={{
-          maskImage: "url(/logos/lowveld-wordmark.svg)",
-          WebkitMaskImage: "url(/logos/lowveld-wordmark.svg)",
-          maskSize: "contain",
-          WebkitMaskSize: "contain",
-          maskRepeat: "no-repeat",
-          WebkitMaskRepeat: "no-repeat",
-          maskPosition: "center bottom",
-          WebkitMaskPosition: "center bottom",
-        }}
-      />
-
-      <p className="shell flex flex-col justify-between gap-4 py-8 text-sm sm:flex-row sm:items-center sm:px-10">
+      <p className="shell flex flex-col justify-between gap-4 pb-8 text-sm sm:flex-row sm:items-center sm:px-10">
         <span>
           © {year} {site.name}. All rights reserved.
         </span>
