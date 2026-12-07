@@ -37,7 +37,7 @@ export function Hero() {
           {...fade(0.1)}
           className="inline-flex w-fit items-center gap-3 text-sm text-white/80 transition-colors hover:text-white"
         >
-          <span className="rounded-full bg-ember px-2.5 py-0.5 font-mono text-xs text-white tabular-nums">
+          <span className="rounded-full bg-ember-cta px-2.5 py-0.5 font-mono text-xs text-white tabular-nums">
             20/05/27
           </span>
           {hrDay.name}

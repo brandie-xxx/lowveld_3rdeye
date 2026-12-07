@@ -19,7 +19,7 @@ export function QuickActions() {
       <div className="rounded-[1.75rem] border border-border bg-card p-5 shadow-[0_1px_2px_oklch(0_0_0/0.04),0_24px_48px_-24px_oklch(0.3_0.04_60/0.25)] sm:p-8 dark:shadow-none">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="eyebrow eyebrow-ember">Quick Actions</p>
+            <p className="eyebrow text-ember-deep dark:text-ember">Quick Actions</p>
             <h2 className="mt-2 text-xl tracking-tight sm:text-2xl">Reserve a Seat, Exhibit or Save the Date</h2>
           </div>
           <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap lg:justify-end">

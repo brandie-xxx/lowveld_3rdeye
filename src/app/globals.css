@@ -26,6 +26,8 @@
   --color-ivory: oklch(0.985 0.008 100);
   --color-ember: oklch(0.68 0.2 40);
   --color-ember-deep: oklch(0.55 0.19 38);
+  /* Button and badge orange: the deepest step that keeps white text at 4.5:1. */
+  --color-ember-cta: oklch(0.58 0.2 40);
   --color-ember-soft: oklch(0.95 0.035 55);
 
   --color-ring: var(--ring);
@@ -304,7 +306,7 @@
   @apply btn bg-forest text-white hover:bg-forest-deep dark:bg-leaf dark:text-forest-ink dark:hover:bg-leaf/85;
 }
 @utility btn-ember {
-  @apply btn bg-ember text-white hover:bg-ember-deep;
+  @apply btn bg-ember-cta text-white hover:bg-ember-deep;
 }
 @utility btn-light {
   @apply btn bg-white text-forest-ink hover:bg-white/85;

@@ -26,7 +26,7 @@ export function Events() {
       <Reveal as="article" className="matte mt-14 grid overflow-hidden rounded-[2rem] lg:grid-cols-[1.15fr_1fr]">
         <div className="relative min-h-72 sm:min-h-96">
           <LowveldScene palette={palettes.dusk} seed={3} fireflies={false} className="absolute inset-0 h-full w-full" />
-          <span className="absolute top-5 left-5 rounded-full bg-ember px-3 py-1 text-xs font-medium text-white">
+          <span className="absolute top-5 left-5 rounded-full bg-ember-cta px-3 py-1 text-xs font-medium text-white">
             Up next · Flagship
           </span>
           <p
@@ -38,7 +38,7 @@ export function Events() {
         </div>
 
         <div className="flex flex-col p-7 sm:p-10">
-          <p className="eyebrow eyebrow-ember">Co-hosted with Third Eye Africa</p>
+          <p className="eyebrow text-ember-deep dark:text-ember">Co-hosted with Third Eye Africa</p>
           <h3 className="mt-3 text-3xl leading-[1.05] tracking-tight sm:text-4xl">
             {hrDay.name} {hrDay.edition}
           </h3>
