@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Reveal } from "@/components/reveal";
 
 const pillars = [
@@ -15,8 +16,13 @@ export function Partnership() {
   return (
     <section
       id="partnership"
-      className="mx-2 my-12 backdrop-dawn rounded-[2rem] py-20 text-white sm:mx-3 sm:my-16 sm:py-24"
+      className="relative isolate mx-2 my-12 overflow-hidden rounded-[2rem] bg-forest-ink py-20 text-white sm:mx-3 sm:my-16 sm:py-24"
     >
+      <Image src="/images/partnership.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover object-center" />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,oklch(0.16_0.03_160/0.92)_0%,oklch(0.16_0.03_160/0.78)_50%,oklch(0.16_0.03_160/0.6)_100%)]"
+      />
       <div className="shell grid gap-12 sm:px-14 lg:grid-cols-2 lg:gap-20">
         <Reveal>
           <p className="eyebrow text-leaf dark:text-leaf">The Partnership</p>

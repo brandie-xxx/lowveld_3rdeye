@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 
@@ -28,16 +29,29 @@ export function Process() {
   return (
     <section id="process" className="border-y border-border bg-muted/40 py-24 sm:py-32">
       <div className="shell grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <SectionHeading
-          eyebrow="Process"
-          title="How We Work"
-          description="Four stages. One team. You always know what happens next."
-          className="lg:sticky lg:top-32 lg:self-start"
-        />
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <SectionHeading
+            eyebrow="Process"
+            title="How We Work"
+            description="Four stages. One team. You always know what happens next."
+          />
+          <Reveal as="figure" delay={0.08} className="relative mt-10 aspect-[4/3] overflow-hidden rounded-[1.5rem]">
+            <Image
+              src="/images/process-workshop.jpg"
+              alt="A facilitator leading an HR planning workshop"
+              fill
+              sizes="(min-width: 1024px) 34vw, 100vw"
+              className="object-cover"
+            />
+          </Reveal>
+        </div>
 
         <Reveal as="ol" className="list-rows numbered">
           {steps.map((s) => (
-            <li key={s.title} className="grid grid-cols-[3rem_1fr] gap-x-4 py-8 sm:grid-cols-[4rem_1fr] [&>:not(:first-child)]:col-start-2">
+            <li
+              key={s.title}
+              className="grid grid-cols-[3rem_1fr] gap-x-4 py-8 sm:grid-cols-[4rem_1fr] [&>:not(:first-child)]:col-start-2"
+            >
               <h3 className="text-2xl tracking-tight sm:text-3xl">{s.title}</h3>
               <p className="mt-3 max-w-lg leading-relaxed text-muted-foreground">{s.text}</p>
               <p className="mt-4 text-xs font-medium tracking-wide text-muted-foreground uppercase">{s.tags}</p>

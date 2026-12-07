@@ -36,16 +36,10 @@ export function HrDay() {
     >
       {/* Event hero: a full background image under the title, date and countdown. */}
       <div className="relative isolate">
-        <Image
-          src="/images/backdrop-night.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="-z-20 object-cover object-bottom"
-        />
+        <Image src="/images/hr-day-hero.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover object-center" />
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,oklch(0.18_0.025_45/0.78)_0%,oklch(0.18_0.025_45/0.4)_55%,oklch(0.18_0.025_45/0.1)_100%),linear-gradient(180deg,transparent_78%,oklch(0.18_0.025_45)_100%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,oklch(0.18_0.025_45/0.9)_0%,oklch(0.18_0.025_45/0.62)_55%,oklch(0.18_0.025_45/0.35)_100%),linear-gradient(180deg,oklch(0.18_0.025_45/0.3)_0%,transparent_30%,transparent_70%,oklch(0.18_0.025_45)_100%)]"
         />
         <div className="shell pt-20 pb-16 sm:px-12 sm:pt-24">
           {/* Co-host lockup */}
@@ -83,7 +77,7 @@ export function HrDay() {
             <Reveal as="figure" delay={0.05} className="relative aspect-[4/3] overflow-hidden rounded-2xl">
               <Image
                 src="/images/hr-day-2027.jpg"
-                alt="An evening HR Day venue under festoon lights"
+                alt="A speaker addressing a full conference hall"
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="object-cover"

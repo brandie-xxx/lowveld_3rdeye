@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Arrow } from "@/components/arrow";
 import { Reveal } from "@/components/reveal";
 
@@ -68,17 +69,28 @@ export function GlobalDay() {
           </figure>
         </Reveal>
 
-        <Reveal as="dl" delay={0.08} className="grid content-start gap-3 sm:grid-cols-3 lg:grid-cols-1">
-          {stats.map((s) => (
-            <div
-              key={s.value}
-              className="flex flex-col justify-between gap-6 rounded-[1.5rem] bg-ember-soft p-6 sm:p-7 lg:flex-row lg:items-end dark:bg-white/[0.04]"
-            >
-              <dd className="order-first text-5xl font-semibold tracking-[-0.04em] sm:text-6xl">{s.value}</dd>
-              <dt className="max-w-[14rem] text-sm leading-snug text-muted-foreground lg:text-right">{s.label}</dt>
-            </div>
-          ))}
-        </Reveal>
+        <div className="grid content-start gap-3">
+          <Reveal as="figure" delay={0.04} className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem]">
+            <Image
+              src="/images/global-day.jpg"
+              alt="HR and people professionals working together"
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover"
+            />
+          </Reveal>
+          <Reveal as="dl" delay={0.08} className="grid content-start gap-3 sm:grid-cols-3">
+            {stats.map((s) => (
+              <div
+                key={s.value}
+                className="flex flex-col justify-between gap-4 rounded-[1.5rem] bg-ember-soft p-5 sm:p-6 dark:bg-white/[0.04]"
+              >
+                <dd className="order-first text-4xl font-semibold tracking-[-0.04em] sm:text-[2.75rem]">{s.value}</dd>
+                <dt className="text-sm leading-snug text-muted-foreground">{s.label}</dt>
+              </div>
+            ))}
+          </Reveal>
+        </div>
       </div>
 
       <Reveal as="ul" delay={0.1} className="mt-16 grid gap-3 md:grid-cols-3">

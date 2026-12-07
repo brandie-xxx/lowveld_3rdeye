@@ -272,24 +272,16 @@
     @apply text-white/45;
   }
 
-  /* Background images for the dark panels: the photo covers the whole panel, under an even tint
-     of the panel colour so text stays readable. --bd is the panel colour, --bd-img the image. */
-  .backdrop-night,
-  .backdrop-dawn {
+  /* Photo card on a dark panel: the image covers the card under an even tint of the panel colour. */
+  .backdrop-night {
+    --bd: oklch(0.18 0.025 45);
     background-color: var(--bd);
     background-image:
-      linear-gradient(oklch(from var(--bd) l c h / 0.72), oklch(from var(--bd) l c h / 0.72)), var(--bd-img);
+      linear-gradient(oklch(from var(--bd) l c h / 0.72), oklch(from var(--bd) l c h / 0.72)),
+      url(/images/event-hr-day.jpg);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-  }
-  .backdrop-night {
-    --bd: oklch(0.18 0.025 45);
-    --bd-img: url(/images/backdrop-night.jpg);
-  }
-  .backdrop-dawn {
-    --bd: oklch(0.16 0.03 160);
-    --bd-img: url(/images/backdrop-dawn.jpg);
   }
 
   /* Section shell: one element for width, gutters and vertical rhythm. */

@@ -2,8 +2,7 @@ import { CalendarIcon, MapPinIcon, MicIcon, TicketIcon } from "lucide-react";
 import { Arrow } from "@/components/arrow";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/reveal";
-import { LowveldScene } from "@/components/scene/lowveld-scene";
-import { palettes } from "@/components/scene/palettes";
+import Image from "next/image";
 import { formatUsd, hrDay, tickets } from "@/lib/site";
 
 const details = [
@@ -25,7 +24,13 @@ export function Events() {
 
       <Reveal as="article" className="matte mt-14 grid overflow-hidden rounded-[2rem] lg:grid-cols-[1.15fr_1fr]">
         <div className="relative min-h-72 sm:min-h-96">
-          <LowveldScene palette={palettes.dusk} seed={3} fireflies={false} className="absolute inset-0 h-full w-full" />
+          <Image
+            src="/images/event-hr-day.jpg"
+            alt="HR professionals in the audience at a conference session"
+            fill
+            sizes="(min-width: 1024px) 55vw, 100vw"
+            className="object-cover"
+          />
           <span className="absolute top-5 left-5 rounded-full bg-ember-cta px-3 py-1 text-xs font-medium text-white">
             Up next · Flagship
           </span>

@@ -75,13 +75,24 @@ All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue 
 - **Floating HR Day dock.** After the HR Day section, a compact live countdown with a Register button follows the visitor until they reach the form; it can be dismissed. It sits beside back-to-top and respects the phone's safe area.
 - **Header** tucks away while reading down and returns on scroll up; the mobile menu carries a live countdown and highlights the current section.
 - **FAQ** has search with highlighted matches and topic filters.
-- **Panel backgrounds.** The HR Day event hero (title, date, countdown) and the Partnership panel use a full background image (`public/images/backdrop-night.jpg`, `backdrop-dawn.jpg`) covering the panel under an even tint of the panel colour (`.backdrop-night` / `.backdrop-dawn` in `globals.css`). They are stand-ins rendered from the site illustration; swap in real event photography at the same file names. The footer is a plain panel.
+- **Photos.** Sample photos from Unsplash (free to use under the [Unsplash License](https://unsplash.com/license)) stand in until real event photography is available. Replace each file at the same path and the site picks it up:
+
+  | File | Used in | Unsplash photo |
+  | --- | --- | --- |
+  | `public/images/hr-day-hero.jpg` | HR Day panel background (under a dark tint) | `photo-1587825140708-dfaf72ae4b04` |
+  | `public/images/hr-day-2027.jpg` | HR Day date card | `photo-1544531586-fde5298cdd40` |
+  | `public/images/global-day.jpg` | The Global Day | `photo-1531482615713-2afd69097998` |
+  | `public/images/process-workshop.jpg` | How We Work | `photo-1552664730-d307ca884978` |
+  | `public/images/event-hr-day.jpg` | Featured event card, menu "Up next" card | `photo-1559223607-a43c990c692c` |
+  | `public/images/partnership.jpg` | Partnership panel background (under a forest tint) | `photo-1582213782179-e0d53f98f2ca` |
+
+  Panel backgrounds use `next/image` with `fill` and `object-cover`, with a gradient tint on top so text stays readable whatever the photo. The footer is a plain panel.
 - **Theme switch** reveals the new theme as a circle growing from the toggle (skipped for reduced motion).
 - Branded 404 page, share sheet support, and touch, keyboard and screen reader friendly controls throughout.
 
 ## Design notes
 
-- **Hero scene:** an illustrated golden-hour Lowveld landscape (acacias, baobab, stretch tent, festoon lights, fireflies) drawn in SVG with scroll parallax. No photos needed, and it stays sharp at any size. The same scene, with night and dawn palettes, decorates the HR conferences card and the featured event card.
+- **Hero scene:** an illustrated golden-hour Lowveld landscape (acacias, baobab, stretch tent, festoon lights, fireflies) drawn in SVG with scroll parallax. No photos needed, and it stays sharp at any size. The same scene, with night and dawn palettes, decorates the HR conferences card.
 - **Surfaces:** matte. Flat fills, hairline borders and film grain. No gradients on text, no glows, no blur orbs, no glass (except the header), no hover lifts.
 - **Buttons:** one shape, a flat pill with a thin up-right arrow last (`btn-primary`, `btn-ember`, `btn-light`, `btn-outline`, `btn-outline-dark` utilities in `globals.css`, `<Arrow />` in `src/components/arrow.tsx`).
 - **Lists:** editorial rows with hairline rules (`list-rows`, `list-rows-dark`) instead of icon-in-box card grids.
@@ -91,7 +102,6 @@ All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue 
 - **Motion:** a quiet fade-up on entry and the hero parallax. All of it respects "reduce motion".
 - **Navigation:** a flat full-width header bar (transparent over the hero, solid with a hairline afterwards) holding the mark and a hamburger only, a full-screen menu, back-to-top button and Lenis smooth scrolling.
 - **Logos:** the Third Eye Africa logo appears once, in the hero. Everywhere else the partnership is named in text.
-- **HR Day image:** `public/images/hr-day-2027.jpg` is a stand-in rendered from the illustration; replace it with a real event photo (4:3, dark at the top so the date stays readable).
 - **Header:** logo mark and hamburger only; the menu shows the active section in coloured text.
 - **Light mode:** cards lift off the warm page with a soft shadow (flat in dark mode).
 - **Credit:** the footer carries the `*exxstatix` signature, linking to x.com/exxstatix.
@@ -100,4 +110,4 @@ All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue 
 
 - Replace placeholder listings in `src/components/sections/events.tsx`.
 - Set `NEXT_PUBLIC_CONTACT_EMAIL`, or connect the form to an email service.
-- Add real event photography when available.
+- Swap the sample Unsplash photos for real event photography (see **Photos** above).
