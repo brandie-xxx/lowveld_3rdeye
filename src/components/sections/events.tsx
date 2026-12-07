@@ -6,7 +6,7 @@ import { LowveldScene } from "@/components/scene/lowveld-scene";
 import { palettes } from "@/components/scene/palettes";
 import { cn } from "@/lib/utils";
 
-// TODO: replace with real listings (or load them from a CMS / database).
+// The flagship is confirmed; the other two are announced when their dates are set.
 const upcoming = [
   {
     title: "International HR Day Zimbabwe 2027",
@@ -18,16 +18,16 @@ const upcoming = [
     href: "#hr-day",
   },
   {
-    title: "Event Name",
+    title: "HR Awards Evening",
     venue: "Venue to be announced",
-    category: "Awards evening",
+    category: "Coming soon · Awards",
     palette: palettes.night,
     seed: 11,
   },
   {
-    title: "Event Name",
+    title: "HR Leadership Forum",
     venue: "Venue to be announced",
-    category: "Leadership forum",
+    category: "Coming soon · Forum",
     palette: palettes.dawn,
     seed: 17,
   },
