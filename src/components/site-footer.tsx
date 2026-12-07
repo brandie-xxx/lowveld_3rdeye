@@ -1,6 +1,7 @@
 import { Arrow } from "@/components/arrow";
-import { LowveldLogo } from "@/components/logo";
-import { nav, site } from "@/lib/site";
+import { ArrowUpIcon } from "lucide-react";
+import { LowveldLogo, ThirdEyeLogo } from "@/components/logo";
+import { formatUsd, hrDay, nav, site, tickets } from "@/lib/site";
 
 async function getYear() {
   "use cache";
@@ -21,10 +22,14 @@ export async function SiteFooter() {
         </div>
 
         <div className="grid gap-14 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
-          <p className="max-w-xs leading-relaxed">
+          <div className="max-w-xs leading-relaxed">
             <LowveldLogo variant="stacked" tone="light" className="mb-6 block h-auto w-44" />
-            {site.tagline}
-          </p>
+            <p>{site.tagline}</p>
+            <p className="mt-8 border-t border-white/10 pt-6 text-[0.65rem] tracking-[0.28em] text-white/50 uppercase">
+              In partnership with
+            </p>
+            <ThirdEyeLogo tone="light" className="mt-4 block h-auto w-36" />
+          </div>
           <nav aria-label="Footer">
             <h2 className="text-xs font-semibold tracking-[0.28em] text-white uppercase">Explore</h2>
             <ul className="mt-5 space-y-3">
@@ -37,12 +42,22 @@ export async function SiteFooter() {
               ))}
             </ul>
           </nav>
-          <p className="max-w-xs text-sm leading-relaxed">
-            <span className="mb-5 block text-xs font-semibold tracking-[0.28em] text-white uppercase">
-              In partnership with
-            </span>
-            {site.partner}
-          </p>
+          <div className="text-sm leading-relaxed">
+            <h2 className="text-xs font-semibold tracking-[0.28em] text-white uppercase">Up next</h2>
+            <p className="mt-5 text-base font-semibold text-white">
+              {hrDay.name} {hrDay.edition}
+            </p>
+            <p className="mt-1">
+              {hrDay.dateLabel} · {hrDay.venue}
+            </p>
+            <p className="mt-1">From {formatUsd(tickets[0].price)} per delegate</p>
+            <a
+              href="#tickets"
+              className="mt-5 inline-flex items-center gap-1.5 font-semibold text-ember transition-colors hover:text-white"
+            >
+              Get tickets <Arrow />
+            </a>
+          </div>
         </div>
       </div>
 
@@ -67,8 +82,12 @@ export async function SiteFooter() {
           © {year} {site.name}. All rights reserved.
         </span>
         <span className="flex items-center gap-6">
-          <a href="#top" className="transition-colors hover:text-white">
-            Back to top
+          <a
+            href="#top"
+            aria-label="Back to top"
+            className="grid size-11 place-items-center rounded-full border border-white/20 text-white transition-colors hover:border-white/60 hover:bg-white/10"
+          >
+            <ArrowUpIcon className="size-4" strokeWidth={1.75} />
           </a>
           <a
             href="https://x.com/exxstatix"

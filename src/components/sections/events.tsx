@@ -1,101 +1,75 @@
-import { CalendarIcon, MapPinIcon } from "lucide-react";
+import { CalendarIcon, MapPinIcon, MicIcon, TicketIcon } from "lucide-react";
 import { Arrow } from "@/components/arrow";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/reveal";
 import { LowveldScene } from "@/components/scene/lowveld-scene";
 import { palettes } from "@/components/scene/palettes";
-import { cn } from "@/lib/utils";
+import { formatUsd, hrDay, tickets } from "@/lib/site";
 
-// The flagship is confirmed; the other two are announced when their dates are set.
-const upcoming = [
+const details = [
+  { icon: CalendarIcon, label: "Date", value: "Thursday, 20 May 2027" },
+  { icon: MapPinIcon, label: "Venue", value: hrDay.venue },
+  { icon: MicIcon, label: "Programme", value: "Keynotes, panels, workshops and networking" },
   {
-    title: "International HR Day Zimbabwe 2027",
-    venue: "Venue to be announced",
-    category: "Flagship · HR",
-    when: "Thursday, 20 May 2027",
-    palette: palettes.dusk,
-    seed: 3,
-    href: "#hr-day",
+    icon: TicketIcon,
+    label: "Tickets",
+    value: `${formatUsd(tickets[0].price)} delegate · ${formatUsd(tickets[1].price)} with exhibition`,
   },
-  {
-    title: "HR Awards Evening",
-    venue: "Venue to be announced",
-    category: "Coming soon · Awards",
-    palette: palettes.night,
-    seed: 11,
-  },
-  {
-    title: "HR Leadership Forum",
-    venue: "Venue to be announced",
-    category: "Coming soon · Forum",
-    palette: palettes.dawn,
-    seed: 17,
-  },
-] as {
-  title: string;
-  venue: string;
-  category: string;
-  when?: string;
-  palette: (typeof palettes)[keyof typeof palettes];
-  seed: number;
-  href?: string;
-}[];
+];
 
+/** The next event, given the whole width. */
 export function Events() {
   return (
     <section id="events" className="shell py-24 sm:py-32">
       <SectionHeading eyebrow="Events" title="What’s On" description="Dates and tickets land here first." />
 
-      <div className="mt-14 grid gap-6 md:grid-cols-3">
-        {upcoming.map((e, i) => (
-          <Reveal
-            as="article"
-            key={i}
-            delay={i * 0.08}
-            className="matte group relative overflow-hidden rounded-3xl pb-7"
+      <Reveal as="article" className="matte mt-14 grid overflow-hidden rounded-[2rem] lg:grid-cols-[1.15fr_1fr]">
+        <div className="relative min-h-72 sm:min-h-96">
+          <LowveldScene palette={palettes.dusk} seed={3} fireflies={false} className="absolute inset-0 h-full w-full" />
+          <span className="absolute top-5 left-5 rounded-full bg-ember px-3 py-1 text-xs font-medium text-white">
+            Up next · Flagship
+          </span>
+          <p
+            aria-hidden
+            className="absolute inset-x-0 bottom-0 bg-[oklch(0.18_0.025_45)]/85 px-6 py-4 text-[clamp(2.5rem,5vw,4.25rem)] leading-none font-semibold tracking-[-0.03em] text-white sm:px-8 sm:py-5"
           >
-            <LowveldScene
-              palette={e.palette}
-              seed={e.seed}
-              fireflies={false}
-              tent={i !== 1}
-              className="aspect-[4/3] h-auto"
-            />
-            <span
-              className={cn(
-                "absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-medium",
-                e.href ? "bg-ember text-white" : "bg-background text-foreground",
-              )}
-            >
-              {e.category}
-            </span>
-            <h3 className="flex items-start justify-between gap-4 px-7 pt-7 text-2xl">
-              {e.href ? (
-                <a href={e.href} className="after:absolute after:inset-0">
-                  {e.title}
-                </a>
-              ) : (
-                e.title
-              )}
-              {e.href ? (
-                <Arrow className="mt-1.5 text-muted-foreground transition-colors group-hover:text-foreground" />
-              ) : null}
-            </h3>
-            <dl className="mt-4 space-y-2 px-7 text-sm text-muted-foreground [&_dd]:flex [&_dd]:items-center [&_dd]:gap-2 [&_svg]:size-4 [&_svg]:text-leaf">
-              <dt className="sr-only">Venue</dt>
-              <dd>
-                <MapPinIcon strokeWidth={1.5} />
-                {e.venue}
-              </dd>
-              <dt className="sr-only">Date</dt>
-              <dd>
-                <CalendarIcon strokeWidth={1.5} />
-                {e.when ?? "Date to be announced"}
-              </dd>
-            </dl>
-          </Reveal>
-        ))}
-      </div>
+            20<span className="text-ember">/</span>05<span className="text-ember">/</span>27
+          </p>
+        </div>
+
+        <div className="flex flex-col p-7 sm:p-10">
+          <p className="eyebrow eyebrow-ember">Co-hosted with Third Eye Africa</p>
+          <h3 className="mt-3 text-3xl leading-[1.05] tracking-tight sm:text-4xl">
+            {hrDay.name} {hrDay.edition}
+          </h3>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            A day for the people who look after people, on International HR Day.
+          </p>
+
+          <dl className="mt-8 divide-y divide-border border-y border-border">
+            {details.map(({ icon: Icon, label, value }) => (
+              <div key={label} className="flex items-start gap-4 py-3.5 text-sm">
+                <Icon
+                  className="mt-0.5 size-4 shrink-0 text-ember-deep dark:text-ember"
+                  strokeWidth={1.75}
+                  aria-hidden
+                />
+                <dt className="w-24 shrink-0 text-muted-foreground">{label}</dt>
+                <dd className="font-medium">{value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row">
+            <a href="#tickets" className="btn-ember">
+              Get tickets <Arrow />
+            </a>
+            <a href="#hr-day" className="btn-outline">
+              Event details
+            </a>
+          </div>
+        </div>
+      </Reveal>
     </section>
   );
 }

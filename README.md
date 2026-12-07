@@ -81,7 +81,7 @@ All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue 
 
 ## Design notes
 
-- **Hero scene:** an illustrated golden-hour Lowveld landscape (acacias, baobab, stretch tent, festoon lights, fireflies) drawn in SVG with scroll parallax. No photos needed, and it stays sharp at any size. The same scene, with night and dawn palettes, decorates the HR conferences card and the event cards.
+- **Hero scene:** an illustrated golden-hour Lowveld landscape (acacias, baobab, stretch tent, festoon lights, fireflies) drawn in SVG with scroll parallax. No photos needed, and it stays sharp at any size. The same scene, with night and dawn palettes, decorates the HR conferences card and the featured event card.
 - **Surfaces:** matte. Flat fills, hairline borders and film grain. No gradients on text, no glows, no blur orbs, no glass (except the header), no hover lifts.
 - **Buttons:** one shape, a flat pill with a thin up-right arrow last (`btn-primary`, `btn-ember`, `btn-light`, `btn-outline`, `btn-outline-dark` utilities in `globals.css`, `<Arrow />` in `src/components/arrow.tsx`).
 - **Lists:** editorial rows with hairline rules (`list-rows`, `list-rows-dark`) instead of icon-in-box card grids.

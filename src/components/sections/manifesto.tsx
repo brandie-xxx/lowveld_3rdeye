@@ -1,3 +1,4 @@
+import { LowveldLogo, ThirdEyeLogo } from "@/components/logo";
 import { Reveal } from "@/components/reveal";
 
 export function Manifesto() {
@@ -8,9 +9,14 @@ export function Manifesto() {
         We only do HR events. Conferences, awards, masterclasses, forums and engagement days,{" "}
         <span className="accent-leaf">planned and run by one team</span> from the first brief to the last session.
       </p>
-      <p className="mt-12 border-t border-border pt-6 text-sm text-muted-foreground">
-        Lowveld Events, with Third Eye Africa Consulting Group
-      </p>
+      <div className="mt-12 flex flex-col gap-5 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <p className="flex items-center gap-5">
+          <LowveldLogo variant="horizontal" className="h-9 w-auto" />
+          <span aria-hidden className="h-8 w-px bg-border" />
+          <ThirdEyeLogo className="h-auto w-28" />
+        </p>
+        <p className="text-sm text-muted-foreground">Lowveld Events, with Third Eye Africa Consulting Group</p>
+      </div>
     </Reveal>
   );
 }
