@@ -10,7 +10,7 @@ async function getYear() {
 export async function SiteFooter() {
   const year = await getYear();
   return (
-    <footer className="backdrop-dusk m-2 overflow-hidden rounded-[2.25rem] text-white/70 sm:m-3">
+    <footer className="m-2 overflow-hidden rounded-[2.25rem] bg-forest-ink text-white/70 sm:m-3">
       <div className="shell sm:px-10">
         {/* Closing call to action */}
         <div className="flex flex-col justify-between gap-10 border-b border-white/10 pt-20 pb-16 sm:pt-28 lg:flex-row lg:items-end">

@@ -269,21 +269,16 @@
     @apply text-white/45;
   }
 
-  /* Background images for the dark panels: a flat tint over a landscape, anchored to the horizon. */
-  /* Panel backdrops: the scene sits at the bottom at full width and fades up into the panel colour,
-     so tall panels never zoom into a crop of it. --bd is the panel colour. */
+  /* Background images for the dark panels: the photo covers the whole panel, under an even tint
+     of the panel colour so text stays readable. --bd is the panel colour, --bd-img the image. */
   .backdrop-night,
-  .backdrop-dusk,
   .backdrop-dawn {
     background-color: var(--bd);
+    background-image:
+      linear-gradient(oklch(from var(--bd) l c h / 0.72), oklch(from var(--bd) l c h / 0.72)), var(--bd-img);
+    background-size: cover;
+    background-position: center;
     background-repeat: no-repeat;
-    background-size:
-      100% 100%,
-      max(100%, 64rem) auto;
-    background-position:
-      center,
-      center bottom;
-    background-image: linear-gradient(var(--bd) 30%, oklch(from var(--bd) l c h / 0.5)), var(--bd-img);
   }
   .backdrop-night {
     --bd: oklch(0.18 0.025 45);
@@ -292,10 +287,6 @@
   .backdrop-dawn {
     --bd: oklch(0.16 0.03 160);
     --bd-img: url(/images/backdrop-dawn.jpg);
-  }
-  .backdrop-dusk {
-    --bd: oklch(0.14 0.03 160);
-    --bd-img: url(/images/backdrop-dusk.jpg);
   }
 
   /* Section shell: one element for width, gutters and vertical rhythm. */

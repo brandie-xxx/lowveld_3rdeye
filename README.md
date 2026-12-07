@@ -73,7 +73,7 @@ All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue 
 - **Floating HR Day dock.** After the HR Day section, a compact live countdown with a Register button follows the visitor until they reach the form; it can be dismissed. It sits beside back-to-top and respects the phone's safe area.
 - **Header** tucks away while reading down and returns on scroll up; the mobile menu carries a live countdown and highlights the current section.
 - **FAQ** has search with highlighted matches and topic filters.
-- **Panel backdrops.** The HR Day, Partnership and footer panels carry a scene image (`public/images/backdrop-*.jpg`) pinned to the bottom and faded into the panel colour (`.backdrop-night/-dawn/-dusk` in `globals.css`). They are stand-ins rendered from the site illustration; swap in real event photography at the same file names.
+- **Panel backgrounds.** The HR Day and Partnership panels use a full background image (`public/images/backdrop-night.jpg`, `backdrop-dawn.jpg`) covering the panel under an even tint of the panel colour (`.backdrop-night` / `.backdrop-dawn` in `globals.css`). They are stand-ins rendered from the site illustration; swap in real event photography at the same file names. The footer is a plain panel.
 - **Theme switch** reveals the new theme as a circle growing from the toggle (skipped for reduced motion).
 - Branded 404 page, share sheet support, and touch, keyboard and screen reader friendly controls throughout.
 
@@ -87,7 +87,7 @@ All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue 
 - **Lean markup:** sections carry their own layout (`shell` class) instead of nesting wrappers; `<Reveal as="ol">`, `as="article"` etc. animate the element itself; row numbers come from the CSS `numbered` counter; the landscape scene draws stars, lights and poles as shared paths.
 - **Copy:** short, specific sentences. No emoji.
 - **Motion:** a quiet fade-up on entry and the hero parallax. All of it respects "reduce motion".
-- **Navigation:** a flat full-width header bar (transparent over the hero, solid with a hairline afterwards), active-section highlight, a flat scroll progress line, back-to-top button and Lenis smooth scrolling.
+- **Navigation:** a flat full-width header bar (transparent over the hero, solid with a hairline afterwards), active-section highlight, back-to-top button and Lenis smooth scrolling.
 - **Logos:** the Third Eye Africa logo appears once, in the hero. Everywhere else the partnership is named in text.
 - **HR Day image:** `public/images/hr-day-2027.jpg` is a stand-in rendered from the illustration; replace it with a real event photo (4:3, dark at the top so the date stays readable).
 - **Header:** active section is shown by coloured text, and "Plan your event" is a text link, not a filled button.
