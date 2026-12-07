@@ -36,7 +36,7 @@ export function Events() {
           </span>
           <p
             aria-hidden
-            className="absolute inset-x-0 bottom-0 bg-[oklch(0.18_0.025_45)]/85 px-6 py-4 text-[clamp(2.5rem,5vw,4.25rem)] leading-none font-semibold tracking-[-0.03em] text-white sm:px-8 sm:py-5"
+            className="absolute inset-x-0 bottom-0 bg-[oklch(0.18_0.025_45)]/85 px-6 font-sans py-4 text-[clamp(2.5rem,5vw,4.25rem)] leading-none font-semibold tracking-[-0.03em] text-white sm:px-8 sm:py-5"
           >
             20<span className="text-ember">/</span>05<span className="text-ember">/</span>27
           </p>

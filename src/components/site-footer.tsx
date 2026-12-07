@@ -25,7 +25,7 @@ export async function SiteFooter() {
           <div className="max-w-xs leading-relaxed">
             <LowveldLogo variant="stacked" tone="light" className="mb-6 block h-auto w-44" />
             <p>{site.tagline}</p>
-            <p className="mt-12 border-t border-white/10 pt-6 text-[0.65rem] md:mt-32 tracking-[0.28em] text-white/50 uppercase">
+            <p className="mt-12 border-t font-sans border-white/10 pt-6 text-[0.65rem] md:mt-32 tracking-[0.28em] text-white/50 uppercase">
               In partnership with
             </p>
             <ThirdEyeLogo tone="light" className="mt-4 block h-auto w-36" />
@@ -61,7 +61,7 @@ export async function SiteFooter() {
         </div>
       </div>
 
-      <p className="shell flex flex-col justify-between gap-4 pb-8 text-sm sm:flex-row sm:items-center sm:px-10">
+      <p className="shell flex flex-col font-sans justify-between gap-4 pb-8 text-sm sm:flex-row sm:items-center sm:px-10">
         <span>
           © {year} {site.name}. All rights reserved.
         </span>

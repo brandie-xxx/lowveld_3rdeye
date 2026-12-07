@@ -474,10 +474,10 @@ export function Contact() {
               {intent === "attend" ? (
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-background/60 p-4 sm:px-5">
                   <div>
-                    <p id="qty-label" className="text-sm font-medium">
+                    <p id="qty-label" className="font-sans text-sm font-medium">
                       Number of tickets
                     </p>
-                    <p className="mt-0.5 text-xs text-muted-foreground" aria-live="polite">
+                    <p className="mt-0.5 font-sans text-xs text-muted-foreground" aria-live="polite">
                       {ticket ? (
                         <>
                           {qty} × {formatUsd(ticket.price)} ={" "}

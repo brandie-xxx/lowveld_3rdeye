@@ -15,7 +15,8 @@
   --font-sans: var(--font-geist);
   /* Two families only: Domine for every heading (hero included), Geist for text, UI and all numbers. */
   --font-mono: var(--font-geist);
-  --font-heading: var(--font-domine);
+  --font-heading: var(--font-geist);
+  --font-serif: var(--font-domine);
   --font-hero: var(--font-domine);
 
   --color-forest: oklch(0.36 0.07 158);
@@ -164,14 +165,18 @@
   label {
     touch-action: manipulation;
   }
-  h1,
+  /* Domine for the h1 and running text; Geist for h2-h4, labels, controls and numbers. */
+  h1 {
+    @apply font-hero font-semibold tracking-[-0.02em] text-balance;
+  }
   h2,
   h3,
   h4 {
-    @apply font-heading font-semibold tracking-[-0.015em] text-balance;
+    @apply font-heading font-semibold tracking-[-0.03em] text-balance;
   }
-  p {
-    @apply text-pretty;
+  p,
+  blockquote {
+    @apply font-serif text-pretty;
   }
   ::selection {
     @apply bg-ember/25 text-foreground;
@@ -203,7 +208,7 @@
 
   /* Section label: small, tracked, solid. */
   .eyebrow {
-    @apply inline-flex items-center text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-forest dark:text-leaf;
+    @apply inline-flex items-center font-sans text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-forest dark:text-leaf;
   }
   .eyebrow-ember {
     @apply text-ember dark:text-ember;

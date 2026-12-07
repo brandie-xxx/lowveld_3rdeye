@@ -111,7 +111,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
                     <Highlight text={f.q} query={query} />
                   </span>
                 </AccordionTrigger>
-                <AccordionContent className="pb-5 text-base leading-relaxed text-muted-foreground">
+                <AccordionContent className="pb-5 font-serif text-base leading-relaxed text-muted-foreground">
                   <Highlight text={f.a} query={query} />
                 </AccordionContent>
             </MotionItem>
@@ -121,7 +121,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
 
       {results.length === 0 ? (
         <div className="list-rows mt-6 py-10 text-center">
-          <p className="font-heading text-2xl font-semibold">No questions match{query ? ` “${query}”` : ""}.</p>
+          <p className="font-heading text-2xl tracking-[-0.03em] font-semibold">No questions match{query ? ` “${query}”` : ""}.</p>
           <p className="mt-2 text-muted-foreground">Ask us directly and we&apos;ll get back to you.</p>
           <div className="mt-5 flex justify-center gap-3">
             <button type="button" onClick={() => { setQuery(""); setCat("All"); }} className="h-11 rounded-full border border-border px-5 text-sm font-medium hover:bg-muted">

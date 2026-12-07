@@ -100,7 +100,7 @@ export function HrDay() {
             className="mt-16 grid grid-cols-4 gap-4"
           >
             {units.map((u) => (
-              <p key={u.label} className="text-4xl font-semibold tracking-[-0.02em] tabular-nums sm:text-7xl">
+              <p key={u.label} className="font-sans text-4xl font-semibold tracking-[-0.02em] tabular-nums sm:text-7xl">
                 {u.value === undefined ? "--" : String(u.value).padStart(2, "0")}
                 <span className="mt-3 block font-sans text-[0.6rem] font-normal tracking-[0.25em] text-white/55 uppercase sm:text-xs">
                   {u.label}
@@ -133,7 +133,11 @@ export function HrDay() {
             </div>
           </Reveal>
 
-          <Reveal as="p" delay={0.2} className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/65">
+          <Reveal
+            as="p"
+            delay={0.2}
+            className="mt-6 flex font-sans flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/65"
+          >
             Save the date:
             <a href={hrDayCalendar.ics} className={linkCls}>
               Apple / Outlook (.ics)

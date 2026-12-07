@@ -40,7 +40,7 @@ brand/source/            original logo PDFs supplied (not served)
 - Lowveld Events is always the lead logo. Third Eye Africa appears as the partner, smaller and second.
 - Colours: forest `#134630`, leaf `#58A746`, Third Eye ember `#FF5A1F` (accent only). Tokens are in `src/app/globals.css`.
 - Colour balance: Lowveld greens lead, and Third Eye ember runs through the site as the second voice (HR Day section, sponsor tier, accents, the leaf → gold → ember blend). Utilities: `text-gradient-brand`, `bg-brand-blend`, `text-gradient-ember`, `eyebrow-ember`.
-- Type: two families, both loaded through `next/font` in `src/app/layout.tsx`. **Domine** for every heading, from the hero to card titles and FAQ questions; **Geist** for body copy, labels, buttons and every number (the 20/05/27 date, the countdown and ticket prices). Use the `font-heading` and `font-hero` utilities; emphasis uses solid colour rather than slant.
+- Type: two families, both loaded through `next/font` in `src/app/layout.tsx`, split by role. **Domine** (serif) is for the page's h1 and for running text: paragraphs, the manifesto statement, quotes and FAQ answers. **Geist** (sans) is for h2-h4 headings, the menu, eyebrows, labels, buttons, form controls and every number shown as data (the 20/05/27 date, the countdown and ticket prices). The base styles in `globals.css` apply this automatically (`h1` → `font-hero`, `h2`-`h4` → `font-heading`, `p`/`blockquote` → `font-serif`). Add `font-sans` to a `<p>` that is really a label or a row of controls. Emphasis uses solid colour rather than slant.
 - Light and dark themes follow the visitor's system setting, with a toggle in the header.
 
 ### Logo files (`public/logos/`)
