@@ -207,10 +207,16 @@ export function HrDay() {
         {/* Programme formats */}
         <Reveal
           as="header"
-          className="mt-20 flex flex-col justify-between gap-4 border-t border-white/12 pt-14 sm:flex-row sm:items-end"
+          id="programme"
+          className="mt-20 flex scroll-mt-28 flex-col justify-between gap-4 border-t border-white/12 pt-14 sm:flex-row sm:items-end"
         >
-          <h3 className="text-3xl tracking-tight sm:text-4xl">What to Expect</h3>
-          <p className="text-xs tracking-[0.2em] text-white/55 uppercase">Full programme & speakers announced soon</p>
+          <div>
+            <h3 className="text-3xl tracking-tight sm:text-4xl">What to Expect</h3>
+            <p className="mt-2 text-sm text-white/60">Full programme and speakers announced soon.</p>
+          </div>
+          <a href="#contact" data-intent="attend" className={cn(linkCls, "text-sm text-white/85")}>
+            Get early programme updates
+          </a>
         </Reveal>
         <Reveal as="ol" className="list-rows-dark numbered numbered-dark mt-10">
           {formats.map((f) => (

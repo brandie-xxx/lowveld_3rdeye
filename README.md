@@ -69,7 +69,9 @@ All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue 
 
 - **One smart enquiry form.** Every call to action carries `data-intent` (`attend`, `sponsor`, `speak`, `event`) and optionally `data-intent-option`, so clicking e.g. "Request the prospectus" on the Gold tier scrolls to the form with *Sponsor or exhibit → Gold sponsor* already chosen. Client code can call `requestEnquiry()` from `src/lib/enquiry.ts`.
 - **Adaptive questions.** The form only asks what each visitor type needs (organisation and role for HR Day, organisation, date and delegate numbers for HR events), validates when a field is left, autosaves a draft on the device, and offers to restore it on the next visit. After sending, a confirmation panel gives a copy-to-clipboard fallback in case the email app doesn't open.
-- **Navigation.** Upcoming (HR Day), Tickets, Services, Events and Sponsors; the header shows the Lowveld mark only, with the full logo in the menu, footer and 404 page. The FAQ sits on the page directly under Events (not in the menu) and is linked from the footer.
+- **Navigation.** One page. The header carries only the Lowveld mark and a hamburger, on every screen size. The hamburger opens a full-screen menu: numbered links to every section (Upcoming, Tickets, Services, Events, Sponsors, FAQ, Contact) with the current one highlighted, a live HR Day countdown card, Get tickets and Plan your event, and the theme toggle.
+- **Quick actions.** A card overlapping the foot of the hero with Get tickets, Book a stand, Programme and Add to calendar, plus the key facts (date, format, ticket price, venue).
+- **The Global Day.** After HR Day: what International HR Day is (20 May, first celebrated 2019, 80+ countries, the 2027 message), with Host an activity, Speak and the official campaign toolkit. Facts follow internationalhrday.org.
 - **Floating HR Day dock.** After the HR Day section, a compact live countdown with a Register button follows the visitor until they reach the form; it can be dismissed. It sits beside back-to-top and respects the phone's safe area.
 - **Header** tucks away while reading down and returns on scroll up; the mobile menu carries a live countdown and highlights the current section.
 - **FAQ** has search with highlighted matches and topic filters.
@@ -87,10 +89,11 @@ All event details live in `hrDay` in `src/lib/site.ts`: date, start time, venue 
 - **Lean markup:** sections carry their own layout (`shell` class) instead of nesting wrappers; `<Reveal as="ol">`, `as="article"` etc. animate the element itself; row numbers come from the CSS `numbered` counter; the landscape scene draws stars, lights and poles as shared paths.
 - **Copy:** short, specific sentences. No emoji.
 - **Motion:** a quiet fade-up on entry and the hero parallax. All of it respects "reduce motion".
-- **Navigation:** a flat full-width header bar (transparent over the hero, solid with a hairline afterwards), active-section highlight, back-to-top button and Lenis smooth scrolling.
+- **Navigation:** a flat full-width header bar (transparent over the hero, solid with a hairline afterwards) holding the mark and a hamburger only, a full-screen menu, back-to-top button and Lenis smooth scrolling.
 - **Logos:** the Third Eye Africa logo appears once, in the hero. Everywhere else the partnership is named in text.
 - **HR Day image:** `public/images/hr-day-2027.jpg` is a stand-in rendered from the illustration; replace it with a real event photo (4:3, dark at the top so the date stays readable).
-- **Header:** active section is shown by coloured text, and "Plan your event" is a text link, not a filled button.
+- **Header:** logo mark and hamburger only; the menu shows the active section in coloured text.
+- **Light mode:** cards lift off the warm page with a soft shadow (flat in dark mode).
 - **Credit:** the footer carries the `*exxstatix` signature, linking to x.com/exxstatix.
 
 ## To do

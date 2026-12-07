@@ -204,7 +204,7 @@
     @apply inline-flex items-center text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-forest dark:text-leaf;
   }
   .eyebrow-ember {
-    @apply text-ember;
+    @apply text-ember dark:text-ember;
   }
 
   /* Film grain for a tactile finish */
@@ -230,8 +230,9 @@
   }
 
   /* Matte card: one flat fill, a hairline edge that firms up on hover. Nothing lifts or glows. */
+  /* Light mode lifts cards off the warm page with a soft shadow; dark mode stays flat. */
   .matte {
-    @apply border border-border bg-card transition-colors duration-300 hover:border-foreground/25;
+    @apply border border-border bg-card shadow-[0_1px_2px_oklch(0_0_0/0.03),0_16px_32px_-20px_oklch(0.3_0.04_60/0.18)] transition-colors duration-300 hover:border-foreground/25 dark:shadow-none;
   }
   /* The same on the dark panels (hero, HR Day, partnership, footer). */
   .matte-dark {

@@ -65,7 +65,7 @@ export function Hero() {
         </motion.div>
       </motion.div>
 
-      <p className="mr-5 mb-6 flex items-center gap-4 self-end border-t border-white/20 pt-4 text-[0.65rem] tracking-[0.28em] text-white/60 uppercase sm:mr-10 sm:mb-8 xl:mr-[calc((100%-80rem)/2+2.5rem)]">
+      <p className="mr-5 mb-32 flex items-center gap-4 self-end border-t border-white/20 pt-4 text-[0.65rem] tracking-[0.28em] text-white/60 uppercase sm:mr-10 sm:mb-36 xl:mr-[calc((100%-80rem)/2+2.5rem)]">
         In partnership with
         <ThirdEyeLogo tone="light" className="h-auto w-28 sm:w-32" />
       </p>

@@ -45,27 +45,6 @@ const tiers = [
   },
 ];
 
-const involve = [
-  {
-    title: "Host Your Own HR Day Moment",
-    text: "Planning an activity at your organisation on 20 May? Tell us and we'll feature it alongside the main event.",
-    cta: "Submit your activity",
-    option: "Host an HR Day activity" as string | undefined,
-  },
-  {
-    title: "Speak at HR Day",
-    text: "Have an insight HR leaders need to hear? Put yourself forward for a keynote, panel or workshop.",
-    cta: "Propose a session",
-    option: undefined,
-  },
-  {
-    title: "Campaign Toolkit",
-    text: "Banners, social images and email signatures to help your team promote HR Day Zimbabwe.",
-    cta: undefined,
-    option: undefined,
-  },
-];
-
 export function Sponsors() {
   return (
     <section id="sponsors" className="shell py-24 sm:py-32">
@@ -133,32 +112,6 @@ export function Sponsors() {
       <p className="mt-6 text-sm text-muted-foreground">
         Headline and Gold benefits shown are indicative; final details and pricing are in the sponsor prospectus.
       </p>
-
-      <Reveal as="h3" className="mt-24 text-3xl tracking-tight sm:text-4xl">
-        More Ways to Take Part
-      </Reveal>
-      <Reveal as="ul" className="list-rows mt-8">
-        {involve.map((it) => (
-          <li key={it.title} className="grid gap-3 py-7 md:grid-cols-[1fr_1.3fr_12rem] md:items-baseline md:gap-8">
-            <h4 className="font-heading text-2xl">{it.title}</h4>
-            <p className="leading-relaxed text-muted-foreground">{it.text}</p>
-            {it.cta ? (
-              <a
-                href="#contact"
-                data-intent="speak"
-                data-intent-option={it.option}
-                className="inline-flex items-center gap-1.5 text-sm font-medium underline decoration-foreground/30 underline-offset-6 transition-colors hover:decoration-foreground md:justify-self-end"
-              >
-                {it.cta} <Arrow />
-              </a>
-            ) : (
-              <span className="text-xs tracking-wider text-muted-foreground uppercase md:justify-self-end">
-                Coming soon
-              </span>
-            )}
-          </li>
-        ))}
-      </Reveal>
     </section>
   );
 }

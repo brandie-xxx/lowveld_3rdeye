@@ -4,6 +4,8 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 import { FloatingDock } from "@/components/floating-dock";
 import { Hero } from "@/components/sections/hero";
 import { HrDay } from "@/components/sections/hr-day";
+import { QuickActions } from "@/components/sections/quick-actions";
+import { GlobalDay } from "@/components/sections/global-day";
 import { Sponsors } from "@/components/sections/sponsors";
 import { Manifesto } from "@/components/sections/manifesto";
 import { Services } from "@/components/sections/services";
@@ -25,7 +27,9 @@ export default function Home() {
       <SiteHeader />
       <main id="main">
         <Hero />
+        <QuickActions />
         <HrDay />
+        <GlobalDay />
         <Manifesto />
         <Services />
         <Process />
