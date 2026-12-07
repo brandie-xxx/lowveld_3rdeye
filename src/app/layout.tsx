@@ -1,19 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Miranda_Sans } from "next/font/google";
+import { DM_Serif_Display, Geist } from "next/font/google";
 import { Providers } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { site } from "@/lib/site";
 import "./globals.css";
 
 // Type system: two families.
-// Geist: section headings, body copy, UI, forms and labels (variable weight, tabular figures).
-// Miranda Sans: the hero headline and every display figure (the HR Day date, countdown and prices).
-const miranda = Miranda_Sans({
-  variable: "--font-miranda",
+// Geist: headings, body copy, UI and every number (the HR Day date, countdown and prices).
+// DM Serif Display: the hero headline only (a single regular weight).
+const dmSerif = DM_Serif_Display({
+  variable: "--font-dm-serif",
   subsets: ["latin", "latin-ext"],
-  weight: "variable",
+  weight: "400",
   display: "swap",
-  fallback: ["system-ui", "sans-serif"],
+  fallback: ["Georgia", "serif"],
 });
 
 const geist = Geist({
@@ -30,7 +30,16 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  keywords: ["Lowveld Events", "Third Eye Africa", "International HR Day Zimbabwe", "HR events", "HR conference Zimbabwe", "HR awards", "HR masterclass", "employee engagement events"],
+  keywords: [
+    "Lowveld Events",
+    "Third Eye Africa",
+    "International HR Day Zimbabwe",
+    "HR events",
+    "HR conference Zimbabwe",
+    "HR awards",
+    "HR masterclass",
+    "employee engagement events",
+  ],
   openGraph: {
     type: "website",
     siteName: site.name,
@@ -53,7 +62,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${miranda.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${dmSerif.variable}`}>
       <body className="grain min-h-dvh">
         <Providers>
           {children}

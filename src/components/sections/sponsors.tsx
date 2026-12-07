@@ -37,7 +37,11 @@ const tiers = [
     note: "Stand",
     featured: false,
     price: exhibition.price as number | undefined,
-    perks: ["Exhibition space at HR Day 2027", "One delegate ticket included", "Keynotes, panels, workshops and networking"],
+    perks: [
+      "Exhibition space at HR Day 2027",
+      "One delegate ticket included",
+      "Keynotes, panels, workshops and networking",
+    ],
   },
 ];
 
@@ -77,7 +81,10 @@ export function Sponsors() {
             as="article"
             key={t.name}
             delay={i * 0.06}
-            className={cn("matte relative flex flex-col rounded-[1.5rem] p-8", t.featured && "border-ember hover:border-ember")}
+            className={cn(
+              "matte relative flex flex-col rounded-[1.5rem] p-8",
+              t.featured && "border-ember hover:border-ember",
+            )}
           >
             <span
               className={cn(
@@ -91,7 +98,7 @@ export function Sponsors() {
             <p className="mt-6 text-sm text-muted-foreground">
               {t.price ? (
                 <>
-                  <span className="mr-2 font-hero text-4xl font-semibold tracking-[-0.02em] text-foreground tabular-nums">
+                  <span className="mr-2 text-4xl font-semibold tracking-[-0.02em] text-foreground">
                     {formatUsd(t.price)}
                   </span>
                   USD / ticket
@@ -103,7 +110,10 @@ export function Sponsors() {
             <ul className="mt-8 mb-10 space-y-3 text-sm leading-relaxed text-muted-foreground">
               {t.perks.map((p) => (
                 <li key={p} className="flex gap-3">
-                  <CheckIcon className={cn("mt-0.5 size-4 shrink-0", t.featured ? "text-ember" : "text-leaf")} strokeWidth={1.75} />
+                  <CheckIcon
+                    className={cn("mt-0.5 size-4 shrink-0", t.featured ? "text-ember" : "text-leaf")}
+                    strokeWidth={1.75}
+                  />
                   {p}
                 </li>
               ))}
@@ -142,7 +152,9 @@ export function Sponsors() {
                 {it.cta} <Arrow />
               </a>
             ) : (
-              <span className="text-xs tracking-wider text-muted-foreground uppercase md:justify-self-end">Coming soon</span>
+              <span className="text-xs tracking-wider text-muted-foreground uppercase md:justify-self-end">
+                Coming soon
+              </span>
             )}
           </li>
         ))}

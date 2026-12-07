@@ -77,7 +77,7 @@ export function HrDay() {
             />
             <figcaption
               aria-label={`Thursday, ${hrDay.dateLabel}`}
-              className="absolute inset-x-0 bottom-0 bg-[oklch(0.18_0.025_45)]/85 px-6 py-5 font-hero text-[clamp(3rem,7vw,5.5rem)] leading-none font-semibold tracking-[-0.02em] tabular-nums sm:px-8 sm:py-6"
+              className="absolute inset-x-0 bottom-0 bg-[oklch(0.18_0.025_45)]/85 px-6 py-5 text-[clamp(3rem,7vw,5.5rem)] leading-none font-semibold tracking-[-0.02em] sm:px-8 sm:py-6"
             >
               20<span className="text-ember">/</span>05<span className="text-ember">/</span>27
             </figcaption>
@@ -93,7 +93,7 @@ export function HrDay() {
           className="mt-16 grid grid-cols-4 gap-4"
         >
           {units.map((u) => (
-            <p key={u.label} className="font-hero text-4xl font-semibold tracking-[-0.02em] tabular-nums sm:text-7xl">
+            <p key={u.label} className="text-4xl font-semibold tracking-[-0.02em] tabular-nums sm:text-7xl">
               {u.value === undefined ? "--" : String(u.value).padStart(2, "0")}
               <span className="mt-3 block font-sans text-[0.6rem] font-normal tracking-[0.25em] text-white/55 uppercase sm:text-xs">
                 {u.label}
@@ -175,7 +175,7 @@ export function HrDay() {
                 <p className="mt-8 text-sm text-white/60">
                   <span
                     className={cn(
-                      "mr-2 font-hero text-6xl font-semibold tracking-[-0.03em] text-white tabular-nums sm:text-7xl",
+                      "mr-2 text-6xl font-semibold tracking-[-0.03em] text-white sm:text-7xl",
                       t.featured && "text-ember",
                     )}
                   >

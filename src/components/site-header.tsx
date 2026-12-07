@@ -133,7 +133,7 @@ export function SiteHeader() {
                     ] as const
                   ).map(([u, v]) => (
                     <span key={u}>
-                      <span className="font-hero text-2xl font-semibold">
+                      <span className="text-2xl font-semibold">
                         {v === undefined ? "--" : String(v).padStart(2, "0")}
                       </span>
                       <span className="ml-0.5 text-white/55">{u}</span>

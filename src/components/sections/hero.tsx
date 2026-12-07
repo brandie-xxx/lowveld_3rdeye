@@ -17,7 +17,9 @@ export function Hero() {
   const contentOpacity = useTransform(scrollY, [0, 600], [1, 0]);
 
   const fade = (delay: number) =>
-    reduce ? {} : { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay, ease } };
+    reduce
+      ? {}
+      : { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay, ease } };
 
   return (
     <section
@@ -35,14 +37,16 @@ export function Hero() {
           {...fade(0.1)}
           className="inline-flex w-fit items-center gap-3 text-sm text-white/80 transition-colors hover:text-white"
         >
-          <span className="rounded-full bg-ember px-2.5 py-0.5 font-mono text-xs text-white tabular-nums">20/05/27</span>
+          <span className="rounded-full bg-ember px-2.5 py-0.5 font-mono text-xs text-white tabular-nums">
+            20/05/27
+          </span>
           {hrDay.name}
           <Arrow />
         </motion.a>
 
         <motion.h1
           {...fade(0.2)}
-          className="mt-7 max-w-6xl font-hero text-[clamp(2.4rem,5.2vw,4.75rem)] leading-[1.02] font-semibold tracking-[-0.03em]"
+          className="mt-7 max-w-6xl font-hero text-[clamp(2.5rem,5.4vw,5rem)] leading-[1.04] font-normal tracking-[-0.01em]"
         >
           HR Events for the People Who <span className="text-gold">Look After People</span>
         </motion.h1>
