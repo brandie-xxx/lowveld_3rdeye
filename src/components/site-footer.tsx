@@ -61,29 +61,27 @@ export async function SiteFooter() {
         </div>
       </div>
 
-      <p className="shell flex flex-col font-sans justify-between gap-4 pb-8 text-sm sm:flex-row sm:items-center sm:px-10">
-        <span>
+      <div className="shell grid grid-cols-1 items-center justify-items-center gap-5 pb-8 font-sans text-sm sm:grid-cols-[1fr_auto_1fr] sm:px-10">
+        <p className="text-center sm:justify-self-start sm:text-left">
           © {year} {site.name}. All rights reserved.
-        </span>
-        <span className="flex items-center gap-6">
-          <a
-            href="#top"
-            aria-label="Back to top"
-            className="grid size-11 place-items-center rounded-full border border-white/20 text-white transition-colors hover:border-white/60 hover:bg-white/10"
-          >
-            <ArrowUpIcon className="size-4" strokeWidth={1.75} />
-          </a>
-          <a
-            href="https://x.com/exxstatix"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Site by exxstatix"
-            className="text-xs font-black lowercase text-white/55 transition-colors hover:text-ember"
-          >
-            *exxstatix
-          </a>
-        </span>
-      </p>
+        </p>
+        <a
+          href="#top"
+          aria-label="Back to top"
+          className="order-first grid size-11 place-items-center rounded-full border border-white/20 text-white transition-colors hover:border-white/60 hover:bg-white/10 sm:order-none"
+        >
+          <ArrowUpIcon className="size-4" strokeWidth={1.75} />
+        </a>
+        <a
+          href="https://x.com/exxstatix"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Site by exxstatix"
+          className="text-xs font-black lowercase text-white/55 transition-colors hover:text-ember sm:justify-self-end"
+        >
+          *exxstatix
+        </a>
+      </div>
     </footer>
   );
 }
