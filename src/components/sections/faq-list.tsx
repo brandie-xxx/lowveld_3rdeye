@@ -111,7 +111,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
                     <Highlight text={f.q} query={query} />
                   </span>
                 </AccordionTrigger>
-                <AccordionContent className="pb-5 font-serif text-base leading-relaxed text-muted-foreground">
+                <AccordionContent className="pb-5 text-base leading-relaxed text-muted-foreground">
                   <Highlight text={f.a} query={query} />
                 </AccordionContent>
             </MotionItem>

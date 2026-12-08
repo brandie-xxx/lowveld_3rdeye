@@ -31,7 +31,7 @@ export async function SiteFooter() {
             <ThirdEyeLogo tone="light" className="mt-4 block h-auto w-36" />
           </div>
           <nav aria-label="Footer">
-            <h2 className="text-xs font-semibold tracking-[0.28em] text-white uppercase">Explore</h2>
+            <h2 className="font-sans text-xs font-semibold tracking-[0.28em] text-white uppercase">Explore</h2>
             <ul className="mt-5 space-y-3">
               {[...nav, { href: "#faq", label: "FAQ" }, { href: "#contact", label: "Contact" }].map((n) => (
                 <li key={n.href}>
@@ -43,7 +43,7 @@ export async function SiteFooter() {
             </ul>
           </nav>
           <div className="text-sm leading-relaxed">
-            <h2 className="text-xs font-semibold tracking-[0.28em] text-white uppercase">Up next</h2>
+            <h2 className="font-sans text-xs font-semibold tracking-[0.28em] text-white uppercase">Up next</h2>
             <p className="mt-5 text-base font-semibold text-white">
               {hrDay.name} {hrDay.edition}
             </p>
