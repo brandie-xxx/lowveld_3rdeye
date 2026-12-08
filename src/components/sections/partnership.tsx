@@ -26,7 +26,7 @@ export function Partnership() {
       <div className="shell grid gap-12 sm:px-14 lg:grid-cols-2 lg:gap-20">
         <Reveal>
           <p className="eyebrow text-leaf dark:text-leaf">The Partnership</p>
-          <h2 className="mt-4 text-4xl leading-[1.05] tracking-tight sm:text-5xl">Two Firms, One Team</h2>
+          <h2 className="mt-4 text-4xl leading-[1.05] tracking-tight sm:text-5xl">One Team</h2>
           <p className="mt-6 text-lg leading-relaxed text-white/70">
             Lowveld Events runs the event. Third Eye Africa brings the HR and strategy depth, so every programme is
             built around what HR leaders actually need.

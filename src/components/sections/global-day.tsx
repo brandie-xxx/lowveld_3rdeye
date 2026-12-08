@@ -2,13 +2,6 @@ import Image from "next/image";
 import { Arrow } from "@/components/arrow";
 import { Reveal } from "@/components/reveal";
 
-// Facts as published on internationalhrday.org.
-const stats = [
-  { value: "20 May", label: "Every year, worldwide" },
-  { value: "2019", label: "First celebrated, in seven pilot countries" },
-  { value: "80+", label: "Countries taking part by 2024" },
-];
-
 const ways = [
   {
     title: "Host an HR Day Moment",
@@ -69,28 +62,15 @@ export function GlobalDay() {
           </figure>
         </Reveal>
 
-        <div className="grid content-start gap-3">
-          <Reveal as="figure" delay={0.04} className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem]">
-            <Image
-              src="/images/global-day.jpg"
-              alt="HR and people professionals working together"
-              fill
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
-            />
-          </Reveal>
-          <Reveal as="dl" delay={0.08} className="grid content-start gap-3 sm:grid-cols-3">
-            {stats.map((s) => (
-              <div
-                key={s.value}
-                className="flex flex-col justify-between gap-4 rounded-[1.5rem] bg-ember-soft p-5 sm:p-6 dark:bg-white/[0.04]"
-              >
-                <dd className="order-first text-4xl font-semibold tracking-[-0.04em] sm:text-[2.75rem]">{s.value}</dd>
-                <dt className="text-sm leading-snug text-muted-foreground">{s.label}</dt>
-              </div>
-            ))}
-          </Reveal>
-        </div>
+        <Reveal as="figure" delay={0.04} className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] lg:aspect-auto">
+          <Image
+            src="/images/global-day.jpg"
+            alt="HR and people professionals working together"
+            fill
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            className="object-cover"
+          />
+        </Reveal>
       </div>
 
       <Reveal as="ul" delay={0.1} className="mt-16 grid gap-3 md:grid-cols-3">
