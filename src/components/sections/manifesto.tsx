@@ -3,7 +3,7 @@ import { Reveal } from "@/components/reveal";
 
 export function Manifesto() {
   return (
-    <Reveal as="section" id="manifesto" className="mx-auto max-w-5xl px-5 py-24 sm:px-8 sm:py-32">
+    <Reveal as="section" id="manifesto" className="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
       <h2 className="eyebrow">Who We Are</h2>
       <p className="mt-8 font-hero text-[clamp(1.8rem,3.6vw,3rem)] leading-[1.2] font-semibold tracking-[-0.015em]">
         We only do HR events. Conferences, awards, masterclasses, forums and engagement days,{" "}

@@ -47,7 +47,7 @@ const tiers = [
 
 export function Sponsors() {
   return (
-    <section id="sponsors" className="shell py-24 sm:py-32">
+    <section id="sponsors" className="shell pt-4 pb-24 sm:pt-8 sm:pb-32">
       <SectionHeading
         eyebrow="Partner with HR Day 2027"
         title="Sponsor HR Day 2027"
