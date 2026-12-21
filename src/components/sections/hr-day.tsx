@@ -52,7 +52,7 @@ export function HrDay() {
 
           <div className="mt-12 grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
             <Reveal>
-              <h2 id="hr-day-title" className="text-[clamp(2.2rem,4.4vw,4rem)] leading-[1.06] tracking-[-0.02em]">
+              <h2 id="hr-day-title" className="text-[clamp(2.6rem,5.6vw,5.25rem)] leading-[1.02] tracking-[-0.02em]">
                 International HR Day <span className="text-ember">Zimbabwe {hrDay.edition}</span>
               </h2>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/75">
@@ -91,27 +91,27 @@ export function HrDay() {
             </Reveal>
           </div>
 
-          {/* Countdown */}
+          {/* Countdown, with the key details beside it */}
           <Reveal
             delay={0.1}
-            role="timer"
-            aria-live="off"
-            aria-label={c ? `${c.days} days until ${hrDay.name}` : `Countdown to ${hrDay.dateLabel}`}
-            className="mt-16 grid grid-cols-4 gap-4"
+            className="mt-16 flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-12"
           >
-            {units.map((u) => (
-              <p key={u.label} className="font-sans text-4xl font-semibold tracking-[-0.02em] tabular-nums sm:text-7xl">
-                {u.value === undefined ? "--" : String(u.value).padStart(2, "0")}
-                <span className="mt-3 block font-sans text-[0.6rem] font-normal tracking-[0.25em] text-white/55 uppercase sm:text-xs">
-                  {u.label}
-                </span>
-              </p>
-            ))}
-          </Reveal>
-
-          {/* Details + actions */}
-          <Reveal delay={0.15} className="mt-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
-            <dl className="grid gap-x-10 gap-y-3 text-sm sm:grid-cols-3">
+            <div
+              role="timer"
+              aria-live="off"
+              aria-label={c ? `${c.days} days until ${hrDay.name}` : `Countdown to ${hrDay.dateLabel}`}
+              className="flex gap-5 sm:gap-8"
+            >
+              {units.map((u) => (
+                <p key={u.label} className="font-sans text-4xl font-semibold tracking-[-0.02em] tabular-nums sm:text-7xl">
+                  {u.value === undefined ? "--" : String(u.value).padStart(2, "0")}
+                  <span className="mt-3 block font-sans text-[0.6rem] font-normal tracking-[0.16em] text-white/55 uppercase sm:text-xs sm:tracking-[0.25em]">
+                    {u.label}
+                  </span>
+                </p>
+              ))}
+            </div>
+            <dl className="grid gap-x-8 gap-y-3 border-white/15 text-sm sm:grid-cols-3 lg:grid-cols-1 lg:border-l lg:pl-12">
               {[
                 ["Venue", hrDay.venue],
                 ["For", "HR leaders, practitioners & partners"],
@@ -123,14 +123,16 @@ export function HrDay() {
                 </div>
               ))}
             </dl>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <a href="#tickets" className="btn-ember">
-                Get tickets <Arrow />
-              </a>
-              <a href="#sponsors" className="btn-outline-dark">
-                Become a sponsor <Arrow />
-              </a>
-            </div>
+          </Reveal>
+
+          {/* Actions */}
+          <Reveal delay={0.15} className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <a href="#tickets" className="btn-ember">
+              Get tickets <Arrow />
+            </a>
+            <a href="#sponsors" className="btn-outline-dark">
+              Become a sponsor <Arrow />
+            </a>
           </Reveal>
 
           <Reveal
@@ -157,7 +159,7 @@ export function HrDay() {
         <section id="tickets" aria-labelledby="tickets-title" className="scroll-mt-28 border-t border-white/12 pt-14">
           <Reveal as="header" className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
             <p className="eyebrow eyebrow-ember sm:col-span-2">Tickets</p>
-            <h3 id="tickets-title" className="font-hero text-3xl tracking-[-0.015em] sm:text-5xl">
+            <h3 id="tickets-title" className="font-hero text-[2.5rem] leading-[1.02] tracking-[-0.02em] sm:text-6xl">
               Choose Your Ticket
             </h3>
             <p className="max-w-sm text-sm leading-relaxed text-white/60 sm:text-right">
@@ -221,7 +223,7 @@ export function HrDay() {
           className="mt-20 flex scroll-mt-28 flex-col justify-between gap-4 border-t border-white/12 pt-14 sm:flex-row sm:items-end"
         >
           <div>
-            <h3 className="font-hero text-3xl tracking-[-0.015em] sm:text-4xl">What to Expect</h3>
+            <h3 className="font-hero text-4xl leading-[1.02] tracking-[-0.02em] sm:text-5xl">What to Expect</h3>
             <p className="mt-2 text-sm text-white/60">Full programme and speakers announced soon.</p>
           </div>
           <a href="#contact" data-intent="attend" className={cn(linkCls, "text-sm text-white/85")}>

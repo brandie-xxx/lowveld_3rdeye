@@ -1,21 +1,19 @@
 import { LowveldLogo, ThirdEyeLogo } from "@/components/logo";
 import { Reveal } from "@/components/reveal";
 
+/** The two partner marks, side by side, between the Global Day and Services. */
 export function Manifesto() {
   return (
-    <Reveal as="section" id="manifesto" className="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
-      <h2 className="eyebrow">Who We Are</h2>
-      <p className="mt-8 font-hero text-[clamp(1.8rem,3.6vw,3rem)] leading-[1.2] font-semibold tracking-[-0.015em]">
-        We only do HR events. Conferences, awards, masterclasses, forums and engagement days,{" "}
-        <span className="accent-leaf">planned and run by one team</span> from the first brief to the last session.
-      </p>
-      <div className="mt-12 flex flex-col gap-5 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
-        <p className="flex items-center gap-5">
-          <LowveldLogo variant="horizontal" className="h-9 w-auto" />
-          <span aria-hidden className="h-8 w-px bg-border" />
-          <ThirdEyeLogo className="h-auto w-28" />
-        </p>
-        <p className="text-sm text-muted-foreground">Lowveld Events, with Third Eye Africa Consulting Group</p>
+    <Reveal
+      as="section"
+      id="manifesto"
+      aria-label="Lowveld Events in partnership with Third Eye Africa"
+      className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14"
+    >
+      <div className="flex items-center justify-center gap-6 border-y border-border py-10 sm:gap-10">
+        <LowveldLogo variant="horizontal" className="h-10 w-auto sm:h-12" />
+        <span aria-hidden className="h-10 w-px bg-border sm:h-12" />
+        <ThirdEyeLogo className="h-auto w-32 sm:w-40" />
       </div>
     </Reveal>
   );
