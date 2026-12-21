@@ -52,10 +52,10 @@ export function HrDay() {
 
           <div className="mt-12 grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
             <Reveal>
-              <h2 id="hr-day-title" className="text-[clamp(2.2rem,4.4vw,4rem)] leading-[1.06] tracking-[-0.02em]">
+              <h2 id="hr-day-title" className="text-[clamp(2rem,4vw,3.6rem)] leading-[1.06] tracking-[-0.02em]">
                 International HR Day <span className="text-ember">Zimbabwe {hrDay.edition}</span>
               </h2>
-              <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/75">
+              <p className="mt-7 max-w-xl text-base leading-relaxed text-white/75">
                 A day for the people who look after people. HR leaders, practitioners and partners from across the
                 country, together on 20 May, International HR Day.
               </p>
@@ -103,7 +103,7 @@ export function HrDay() {
               className="flex gap-5 sm:gap-8"
             >
               {units.map((u) => (
-                <p key={u.label} className="font-sans text-4xl font-semibold tracking-[-0.02em] tabular-nums sm:text-7xl">
+                <p key={u.label} className="font-sans text-[2.25rem] font-semibold tracking-[-0.02em] tabular-nums sm:text-[4.5rem]">
                   {u.value === undefined ? "--" : String(u.value).padStart(2, "0")}
                   <span className="mt-3 block font-sans text-[0.6rem] font-normal tracking-[0.16em] text-white/55 uppercase sm:text-xs sm:tracking-[0.25em]">
                     {u.label}

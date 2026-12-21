@@ -46,12 +46,12 @@ export function Hero() {
 
         <motion.h1
           {...fade(0.2)}
-          className="mt-7 max-w-6xl font-hero text-[clamp(2.2rem,4.8vw,4.4rem)] leading-[1.06] font-semibold tracking-[-0.02em]"
+          className="mt-7 max-w-6xl font-hero text-[clamp(2rem,4.3vw,3.9rem)] leading-[1.06] font-semibold tracking-[-0.02em]"
         >
           HR Events for the People
         </motion.h1>
 
-        <motion.p {...fade(0.35)} className="mt-7 max-w-xl text-lg leading-relaxed text-white/75">
+        <motion.p {...fade(0.35)} className="mt-7 max-w-xl text-base leading-relaxed text-white/75">
           Conferences, awards, masterclasses and engagement days for the people profession, planned and run end to end.
         </motion.p>
 

@@ -39,7 +39,7 @@ export function GlobalDay() {
           <h2 id="global-day-title" className="mt-4 text-4xl leading-[1.05] tracking-tight sm:text-5xl">
             One Day a Year for the <span className="accent-ember">People Profession</span>
           </h2>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
             International HR Day recognises the work HR and people professionals do for organisations and the people in
             them. Started by the European Association for People Management, it is now marked by HR communities around
             the world. International HR Day Zimbabwe brings it home.

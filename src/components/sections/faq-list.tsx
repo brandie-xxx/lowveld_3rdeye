@@ -101,7 +101,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
               exit={{ opacity: 0, transition: { duration: 0.15 } }}
               className="border-border py-2"
             >
-                <AccordionTrigger className="py-6 font-heading text-xl font-semibold hover:no-underline sm:text-[1.75rem] sm:leading-tight">
+                <AccordionTrigger className="py-6 font-heading text-xl font-semibold hover:no-underline sm:text-[1.5rem] sm:leading-tight">
                   <span>
                     {f.cat === "HR Day" ? (
                       <span className="mr-3 inline-block translate-y-[-0.2em] rounded-full bg-ember/12 px-2 py-0.5 align-middle font-sans text-[0.6rem] font-semibold tracking-wider text-[oklch(0.5_0.18_38)] uppercase dark:text-ember">

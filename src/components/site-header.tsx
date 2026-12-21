@@ -132,7 +132,7 @@ export function SiteHeader() {
                         <span className="w-6 text-xs text-muted-foreground tabular-nums group-aria-[current]:text-current">
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <span className="font-hero text-[clamp(1.75rem,4.2vw,3.5rem)] leading-none font-semibold tracking-[-0.015em]">
+                        <span className="font-hero text-[clamp(1.6rem,3.8vw,3.1rem)] leading-none font-semibold tracking-[-0.015em]">
                           {item.label}
                         </span>
                         <Arrow className="ml-auto size-5 -translate-x-2 opacity-0 transition-[translate,opacity] duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
@@ -163,7 +163,7 @@ export function SiteHeader() {
                       ] as const
                     ).map(([u, v]) => (
                       <span key={u}>
-                        <span className="block text-4xl font-semibold tracking-[-0.03em] tabular-nums">
+                        <span className="block text-[2.25rem] font-semibold tracking-[-0.03em] tabular-nums">
                           {v === undefined ? "--" : String(v).padStart(2, "0")}
                         </span>
                         <span className="mt-1 block text-[0.65rem] tracking-[0.2em] text-white/55 uppercase">{u}</span>

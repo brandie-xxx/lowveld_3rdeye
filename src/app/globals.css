@@ -12,6 +12,19 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  /* Type scale, one step tighter than Tailwind's defaults (the countdown and big dates use fixed sizes). */
+  --text-xs: 0.7rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.1875rem;
+  --text-2xl: 1.375rem;
+  --text-3xl: 1.625rem;
+  --text-4xl: 2rem;
+  --text-5xl: 2.625rem;
+  --text-6xl: 3.25rem;
+  --text-7xl: 4rem;
+  --text-8xl: 5.25rem;
   --font-sans: var(--font-geist);
   /* Two families only: Domine for every heading (hero included), Geist for text, UI and all numbers. */
   --font-mono: var(--font-geist);
@@ -154,7 +167,7 @@
     text-rendering: optimizeLegibility;
   }
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background text-base text-foreground antialiased;
     -webkit-tap-highlight-color: transparent;
   }
   a,
@@ -207,7 +220,7 @@
 
   /* Section label: small, tracked, solid. */
   .eyebrow {
-    @apply inline-flex items-center font-sans text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-forest dark:text-leaf;
+    @apply inline-flex items-center font-sans text-lg font-semibold uppercase tracking-[0.18em] text-forest dark:text-leaf;
   }
   .eyebrow-ember {
     @apply text-ember dark:text-ember;
