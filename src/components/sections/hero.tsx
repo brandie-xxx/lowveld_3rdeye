@@ -30,7 +30,7 @@ export function Hero() {
 
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pt-24 sm:px-10"
+        className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pt-24 pb-32 sm:px-10 sm:pb-36"
       >
         <motion.a
           href="#hr-day"
@@ -63,12 +63,20 @@ export function Hero() {
             Plan an HR event <Arrow />
           </a>
         </motion.div>
+
+        <motion.div
+          {...fade(0.65)}
+          className="mt-12 flex w-fit items-center gap-5 border-t border-white/20 pt-5 sm:mt-14 sm:gap-6"
+        >
+          <span className="font-sans text-[0.65rem] leading-relaxed tracking-[0.28em] text-white/60 uppercase">
+            In partnership
+            <br />
+            with
+          </span>
+          <ThirdEyeLogo tone="light" className="h-auto w-40 sm:w-48" />
+        </motion.div>
       </motion.div>
 
-      <p className="mr-5 mb-32 font-sans flex items-center gap-4 self-end border-t border-white/20 pt-4 text-[0.65rem] tracking-[0.28em] text-white/60 uppercase sm:mr-10 sm:mb-36 xl:mr-[calc((100%-80rem)/2+2.5rem)]">
-        In partnership with
-        <ThirdEyeLogo tone="light" className="h-auto w-28 sm:w-32" />
-      </p>
     </section>
   );
 }
