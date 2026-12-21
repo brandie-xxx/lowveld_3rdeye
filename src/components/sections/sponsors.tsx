@@ -49,7 +49,7 @@ export function Sponsors() {
   return (
     <section id="sponsors" className="shell pt-4 pb-24 sm:pt-8 sm:pb-32">
       <SectionHeading
-        eyebrow="Partner with HR Day 2027"
+        eyebrow="Partner with us"
         title="Sponsor HR Day 2027"
         description="Put your organisation in front of the leaders who shape how Zimbabwe hires, develops and looks after its people."
       />
@@ -65,15 +65,17 @@ export function Sponsors() {
               t.featured && "border-ember hover:border-ember",
             )}
           >
-            <span
-              className={cn(
-                "absolute top-9 right-8 rounded-full border px-3 py-0.5 text-[0.65rem] font-semibold tracking-wider uppercase",
-                t.featured ? "border-ember text-ember-deep dark:text-ember" : "border-border text-muted-foreground",
-              )}
-            >
-              {t.note}
-            </span>
-            <h3 className="text-3xl tracking-tight">{t.name}</h3>
+            <div className="flex items-baseline justify-between gap-4">
+              <h3 className="text-3xl tracking-tight">{t.name}</h3>
+              <span
+                className={cn(
+                  "shrink-0 rounded-full border px-3 py-0.5 text-[0.65rem] font-semibold tracking-wider uppercase",
+                  t.featured ? "border-ember text-ember-deep dark:text-ember" : "border-border text-muted-foreground",
+                )}
+              >
+                {t.note}
+              </span>
+            </div>
             <p className="mt-6 text-sm text-muted-foreground">
               {t.price ? (
                 <>

@@ -35,7 +35,7 @@ export function Partnership() {
 
         <Reveal as="dl" delay={0.1} className="list-rows-dark self-end">
           {pillars.map((p) => (
-            <div key={p.lead} className="grid gap-1 py-5 sm:grid-cols-[12rem_1fr] sm:gap-6">
+            <div key={p.lead} className="grid gap-1 py-5 sm:grid-cols-[12rem_1fr] sm:items-baseline sm:gap-6">
               <dt className="font-heading text-2xl font-semibold tracking-[-0.03em]">{p.lead}</dt>
               <dd className="leading-relaxed text-white/65">{p.text}</dd>
             </div>

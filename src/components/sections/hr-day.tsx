@@ -177,13 +177,15 @@ export function HrDay() {
                   t.featured ? "border-ember bg-white/[0.04]" : "border-white/15",
                 )}
               >
-                {t.featured ? (
-                  <span className="mb-5 self-start rounded-full border border-ember px-3 py-1 text-[0.65rem] font-semibold tracking-wider text-ember uppercase sm:absolute sm:top-10 sm:right-10 sm:mb-0">
-                    For exhibitors
-                  </span>
-                ) : null}
-                <h4 className="font-heading text-3xl">{t.name}</h4>
-                <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/65 sm:min-h-[2.75rem]">{t.summary}</p>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+                  <h4 className="font-heading text-3xl">{t.name}</h4>
+                  {t.featured ? (
+                    <span className="shrink-0 rounded-full border border-ember px-3 py-1 text-[0.65rem] font-semibold tracking-wider text-ember uppercase">
+                      For exhibitors
+                    </span>
+                  ) : null}
+                </div>
+                <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/65 sm:min-h-[3.25rem]">{t.summary}</p>
                 <p className="mt-8 text-sm text-white/60">
                   <span
                     className={cn(

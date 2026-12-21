@@ -22,7 +22,7 @@ export async function SiteFooter() {
 
         <div className="mb-8 grid gap-14 border-b border-white/10 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
           <div className="max-w-xs leading-relaxed">
-            <LowveldLogo variant="stacked" tone="light" className="mb-6 block h-auto w-44" />
+            <LowveldLogo variant="stacked" tone="light" className="mb-6 block h-auto w-32" />
             <p>{site.tagline}</p>
             <p className="mt-12 border-t font-sans border-white/10 pt-6 text-[0.65rem] md:mt-32 tracking-[0.28em] text-white/50 uppercase">
               In partnership with
@@ -60,8 +60,8 @@ export async function SiteFooter() {
         </div>
       </div>
 
-      <div className="shell-inset flex flex-col items-start justify-between gap-3 pb-8 font-sans text-sm sm:flex-row sm:items-center">
-        <p>
+      <div className="shell-inset grid items-baseline justify-items-center gap-2 pb-8 font-sans text-sm sm:grid-cols-[1fr_auto_1fr]">
+        <p className="sm:justify-self-start">
           © {year} {site.name}. All rights reserved.
         </p>
         <a
@@ -69,7 +69,7 @@ export async function SiteFooter() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Site by exxstatix"
-          className="text-xs font-black lowercase text-white/55 transition-colors hover:text-ember"
+          className="text-sm font-thin tracking-normal lowercase text-white/75 transition-colors hover:text-ember"
         >
           *exxstatix
         </a>

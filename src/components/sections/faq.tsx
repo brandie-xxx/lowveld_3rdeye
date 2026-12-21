@@ -40,11 +40,6 @@ const faqs: Faq[] = [
     a: "Yes. We'll start with a clear conversation about budget and priorities, then recommend where to invest for the most impact.",
   },
   {
-    cat: "Planning",
-    q: "Do you travel outside the Lowveld?",
-    a: "The Lowveld is home, but we're happy to discuss events further afield. Tell us about your location when you enquire.",
-  },
-  {
     cat: "Partnership",
     q: "What does the partnership with Third Eye Africa mean for me?",
     a: "HR and strategic expertise alongside our production team, so programmes are built around what HR leaders actually need.",
