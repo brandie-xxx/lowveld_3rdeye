@@ -132,7 +132,7 @@ export function SiteHeader() {
                         <span className="w-6 text-xs text-muted-foreground tabular-nums group-aria-[current]:text-current">
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <span className="font-hero text-[clamp(1.6rem,3.8vw,3.1rem)] leading-none font-semibold tracking-[-0.015em]">
+                        <span className="font-hero text-[clamp(1.5rem,3.4vw,2.75rem)] leading-none font-semibold tracking-[-0.015em]">
                           {item.label}
                         </span>
                         <Arrow className="ml-auto size-5 -translate-x-2 opacity-0 transition-[translate,opacity] duration-300 group-hover:translate-x-0 group-hover:opacity-100" />

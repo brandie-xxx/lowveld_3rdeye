@@ -41,7 +41,7 @@ export function HrDay() {
           aria-hidden
           className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,oklch(0.18_0.025_45/0.9)_0%,oklch(0.18_0.025_45/0.72)_55%,oklch(0.18_0.025_45/0.62)_100%),linear-gradient(180deg,oklch(0.18_0.025_45/0.3)_0%,transparent_30%,transparent_70%,oklch(0.18_0.025_45)_100%)]"
         />
-        <div className="shell pt-20 pb-16 sm:px-12 sm:pt-24">
+        <div className="shell-inset pt-20 pb-16 sm:pt-24">
           {/* Co-host lockup */}
           <Reveal
             as="p"
@@ -52,7 +52,7 @@ export function HrDay() {
 
           <div className="mt-12 grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
             <Reveal>
-              <h2 id="hr-day-title" className="text-[clamp(2rem,4vw,3.6rem)] leading-[1.06] tracking-[-0.02em]">
+              <h2 id="hr-day-title" className="text-[clamp(1.875rem,3.6vw,3.25rem)] leading-[1.06] tracking-[-0.02em]">
                 International HR Day <span className="text-ember">Zimbabwe {hrDay.edition}</span>
               </h2>
               <p className="mt-7 max-w-xl text-base leading-relaxed text-white/75">
@@ -154,7 +154,7 @@ export function HrDay() {
         </div>
       </div>
 
-      <div className="shell sm:px-12">
+      <div className="shell-inset">
         {/* Tickets */}
         <section id="tickets" aria-labelledby="tickets-title" className="scroll-mt-28 border-t border-white/12 pt-14">
           <Reveal as="header" className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">

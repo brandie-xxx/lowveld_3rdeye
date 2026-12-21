@@ -30,7 +30,7 @@ export function Hero() {
 
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pt-24 pb-32 sm:px-10 sm:pb-36"
+        className="shell-inset flex flex-1 flex-col justify-center pt-24 pb-32 sm:pb-36"
       >
         <motion.a
           href="#hr-day"
@@ -46,7 +46,7 @@ export function Hero() {
 
         <motion.h1
           {...fade(0.2)}
-          className="mt-7 max-w-6xl font-hero text-[clamp(2rem,4.3vw,3.9rem)] leading-[1.06] font-semibold tracking-[-0.02em]"
+          className="mt-7 max-w-6xl font-hero text-[clamp(1.875rem,4vw,3.5rem)] leading-[1.06] font-semibold tracking-[-0.02em]"
         >
           HR Events for the People
         </motion.h1>

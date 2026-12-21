@@ -23,7 +23,7 @@ export function Partnership() {
         aria-hidden
         className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,oklch(0.16_0.03_160/0.92)_0%,oklch(0.16_0.03_160/0.78)_50%,oklch(0.16_0.03_160/0.6)_100%)]"
       />
-      <div className="shell grid gap-12 sm:px-14 lg:grid-cols-2 lg:gap-20">
+      <div className="shell-inset grid gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal>
           <p className="eyebrow text-leaf dark:text-leaf">The Partnership</p>
           <h2 className="mt-4 text-4xl leading-[1.05] tracking-tight sm:text-5xl">One Team</h2>

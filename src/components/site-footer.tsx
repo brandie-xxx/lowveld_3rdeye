@@ -1,5 +1,4 @@
 import { Arrow } from "@/components/arrow";
-import { ArrowUpIcon } from "lucide-react";
 import { LowveldLogo, ThirdEyeLogo } from "@/components/logo";
 import { formatUsd, hrDay, nav, site, tickets } from "@/lib/site";
 
@@ -12,7 +11,7 @@ export async function SiteFooter() {
   const year = await getYear();
   return (
     <footer className="m-2 overflow-hidden rounded-[2.25rem] bg-forest-ink text-white/70 sm:m-3">
-      <div className="shell sm:px-10">
+      <div className="shell-inset">
         {/* Closing call to action */}
         <div className="flex flex-col justify-between gap-10 border-b border-white/10 pt-20 pb-16 sm:pt-28 lg:flex-row lg:items-end">
           <h2 className="max-w-3xl text-5xl leading-[1] text-white sm:text-7xl">Ready When You Are</h2>
@@ -61,23 +60,16 @@ export async function SiteFooter() {
         </div>
       </div>
 
-      <div className="shell grid grid-cols-1 items-center justify-items-center gap-5 pb-8 font-sans text-sm sm:grid-cols-[1fr_auto_1fr] sm:px-10">
-        <p className="text-center sm:justify-self-start sm:text-left">
+      <div className="shell-inset flex flex-col items-start justify-between gap-3 pb-8 font-sans text-sm sm:flex-row sm:items-center">
+        <p>
           © {year} {site.name}. All rights reserved.
         </p>
-        <a
-          href="#top"
-          aria-label="Back to top"
-          className="order-first grid size-11 place-items-center rounded-full border border-white/20 text-white transition-colors hover:border-white/60 hover:bg-white/10 sm:order-none"
-        >
-          <ArrowUpIcon className="size-4" strokeWidth={1.75} />
-        </a>
         <a
           href="https://x.com/exxstatix"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Site by exxstatix"
-          className="text-xs font-black lowercase text-white/55 transition-colors hover:text-ember sm:justify-self-end"
+          className="text-xs font-black lowercase text-white/55 transition-colors hover:text-ember"
         >
           *exxstatix
         </a>

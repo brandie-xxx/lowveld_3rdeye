@@ -8,7 +8,7 @@ export function Manifesto() {
       as="section"
       id="manifesto"
       aria-label="Lowveld Events in partnership with Third Eye Africa"
-      className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14"
+      className="shell py-10 sm:py-14"
     >
       <div className="flex items-center justify-center gap-6 border-y border-border py-10 sm:gap-10">
         <LowveldLogo variant="horizontal" className="h-10 w-auto sm:h-12" />

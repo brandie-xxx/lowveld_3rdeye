@@ -101,7 +101,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
               exit={{ opacity: 0, transition: { duration: 0.15 } }}
               className="border-border py-2"
             >
-                <AccordionTrigger className="gap-4 py-6 font-heading text-xl font-semibold hover:no-underline sm:text-[1.5rem] sm:leading-tight">
+                <AccordionTrigger className="gap-4 py-6 font-heading text-xl font-semibold hover:no-underline sm:text-[1.375rem] sm:leading-tight">
                   <span className="flex-1">
                     <Highlight text={f.q} query={query} />
                   </span>

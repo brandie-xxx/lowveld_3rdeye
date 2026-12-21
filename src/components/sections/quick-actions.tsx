@@ -48,7 +48,7 @@ export function QuickActions() {
             <div key={label} className="rounded-2xl bg-muted/60 p-4 dark:bg-white/[0.04]">
               <Icon className="size-[1.1rem] text-ember-deep dark:text-ember" strokeWidth={1.75} aria-hidden />
               <dt className="mt-3 text-[0.65rem] tracking-[0.2em] text-muted-foreground uppercase">{label}</dt>
-              <dd className="mt-1 text-sm font-semibold sm:text-[0.875rem]">{value}</dd>
+              <dd className="mt-1 text-sm font-semibold sm:text-[0.8125rem]">{value}</dd>
             </div>
           ))}
         </dl>
