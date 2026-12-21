@@ -73,7 +73,7 @@ export function Sponsors() {
             >
               {t.note}
             </span>
-            <h3 className="text-2xl tracking-tight">{t.name}</h3>
+            <h3 className="text-3xl tracking-tight">{t.name}</h3>
             <p className="mt-6 text-sm text-muted-foreground">
               {t.price ? (
                 <>

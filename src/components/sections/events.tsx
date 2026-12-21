@@ -44,7 +44,7 @@ export function Events() {
 
         <div className="flex flex-col p-7 sm:p-10">
           <p className="eyebrow text-ember-deep dark:text-ember">Co-hosted with Third Eye Africa</p>
-          <h3 className="mt-3 text-3xl leading-[1.05] tracking-tight sm:text-4xl">
+          <h3 className="mt-3 text-4xl leading-[1.02] tracking-tight sm:text-5xl">
             {hrDay.name} {hrDay.edition}
           </h3>
           <p className="mt-4 leading-relaxed text-muted-foreground">

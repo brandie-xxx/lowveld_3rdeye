@@ -57,7 +57,7 @@ export function Faq() {
       <div className="lg:sticky lg:top-32 lg:self-start">
         <SectionHeading eyebrow="FAQ" title="Questions, Answered" description="The short version, before we talk." />
         <Reveal delay={0.1} className="mt-10 border-t border-border pt-6">
-          <h3 className="font-heading text-2xl">Still Curious?</h3>
+          <h3 className="font-heading text-3xl">Still Curious?</h3>
           <p className="mt-2 text-muted-foreground">Ask us anything we haven&apos;t covered here.</p>
           <a href="#contact" data-intent="event" className="btn-outline mt-6">
             Ask us directly <Arrow />

@@ -20,7 +20,7 @@ export function QuickActions() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="eyebrow text-ember-deep dark:text-ember">Quick Actions</p>
-            <h2 className="mt-2 text-2xl tracking-tight sm:text-3xl">Reserve a Seat, Exhibit or Save the Date</h2>
+            <h2 className="mt-2 text-xl tracking-tight sm:text-2xl">Reserve a Seat, Exhibit or Save the Date</h2>
           </div>
           <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap lg:justify-end">
             <a href="#tickets" className="btn-ember col-span-2 sm:col-span-1">

@@ -36,7 +36,7 @@ export function GlobalDay() {
       <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         <Reveal as="header">
           <p className="eyebrow">The Global Day</p>
-          <h2 id="global-day-title" className="mt-4 text-[2.75rem] leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-7xl">
+          <h2 id="global-day-title" className="mt-4 text-4xl leading-[1.05] tracking-tight sm:text-5xl">
             One Day a Year for the <span className="accent-ember">People Profession</span>
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
@@ -85,7 +85,7 @@ export function GlobalDay() {
                 data-intent-option={w.option}
                 className="matte group flex h-full flex-col rounded-[1.5rem] p-7"
               >
-                <h3 className="text-xl tracking-tight">{w.title}</h3>
+                <h3 className="text-2xl tracking-tight">{w.title}</h3>
                 <p className="mt-3 mb-8 text-sm leading-relaxed text-muted-foreground">{w.text}</p>
                 <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-ember-deep dark:text-ember">
                   {w.cta}

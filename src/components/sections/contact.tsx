@@ -294,14 +294,14 @@ export function Contact() {
     <section id="contact" className="shell grid gap-14 py-24 sm:py-32 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
       <Reveal className="lg:sticky lg:top-32 lg:self-start">
         <p className="eyebrow">Get in touch</p>
-        <h2 className="mt-4 text-[2.75rem] leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-7xl">Let’s Talk</h2>
+        <h2 className="mt-4 text-4xl leading-[1.05] sm:text-6xl">Let’s Talk</h2>
         <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
           Tickets, sponsorship, a speaking slot or your own HR event. Pick one and we&apos;ll only ask what we need.
         </p>
         <ul className="list-rows mt-12">
           {promises.map(({ title, text }) => (
             <li key={title} className="py-4 text-muted-foreground">
-              <strong className="block font-medium text-foreground">{title}</strong>
+              <strong className="mb-1 block text-xl font-semibold tracking-[-0.03em] text-foreground">{title}</strong>
               {text}
             </li>
           ))}
@@ -328,7 +328,7 @@ export function Contact() {
               >
                 <CheckIcon className="size-7" strokeWidth={1.5} />
               </motion.span>
-              <h3 className="mt-6 text-3xl sm:text-4xl">Almost There</h3>
+              <h3 className="mt-6 text-4xl sm:text-5xl">Almost There</h3>
               <p className="mx-auto mt-3 max-w-sm leading-relaxed text-muted-foreground">
                 Your email app should now be open with everything filled in. Press send and we&apos;ll take it from
                 there.

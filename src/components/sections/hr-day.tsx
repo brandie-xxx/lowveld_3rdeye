@@ -52,7 +52,7 @@ export function HrDay() {
 
           <div className="mt-12 grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
             <Reveal>
-              <h2 id="hr-day-title" className="text-[clamp(2.6rem,5.6vw,5.25rem)] leading-[1.02] tracking-[-0.02em]">
+              <h2 id="hr-day-title" className="text-[clamp(2.2rem,4.4vw,4rem)] leading-[1.06] tracking-[-0.02em]">
                 International HR Day <span className="text-ember">Zimbabwe {hrDay.edition}</span>
               </h2>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/75">
@@ -159,7 +159,7 @@ export function HrDay() {
         <section id="tickets" aria-labelledby="tickets-title" className="scroll-mt-28 border-t border-white/12 pt-14">
           <Reveal as="header" className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
             <p className="eyebrow eyebrow-ember sm:col-span-2">Tickets</p>
-            <h3 id="tickets-title" className="font-hero text-[2.5rem] leading-[1.02] tracking-[-0.02em] sm:text-6xl">
+            <h3 id="tickets-title" className="font-hero text-3xl tracking-[-0.015em] sm:text-5xl">
               Choose Your Ticket
             </h3>
             <p className="max-w-sm text-sm leading-relaxed text-white/60 sm:text-right">
@@ -182,7 +182,7 @@ export function HrDay() {
                     For exhibitors
                   </span>
                 ) : null}
-                <h4 className="font-heading text-2xl">{t.name}</h4>
+                <h4 className="font-heading text-3xl">{t.name}</h4>
                 <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/65 sm:min-h-[2.75rem]">{t.summary}</p>
                 <p className="mt-8 text-sm text-white/60">
                   <span
@@ -223,7 +223,7 @@ export function HrDay() {
           className="mt-20 flex scroll-mt-28 flex-col justify-between gap-4 border-t border-white/12 pt-14 sm:flex-row sm:items-end"
         >
           <div>
-            <h3 className="font-hero text-4xl leading-[1.02] tracking-[-0.02em] sm:text-5xl">What to Expect</h3>
+            <h3 className="font-hero text-3xl tracking-[-0.015em] sm:text-4xl">What to Expect</h3>
             <p className="mt-2 text-sm text-white/60">Full programme and speakers announced soon.</p>
           </div>
           <a href="#contact" data-intent="attend" className={cn(linkCls, "text-sm text-white/85")}>
@@ -233,7 +233,7 @@ export function HrDay() {
         <Reveal as="ol" className="list-rows-dark numbered numbered-dark mt-10">
           {formats.map((f) => (
             <li key={f.title} className="grid gap-1 py-6 sm:grid-cols-[4rem_14rem_1fr] sm:items-baseline sm:gap-6">
-              <h4 className="font-heading text-2xl">{f.title}</h4>
+              <h4 className="font-heading text-3xl">{f.title}</h4>
               <p className="leading-relaxed text-white/65">{f.text}</p>
             </li>
           ))}

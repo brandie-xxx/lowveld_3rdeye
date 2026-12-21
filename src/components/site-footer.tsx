@@ -15,7 +15,7 @@ export async function SiteFooter() {
       <div className="shell sm:px-10">
         {/* Closing call to action */}
         <div className="flex flex-col justify-between gap-10 border-b border-white/10 pt-20 pb-16 sm:pt-28 lg:flex-row lg:items-end">
-          <h2 className="max-w-3xl text-5xl leading-[1] text-white sm:text-7xl lg:text-8xl">Ready When You Are</h2>
+          <h2 className="max-w-3xl text-5xl leading-[1] text-white sm:text-7xl">Ready When You Are</h2>
           <a href="#contact" data-intent="event" className="btn-light w-fit">
             Start planning <Arrow />
           </a>
