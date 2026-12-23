@@ -26,11 +26,10 @@
   --text-7xl: 3.625rem;
   --text-8xl: 4.75rem;
   --font-sans: var(--font-geist);
-  /* Two families only: Domine for every heading (hero included), Geist for text, UI and all numbers. */
+  /* Two families only: Mona Sans for display titles, Geist for card headings, text, UI and all numbers. */
   --font-mono: var(--font-geist);
   --font-heading: var(--font-geist);
-  --font-serif: var(--font-domine);
-  --font-hero: var(--font-domine);
+  --font-hero: var(--font-mona);
 
   --color-forest: oklch(0.36 0.07 158);
   --color-forest-deep: oklch(0.22 0.045 160);
@@ -178,10 +177,15 @@
   label {
     touch-action: manipulation;
   }
-  /* Domine for page and section titles (h1, h2); Geist for h3-h4, body copy, labels, controls and numbers. */
+  /* Mona Sans for page and section titles (h1, h2), set wide and heavy; Geist for h3-h4, body copy, labels, controls and numbers. */
   h1,
   h2 {
-    @apply font-hero font-semibold tracking-[-0.015em] text-balance;
+    @apply font-hero font-bold tracking-[-0.025em] text-balance;
+    font-stretch: 112.5%;
+  }
+  /* Explicit display uses (hero, menu, quotes) get the same wide cut. */
+  .font-hero {
+    font-stretch: 112.5%;
   }
   h3,
   h4 {

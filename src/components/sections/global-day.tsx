@@ -45,7 +45,7 @@ export function GlobalDay() {
             the world. International HR Day Zimbabwe brings it home.
           </p>
           <figure className="mt-10 border-l-2 border-ember pl-6">
-            <blockquote className="font-hero text-3xl leading-tight font-semibold tracking-[-0.02em] sm:text-4xl">
+            <blockquote className="font-hero text-3xl leading-tight font-bold tracking-[-0.025em] sm:text-4xl">
               Lead change. Keep it human.
             </blockquote>
             <figcaption className="mt-3 text-sm text-muted-foreground">

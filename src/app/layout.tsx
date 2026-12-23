@@ -1,19 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Domine, Geist } from "next/font/google";
+import { Geist, Mona_Sans } from "next/font/google";
 import { Providers } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { site } from "@/lib/site";
 import "./globals.css";
 
 // Type system: two families.
-// Geist: headings, body copy, UI and every number (the HR Day date, countdown and prices).
-// Domine: the hero headline only (variable weight).
-const domine = Domine({
-  variable: "--font-domine",
+// Mona Sans: page and section titles, the menu and display quotes (variable weight and width).
+// Geist: card headings, body copy, UI and every number (the HR Day date, countdown and prices).
+const mona = Mona_Sans({
+  variable: "--font-mona",
   subsets: ["latin", "latin-ext"],
   weight: "variable",
+  axes: ["wdth"],
   display: "swap",
-  fallback: ["Georgia", "serif"],
+  fallback: ["system-ui", "sans-serif"],
 });
 
 const geist = Geist({
@@ -62,7 +63,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${domine.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${mona.variable}`}>
       <body className="grain min-h-dvh">
         <Providers>
           {children}
