@@ -159,7 +159,7 @@ export function HrDay() {
         <section id="tickets" aria-labelledby="tickets-title" className="scroll-mt-28 border-t border-white/12 pt-14">
           <Reveal as="header" className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
             <p className="eyebrow eyebrow-ember sm:col-span-2">Tickets</p>
-            <h3 id="tickets-title" className="font-hero text-3xl tracking-[-0.025em] sm:text-5xl">
+            <h3 id="tickets-title" className="font-hero text-3xl tracking-[-0.015em] sm:text-5xl">
               Choose Your Ticket
             </h3>
             <p className="max-w-sm text-sm leading-relaxed text-white/60 sm:text-right">
@@ -225,7 +225,7 @@ export function HrDay() {
           className="mt-20 flex scroll-mt-28 flex-col justify-between gap-4 border-t border-white/12 pt-14 sm:flex-row sm:items-end"
         >
           <div>
-            <h3 className="font-hero text-3xl tracking-[-0.025em] sm:text-4xl">What to Expect</h3>
+            <h3 className="font-hero text-3xl tracking-[-0.015em] sm:text-4xl">What to Expect</h3>
             <p className="mt-2 text-sm text-white/60">Full programme and speakers announced soon.</p>
           </div>
           <a href="#contact" data-intent="attend" className={cn(linkCls, "text-sm text-white/85")}>
